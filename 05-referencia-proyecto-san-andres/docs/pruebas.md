@@ -1,7 +1,7 @@
 # Guía de pruebas del proyecto
 
 Cómo correr cada tipo de prueba, qué demuestra y cuándo usarla. La norma general (TDD, pirámide, dobles, antipatrones)
-está en `D:\BaseConocimiento\06-pruebas\01-TESTING-guia-tdd.md`; el contraste con este proyecto, en `02-pruebas-del-proyecto-y-brechas.md`.
+está en `06-pruebas/01-TESTING-guia-tdd.md` de la base de conocimiento; el contraste con este proyecto, en `02-pruebas-del-proyecto-y-brechas.md`.
 
 ## Comandos
 

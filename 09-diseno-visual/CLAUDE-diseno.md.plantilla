@@ -1,10 +1,10 @@
-## Diseño visual (sistema «Naranja señal»; fuente: D:\BaseConocimiento\09-diseno-visual\)
+## Diseño visual (sistema «Naranja señal»; fuente: /home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/09-diseno-visual/)
 
 Antes de crear o cambiar cualquier pantalla: usar `frontend-design:frontend-design`, leer `tokens.css` y `muestra.html`.
 
 - Tokens: solo `var(--…)` de `tokens.css`; ningún color, tamaño ni espacio suelto en componentes.
 - Tipografía: IBM Plex Sans (300/400/500/700); Plex Mono solo en códigos e identificadores. Cifras con `tabular-nums`.
-- Color: neutros grafito + **un** acento naranja. Texto sobre `--acento` = `--tinta` (nunca blanco). Verde/ámbar/rojo solo para estados.
+- Color: neutros grafito + **un** acento naranja. Texto sobre `--acento` = `--sobre-acento` (nunca blanco ni `--tinta`, que en oscuro es clara: 2,1:1). Verde/ámbar/rojo solo para estados.
 - Espacio: ritmo de 8 px. Filas de tabla de 32 px. Un solo radio (4 px). Bordes de 1 px. **Sin sombras.**
 - Firma: barra naranja de 4 px a la izquierda de lo actual o seleccionado. No añadir otros adornos.
 - Prohibido: Inter/Roboto/Arial, degradados (violeta o cualquiera), fila de tres tarjetas iguales, mayúsculas espaciadas sobre

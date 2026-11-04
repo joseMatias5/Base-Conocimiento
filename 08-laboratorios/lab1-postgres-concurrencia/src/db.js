@@ -21,6 +21,9 @@ export async function iniciarBase() {
   await server.initialise();
   await server.start();
   const pool = new pg.Pool({ host: 'localhost', port, user: 'lab', password: 'lab', database: 'postgres', max: 60 });
+  // Sin este manejador, una conexión ociosa que el servidor corta (57P01 al detenerlo, reinicio, red) se re-emite
+  // en el pool como excepción no capturada y tumba el proceso (visto en Linux, 2026-11-04; L-083).
+  pool.on('error', (e) => { if (e.code !== '57P01') console.error('pool pg:', e); });
   await pool.query(SCHEMA);
   return {
     pool,

@@ -1,4 +1,4 @@
-/* Prueba del sistema «Naranja señal» (D:\BaseConocimiento\09-diseno-visual\) aplicada solo a Cocina.
+/* Prueba del sistema «Naranja señal» (base de conocimiento, 09-diseno-visual/) aplicada solo a Cocina.
    Todo cuelga de .ns: no cambia las demás pantallas. Cocina siempre en oscuro (se usa en un local con poca luz).
    Se importa la tipografía desde Google Fonts solo para la prueba: en producción autoalojarla (el POS puede estar sin red). */
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;700&display=swap");

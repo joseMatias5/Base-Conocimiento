@@ -8,7 +8,7 @@ Herramientas y plugins por fase (`/code-review`, `/security-review`, `feature-de
 ---
 
 ## Fase 0 · Entender antes de escribir código
-1. Releer `LECCIONES-APRENDIDAS.md` completo.
+1. Leer `REGLAS-ESENCIALES.md` y, de `LECCIONES-APRENDIDAS.md`, las lecciones de los temas que toca el proyecto (índice al inicio).
 2. Preguntar en UNA tanda (máx. 4 preguntas) solo lo que cambia el diseño: usuarios y roles; si maneja dinero, stock
    o datos personales; dónde corre (web, escritorio, red local, nube); si hay datos existentes que migrar; quién más
    trabaja en el código. Lo demás se decide con defaults razonables y se anota (L-055).

@@ -1,3 +1,3 @@
 *.pdf binary
-*.html binary
+07-grafos/**/*.html binary
 *.json -text

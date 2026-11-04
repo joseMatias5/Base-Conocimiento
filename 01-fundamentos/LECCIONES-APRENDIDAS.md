@@ -7,10 +7,31 @@ Formato de cada lección: **Error** (qué pasó) → **Regla** (qué hacer siemp
 Origen: proyecto y referencia, para poder ver el caso concreto.
 
 **Numeración (varias sesiones escriben aquí; leer antes de agregar):**
-1. El número nuevo es el **siguiente libre**: ejecutar `python -I D:\BaseConocimiento\herramientas\verificar-lecciones.py` justo antes de escribir (muestra el siguiente número y falla si hay repetidos o referencias rotas). Volver a ejecutarlo después de escribir.
+1. El número nuevo es el **siguiente libre**: ejecutar `python3 -I herramientas/verificar-lecciones.py` (desde la raíz de la base) justo antes de escribir (muestra el siguiente número y falla si hay repetidos o referencias rotas). Volver a ejecutarlo después de escribir.
 2. Una lección que **se repite** no recibe número nuevo: se agrega un punto `- **Se repitió (origen, fecha):** …` dentro de la lección original (ejemplo: L-054).
 3. Los números **no se reutilizan ni se renumeran** una vez publicados (otros documentos los citan). Si hubo un choque, el que llegó segundo se renumera y se corrigen sus referencias (hecho el 2026-10-07: L-075 a L-077 eran L-069 a L-071 en la sesión de diseño visual).
 4. Las lecciones de L-069 en adelante van en orden cronológico al final del archivo; las anteriores están agrupadas por tema (A–F).
+   Toda lección nueva se agrega también a la fila de su tema en el **índice** de abajo.
+
+**Resumen de una página:** `REGLAS-ESENCIALES.md` (leer siempre). Este archivo se consulta por tema.
+
+## Índice por tema
+
+| Tema | Lecciones |
+|---|---|
+| Dinero y cálculos | L-001, L-002, L-003, L-004, L-063 |
+| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079 |
+| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080 |
+| Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081 |
+| PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083 |
+| SQLite | L-013, L-030, L-074 |
+| C# / .NET | L-064, L-065 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083 |
+| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078 |
+| Diseño visual y accesibilidad | L-075, L-076, L-077, L-078 (y corrección de L-076: `minmax(0, 1fr)`) |
+| CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084 |
+| Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081 |
+| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085 (descubiertas en Linux) |
 
 ---
 
@@ -172,6 +193,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - Origen: restaurante-san-andres, commit 9.
 
 ### L-054 · Entorno Windows + bash
+- **En Linux (2026-11-04):** la parte de Windows (`Remove-Item`, tildes en consola, CRLF) no aplica; la regla de fondo sí: archivos con barras invertidas, comillas o regex se escriben con Write/Edit, no con heredocs.
 - **Regla:** para editar archivos con muchas comillas o barras, escribir un script a un archivo y ejecutarlo (no heredocs con escapes); evitar texto con tildes en comandos de consola; borrar archivos con el lenguaje del script, no con `Remove-Item` sobre rutas construidas.
 - **Se repitió (2026-10-07):** un heredoc de bash se comió la barra invertida de una expresión regular y rompió un script; un código de escape octal (barra invertida + 01)
   dentro de una cadena de Python (no cruda) se convirtió en un carácter de control dentro de un archivo. **Regla reforzada:** todo archivo con
@@ -217,6 +239,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 ### L-062 · Probar con el motor real no exige instalarlo: motores embebidos y limpieza en Windows
 - **Regla:** si no hay Docker, un paquete que descarga el binario real (p. ej. `embedded-postgres` de npm) sirve para tests de integración en directorio temporal y puerto aleatorio.
   En Windows, `stop()` puede lanzar `EBUSY` al borrar la carpeta temporal aunque el servidor ya se detuvo: capturar solo ese código y comprobar con `tasklist` que no quedan procesos huérfanos.
+  **En Linux:** el `EBUSY` no suele aparecer; los huérfanos se buscan con `pgrep -fa postgres`. Si hay Docker, Testcontainers es la opción estándar.
 - Origen: Lab 1 (2026-10-07); en este equipo no hay Docker ni PostgreSQL instalados.
 
 ### L-063 · Los ejemplos numéricos de la documentación también se prueban
@@ -292,7 +315,9 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 ### L-076 · Una captura de móvil con Edge headless a menos de ~500 px recorta, no reacomoda
 - **Error:** con `--window-size=390` la página parecía desbordar (tarjetas cortadas); el ancho real de maquetación era ~500 px y la captura solo recortaba. Además el plugin `playwright` no arrancó porque busca Chrome en una ruta que no existe.
 - **Regla:** antes de "arreglar" un desborde visto en captura, confirmar el ancho real de la ventana; probar el móvil a 500 px o con emulación de dispositivo. Si Playwright no tiene Chrome, usar Edge headless (`msedge --headless=new --screenshot=…`) o `npx playwright install chrome`.
+  **En Linux:** `npx playwright install --with-deps chromium` y capturar con Playwright (permite viewport real de 390 px y emulación de dispositivo), o `chromium --headless=new --screenshot=… --window-size=1280,900 file://…`. Requiere Node/npx en el PATH.
 - Origen: `09-diseno-visual/` (2026-10-07).
+- **Corrección (2026-11-04, Linux):** con Playwright a 390 px reales, `muestra.html` medía 492 px de ancho mínimo: el "ancho mínimo de Edge" era en realidad un desborde de la página (columna de grilla `1fr` con una tabla `nowrap` dentro; arreglo `minmax(0, 1fr)`). La regla se amplía: **medir** `document.documentElement.scrollWidth` contra el ancho de la ventana antes de atribuir un desborde a la herramienta. Ver `10-entornos/linux.md` §4.
 
 ### L-077 · Un acento usado en todos los botones deja de ser señal
 - **Error:** al aplicar «Naranja señal» a Cocina, los 7 botones de acción salieron naranjas; en la captura la pantalla gritaba y no se veía qué hacer primero.
@@ -343,3 +368,21 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   es señal de recursos que no se liberaron: buscar el primero que cayó.
 - **Cómo verificarlo:** correr la suite con cobertura (como el CI) y mirar la duración por test; ninguno cerca del límite.
 - Origen: restaurante-san-andres, commit 20 (SSE de `/api/events`), PR #16.
+
+### L-083 · Un pool de conexiones sin manejador de `'error'` tumba el proceso cuando el servidor corta una conexión ociosa
+- **Error:** en Linux, el Lab 1 pasaba 12/12 pero vitest reportaba una excepción no capturada `57P01` (*terminating connection due to administrator command*) al detener PostgreSQL. El `Pool` de `pg` re-emite el error de un cliente ocioso como evento `'error'` y, sin manejador, Node lo trata como excepción no capturada. En Windows no apareció (otro orden de cierre de sockets): era un defecto latente.
+- **Regla:** todo pool de conexiones lleva manejador de error (`pool.on('error', …)` en `pg`; equivalentes en otros drivers) que registra y no tumba el proceso. Esto vale también en producción: un reinicio de la base o un corte de red hace lo mismo. Al detener el servidor en tests, se cierra primero el pool.
+- **Cómo verificarlo:** detener la base con el pool abierto (o `pg_terminate_backend`) y comprobar que el proceso sigue vivo; en tests, la salida no muestra `Unhandled Errors`.
+- Origen: Lab 1 re-ejecutado en Linux (2026-11-04).
+
+### L-084 · Código "probado" en un solo sistema puede tener el sistema fijo adentro
+- **Error:** al mudar a Linux, el Lab 3 falló entero: `servidor.js` tenía fija la carpeta `windows-x64` y los binarios `.exe`. Además, su test del pipeline pasaba `'"process.exit(3)"'` con comillas internas: con `shell: true` (Windows) el shell las quitaba; sin shell, `node` evaluaba un texto y salía con 0, y el test fallaba. El Lab 2 (C#) tiene el mismo problema de rutas.
+- **Regla:** rutas, extensiones y nombres de plataforma se derivan del sistema (`process.platform`/`arch`, `RuntimeInformation`, `pathlib`); procesos hijos sin shell y argumentos sin comillas internas; si un sistema exige shell, solo ese. "Validado" significa "validado en este sistema": anotar dónde se probó.
+- **Cómo verificarlo:** `grep -rnE '\.exe|windows-x64|[A-Z]:\\|shell: true' --exclude-dir=node_modules .` en el código de un laboratorio o proyecto antes de declararlo multiplataforma; correr la suite en el otro sistema (o en CI con matriz de sistemas).
+- Origen: Labs 2 y 3 en Linux (2026-11-04). Reglas generales en `10-entornos/README.md`.
+
+### L-085 · Una herramienta instalada para el usuario puede no existir para los procesos que lanza el agente
+- **Error:** `npx` "no existía" para Claude Code y el servidor MCP `playwright` no conectaba, aunque nvm y Node estaban instalados: nvm se carga desde `~/.bashrc`, que solo leen los shells interactivos.
+- **Regla:** antes de concluir que algo no está instalado, buscarlo (`ls ~/.nvm ~/.dotnet ~/.pyenv`, `type -a`), y comprobar la herramienta desde un shell **no interactivo** (`bash -c 'command -v npx'`), que es lo que ven el agente y los plugins. Para que la vean, cargarla desde el perfil de sesión (`~/.profile`) o enlazarla en una carpeta del PATH; mientras tanto, cargarla explícitamente en cada comando.
+- **Cómo verificarlo:** `bash -c 'command -v npx'` devuelve una ruta y, al reiniciar Claude Code, el MCP `playwright` conecta.
+- Origen: mudanza a Linux (2026-11-04). Detalle en `10-entornos/linux.md` §1.

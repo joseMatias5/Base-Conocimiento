@@ -19,7 +19,7 @@ verificación hecha en esta sesión (capturas con Edge headless, 2026-10-07). Lo
 |---|---|---|
 | `frontend-design:frontend-design` (Anthropic) | **Instalada** (`~/.claude/plugins/.../frontend-design/SKILL.md`) | Obliga a planificar antes de codificar: tokens (4–6 colores con nombre, tipografías con rol, concepto de maquetación, principios), revisar el plan contra "¿esto lo haría para cualquier brief?", construir y autocriticarse |
 | `dataviz` | **Instalada** | Gráficos y tableros con paleta validada y accesible |
-| Plugin `playwright` | Instalado pero **falló** el 2026-10-07: pide Chrome en `C:\Users\Jose\AppData\Local\Google\Chrome\Application\chrome.exe` y no existe | Capturas. **Alternativa probada:** Edge headless (§4). Arreglo posible: `npx playwright install chrome` |
+| Plugin `playwright` | Windows (2026-10-07): **falló**, no encontraba Chrome. Linux (2026-11-04): **falla al conectar**, `npx` no está en el PATH (falta Node) | Capturas. Arreglo en Linux: instalar Node LTS y `npx playwright install --with-deps chromium` (§4). En Windows: Edge headless |
 | Superdesign (`@superdesign/cli`, skill `superdesigndev/superdesign-skill`, comando `/superdesign`) | **No instalado** *(sin probar)*. Requiere `superdesign login`; gratis con límites, ~20 USD/mes completo | Biblioteca de +5.000 prompts/patrones de referencia, lienzo para explorar direcciones, sistema de diseño persistente |
 | shadcn/ui | Depende del proyecto | Componentes base accesibles que se restilizan con los tokens (no usarlos "tal cual") |
 | Context7 | Pendiente de conectar | Verificar la API vigente de una librería de UI antes de usarla |
@@ -50,12 +50,21 @@ es opcional; solo vale la pena si se quiere explorar muchas direcciones visuales
 
 Renderizar → capturar → mirar → corregir con observaciones concretas ("el relleno de la tarjeta es irregular", no "mejóralo") → 2–3 vueltas.
 
-Captura sin Playwright, en Windows (probado el 2026-10-07):
+Captura sin Playwright, en **Windows** (probado el 2026-10-07):
 
 ```powershell
 $e = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 & $e --headless=new --disable-gpu --window-size=1280,900 --screenshot="$env:TEMP\escritorio.png" "file:///D:/ruta/pagina.html"
 ```
+
+Captura en **Linux** (probado el 2026-11-04 en Mint 22.3; Node con nvm, ver `10-entornos/linux.md`):
+
+```bash
+npx playwright install chromium   # una vez; agregar --with-deps (sudo) solo si faltan bibliotecas
+npx playwright screenshot --viewport-size=1280,900 file://$PWD/pagina.html escritorio.png
+npx playwright screenshot --viewport-size=390,844 --color-scheme=dark file://$PWD/pagina.html movil-oscuro.png
+```
+Con Playwright el ancho de 390 px es real (no recorta como Edge headless) y `--color-scheme` fija claro/oscuro.
 
 Notas aprendidas: (a) Edge headless tiene un **ancho mínimo ~500 px**; con `--window-size=390` la captura recorta y parece
 desbordar: probar el móvil a 500; (b) el modo oscuro/claro lo decide el sistema: para ver el otro, fijar `data-tema` en `<html>`;

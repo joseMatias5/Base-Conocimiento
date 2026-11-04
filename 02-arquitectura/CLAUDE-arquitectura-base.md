@@ -2,6 +2,11 @@
 
 > Este archivo define CÓMO se construye este proyecto. Seguilo **antes** de escribir código, no después.
 > Objetivo: que la estructura nazca correcta, en lugar de corregirla a posteriori.
+>
+> **Nota de la base de conocimiento (2026-11-04):** guía general descargada, contenido original sin cambios. Precedencia: el `CLAUDE.md`
+> del proyecto y `04-plantillas/CLAUDE.md.plantilla` mandan sobre esta guía. Donde aquí dice "SOLID obligatorio", "nuevas clases en vez de
+> `if/switch`" o "justificar cada clase con un patrón", léase **en los módulos con reglas de negocio**: un CRUD sin reglas va directo
+> (ruta → validación → repositorio) y un `switch` de dos casos no necesita Strategy (YAGNI, §1). Ver `01-fundamentos/REGLAS-ESENCIALES.md`.
 
 ---
 

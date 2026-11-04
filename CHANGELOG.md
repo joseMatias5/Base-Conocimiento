@@ -1,5 +1,28 @@
 # Changelog de la base de conocimiento
 
+## 2026-11-04 (tarde) — Apartado `10-entornos/` y laboratorios en Linux
+- Nueva carpeta `10-entornos/`: `README.md` (reglas para código multiplataforma y qué hacer al cambiar de equipo), `linux.md` (lo descubierto aquí) y `windows.md` (recetas del equipo anterior reunidas; no se borró nada de los documentos originales).
+- Node 26 LTS instalado con nvm (ya existía nvm con Node 22, invisible para Claude Code porque solo se carga en `.bashrc`). Chromium de Playwright instalado sin sudo. **Pendiente del usuario:** cargar nvm desde `~/.profile` (no se me permitió editarlo).
+- Laboratorios re-ejecutados en Linux, dos corridas: Lab 1 12/12, Lab 3 5/5, Lab 4 28/28. Lab 2 sin ejecutar (falta .NET; `PostgresFixture.cs` tiene rutas de Windows fijas, documentado y sin cambiar porque no se puede probar).
+- Arreglos: Lab 1 `pool.on('error')` (L-083); Lab 3 rutas `windows-x64`/`.exe` derivadas del sistema, `shell` solo en Windows y test del pipeline sin comillas internas (L-084).
+- `muestra.html`: desbordaba en móvil (ancho mínimo 492 px por `grid-template-columns: 220px 1fr`) → `minmax(0, 1fr)`; medido antes (DESBORDA) y después (ok) a 390 y 1280 px, claro y oscuro. Confirmado con Playwright que el botón primario usa `#16181D` en ambos temas. **Corrige L-076** (el "ancho mínimo de Edge" era el de la página).
+- Lecciones nuevas L-083 (pool sin manejador de error), L-084 (sistema fijo en el código), L-085 (herramientas invisibles para procesos no interactivos); corrección dentro de L-076; índice, reglas esenciales, README, laboratorios y herramientas actualizados.
+- El ejemplo de `grep` de L-084 estaba mal en el primer borrador (solo encontraba `.exe`); se probó y corrigió (L-063).
+
+## 2026-11-04 (revisión y mudanza a Linux)
+- **Ubicación nueva:** `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/`. Rutas `D:\` y `C:\` reemplazadas en plantillas, verificador, tokens y documentos vivos (quedan solo en este CHANGELOG y en `docs/auditoria/`, como historia). `SINCRONIZAR.md` reescrito con el procedimiento si la base se mueve.
+- **Creado `~/.claude/CLAUDE.md` global** (no existía en este equipo): manda leer la base antes de trabajar sobre código.
+- **Nuevo `01-fundamentos/REGLAS-ESENCIALES.md`:** una página con las reglas que no se negocian, sus lecciones y el documento fuente de cada una, más el orden de precedencia entre guías. Reemplaza a "releer LECCIONES completo" en la guía, la plantilla y el prompt inicial.
+- **Índice por tema** al inicio de `LECCIONES-APRENDIDAS.md` (las lecciones de L-059 en adelante iban solo por fecha).
+- **Corregido contraste en modo oscuro:** el botón primario usaba `--tinta` (clara en oscuro) sobre `#FF7A2F` = 2,1:1. Nuevo token `--sobre-acento: #16181D` fijo (5,0:1 claro, 6,8:1 oscuro); `muestra.html`, plantilla de diseño y `02-sistema-naranja-senal.md` actualizados. Todos los pares del modo oscuro medidos ≥ 6:1. `ejemplo-cocina/cocina.css` ya usaba `#16181d` fijo.
+- Equivalentes Linux en L-054, L-062, L-076 y en la receta de captura (`09-diseno-visual/01` §4, Playwright CLI, *sin probar*: falta Node/npx en este equipo).
+- README: 57 lecciones (L-001…L-082), aviso de que `07-grafos/` no incluye lo posterior al 2026-10-06, regla de "una fuente por regla" y de versiones.
+- Nota de precedencia en `CLAUDE-arquitectura-base.md` (SOLID/patrones solo donde hay reglas de negocio) y en la plantilla.
+- Versiones: .NET 8 queda sin soporte el 10/11/2026 → .NET 10 LTS; Spring Boot 3 → 4; Node "la LTS vigente". El Lab 2 sigue en .NET 8 (marcado como pendiente de migrar y revalidar).
+- `HERRAMIENTAS-Y-PLUGINS.md`: estado en Linux (Playwright y karellen-lsp no conectan), Artifacts y Claude Docs agregados.
+- `.gitattributes`: solo los HTML de `07-grafos/` como binarios (`muestra.html` vuelve a mostrar diferencias).
+- No hecho: deduplicar físicamente las reglas repetidas entre plantilla, guía y documentos (se optó por declarar la fuente de cada una); regenerar los grafos; volver a correr los laboratorios en Linux.
+
 ## 2026-10-09 (frontend-slides) — `09-diseno-visual/05-presentaciones-html-frontend-slides.md`
 - Analizado el artículo de Webreactiva y contrastado con el repo `zarazhangrui/frontend-slides` (MIT; leídos `SKILL.md` y `viewport-base.css`). Veredicto: útil pero secundario; no instalado (skill de terceros con scripts).
 - El artículo está desactualizado (el repo usa escenario fijo 1920×1080 escalado, exporta PDF y despliega a Vercel). Se documentan ideas transferibles: elegir con 3 variantes reales, anti-«AI slop» con variación forzada, `-clamp()` se ignora en silencio, no usar `display` para alternar vistas, no filtrar texto de proceso a la salida.

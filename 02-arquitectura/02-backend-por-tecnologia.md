@@ -42,7 +42,7 @@ donde hay reglas de negocio (cobros, stock, estados). Aplicarlas en todos lados 
 
 ## 3. C# / ASP.NET Core
 
-**Stack:** .NET 8 (LTS) o superior · ASP.NET Core Web API (controladores o Minimal APIs) · EF Core (escrituras) + Dapper
+**Stack:** .NET 10 (LTS, soporte hasta nov. 2028) o la LTS vigente — **.NET 8 queda sin soporte el 10/11/2026** · ASP.NET Core Web API (controladores o Minimal APIs) · EF Core (escrituras) + Dapper
 (consultas de lectura pesadas) · FluentValidation · MediatR (opcional) · Serilog · xUnit + FluentAssertions + Testcontainers.
 
 **Solución:**
@@ -113,7 +113,7 @@ prisma/ migraciones, seeds   src/__tests__/ pruebas
 - **Sesión/seguridad:** cookie `httpOnly` + `SameSite` + firma; revalidar usuario en cada petición (L-020/L-021).
 - **Eventos en tiempo real (SSE/WebSocket):** emitir solo tras el `COMMIT` y con el mismo formato que la API.
 - **Entorno:** variables validadas al arrancar (zod sobre `process.env`), falla cerrado en producción (L-023).
-- **Node 24 LTS** o la LTS vigente; fijar versión en `.nvmrc`/`engines`.
+- **La LTS vigente de Node** (verificar en nodejs.org al empezar: a fines de 2026, 24 y 26); fijar versión en `.nvmrc`/`engines`.
 
 **Errores típicos:** exportar constantes desde `route.ts`; `prisma.$transaction` directo en cada ruta; confiar en el
 frontend para validar; `JSON.parse` sin `try`; mocks que no imitan al ORM (L-041).
@@ -147,7 +147,7 @@ tests/ unit/ integration/
 
 ## 6. Java / Kotlin (Spring Boot)
 
-**Stack:** Spring Boot 3 · Spring Data JPA/Hibernate (o jOOQ) · Flyway/Liquibase · Bean Validation · JUnit 5 + Testcontainers · MapStruct.
+**Stack:** Spring Boot 4 (Spring Framework 7, Java 17+; el 3.x está terminando su soporte libre) o la versión vigente · Spring Data JPA/Hibernate (o jOOQ) · Flyway/Liquibase · Bean Validation · JUnit 5 + Testcontainers · MapStruct.
 
 ```
 com.empresa.app.<feature>/
@@ -211,6 +211,6 @@ Las reglas que no se verifican se erosionan. Agregar al CI:
 
 ---
 
-> **Validado en laboratorio (2026-10-07):** estructura en capas de C# / .NET 8 (`Dominio` → `Aplicacion` con puertos → `Infraestructura` con Npgsql → `Api` mínima)
+> **Validado en laboratorio (2026-10-07):** estructura en capas de C# / .NET 8 (versión ya sin soporte: al reutilizar el lab, subir `TargetFramework` a `net10.0` y volver a correr sus 13 tests) (`Dominio` → `Aplicacion` con puertos → `Infraestructura` con Npgsql → `Api` mínima)
 > con xUnit: reglas de dinero y estados en el dominio, cobro atómico con idempotencia y outbox contra PostgreSQL real, y API con `WebApplicationFactory`.
 > Código: `08-laboratorios/lab2-csharp-cobros/`. Lecciones L-063, L-064, L-065. **Pendiente de validar:** Python, Java y Go.

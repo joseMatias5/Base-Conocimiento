@@ -19,7 +19,7 @@ export function ejecutar(compuertas, { silencioso = false } = {}) {
   for (const g of compuertas) {
     if (!ok) { resultados.push({ nombre: g.nombre, estado: 'no ejecutada' }); continue; }
     const t0 = Date.now();
-    const r = spawnSync(g.cmd, g.args, { cwd: g.cwd, shell: true, encoding: 'utf8', timeout: 600_000, windowsHide: true });
+    const r = spawnSync(g.cmd, g.args, { cwd: g.cwd, shell: process.platform === 'win32' /* npm.cmd en Windows; en Linux/macOS sin shell */, encoding: 'utf8', timeout: 600_000, windowsHide: true });
     const paso = r.status === 0;
     if (!silencioso) console.log(`${paso ? 'OK  ' : 'FALLA'} ${g.nombre} (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
     if (!paso && !silencioso) console.log((r.stdout ?? '').slice(-1500), (r.stderr ?? '').slice(-500));

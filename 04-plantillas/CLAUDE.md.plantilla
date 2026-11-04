@@ -2,7 +2,7 @@
 
 > Copiar este archivo a la raíz del proyecto nuevo como `CLAUDE.md` y completar los campos entre corchetes.
 > Contiene lo que Claude debe leer **antes** de escribir código. La base de conocimiento completa está en
-> `D:\BaseConocimiento\` (ver README).
+> `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/` (ver README; la ruta vigente está en `~/.claude/CLAUDE.md`).
 
 ## 0. Contexto del proyecto (completar)
 
@@ -15,8 +15,8 @@
 
 ## 1. Antes de empezar cualquier tarea
 
-1. Leer `D:\BaseConocimiento\01-fundamentos\LECCIONES-APRENDIDAS.md` y la fase que corresponda de `GUIA-APP-ROBUSTA.md`.
-2. Si la tarea toca datos: leer `D:\BaseConocimiento\03-base-de-datos\` (transacciones y ABM).
+1. Leer `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/01-fundamentos/REGLAS-ESENCIALES.md`, las lecciones del tema de la tarea (índice al inicio de `LECCIONES-APRENDIDAS.md`) y la fase que corresponda de `GUIA-APP-ROBUSTA.md`.
+2. Si la tarea toca datos: leer `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/03-base-de-datos/` (transacciones y ABM).
 3. Si es un proyecto nuevo: seguir las fases 0–6 de la guía. Preguntar **en una sola tanda** (máx. 4 preguntas) solo lo que cambia el diseño.
 4. Reformular el requerimiento en 2–3 líneas; ubicar capa y módulo; listar clases/funciones y su responsabilidad.
 5. Si una decisión tiene alternativas con consecuencias (motor, centavos vs decimal, cuándo descontar stock): **preguntar y registrar en un ADR** (L-055).
@@ -30,6 +30,7 @@
   Indirection, Protected Variations) y GoF **solo cuando resuelven un problema presente** (YAGNI/KISS).
 - Toda dependencia externa detrás de un puerto + Adapter. Sin singletons con estado. Sin lógica de negocio en controladores, UI ni SQL.
 - Un CRUD sin reglas puede ir directo (ruta → validación → repositorio): no forzar capas donde no hay reglas.
+- **Precedencia:** este archivo manda sobre `02-arquitectura/CLAUDE-arquitectura-base.md`; ante conflicto entre un patrón y la simplicidad, gana la simplicidad.
 
 ## 3. Datos y transacciones (obligatorio)
 
@@ -52,7 +53,7 @@
 - Entrada validada con esquemas en el borde → 400 legible, nunca 500. Forma única de error `{ error }`; sin filtrar detalles internos.
 - Secretos: falla cerrado en producción, aleatorios en desarrollo; nunca fijos en el repositorio.
 
-## 5. Pruebas (la norma es `TESTING.md`; contraste y recetas en `D:\BaseConocimiento\06-pruebas\02-...`)
+## 5. Pruebas (la norma es `TESTING.md`; contraste y recetas en `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/06-pruebas/02-...`)
 
 - Copiar `06-pruebas/01-TESTING-guia-tdd.md` a la raíz como `TESTING.md` y leerlo antes de escribir pruebas.
 - TDD estricto en dominio, casos de uso, cálculos, estados y **todo bug**; test-after en adaptadores, UI y *spikes*.
@@ -79,7 +80,7 @@ Ejecutar y **mostrar el resultado**: tests, build, linter y chequeo de tipos. Si
 Luego:
 1. Documento del cambio en `docs/` (qué hace, decisiones, **"Cambios visibles para el frontend"**) y fila en el índice.
 2. Si hubo alguna corrección "a mano": lección en `docs/lecciones-aprendidas.md` y, generalizada, en
-   `D:\BaseConocimiento\01-fundamentos\LECCIONES-APRENDIDAS.md` (Error → Regla → Cómo verificarlo → Origen).
+   `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/01-fundamentos/LECCIONES-APRENDIDAS.md` (Error → Regla → Cómo verificarlo → Origen).
 3. Lista explícita de lo pendiente y de lo que no se pudo verificar.
 
 ## 8. Checklist final

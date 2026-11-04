@@ -1,3 +1,6 @@
+> **Copia histórica (2026-10-07), no instrucciones para este equipo.** Las rutas `~/.claude/conocimiento/` que aparecen abajo ya no
+> existen: las lecciones generales van a `01-fundamentos/LECCIONES-APRENDIDAS.md` de esta base.
+
 @AGENTS.md
 
 # Convenciones del proyecto

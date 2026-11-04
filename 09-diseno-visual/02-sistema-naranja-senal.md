@@ -15,7 +15,7 @@ qué está seleccionado, cuál es la acción principal.
 |---|---|---|
 | Neutros | Grafito **frío** (`#F4F5F6` fondo, `#FFFFFF` papel, `#16181D` tinta) | El naranja destaca más sobre gris frío; evita el crema cálido que el skill señala como tic de la IA |
 | Acento | `#E8590C` (relleno) y `#C2410C` (texto/enlace) | **No** es el terracota `#D97757` (acento de Anthropic: delata origen). Más saturado y rojizo → "señal" |
-| Texto sobre acento | **Tinta** `#16181D` (5,0:1), no blanco (3,6:1, no pasa AA) | Medido: blanco sobre `#E8590C` falla en texto pequeño |
+| Texto sobre acento | Token **`--sobre-acento`** `#16181D`, fijo en claro y oscuro (5,0:1 y 6,8:1), no blanco (3,6:1) | Medido: blanco sobre `#E8590C` falla en texto pequeño. Hasta 2026-11-04 se usaba `--tinta`, que en oscuro es clara y daba **2,1:1** sobre `#FF7A2F` (error corregido) |
 | Tipografía | IBM Plex Sans (300 / 400 / 500 / 700) + Plex Mono solo para códigos/IDs | Carácter técnico y legible, no es Inter. Cifras con `tabular-nums` en la propia sans (la mono para etiquetas es un tic) |
 | Jerarquía | Título de pantalla 40 px **peso 300**, secciones 24 px peso 500, tabla 14 px | Contraste de peso y salto de tamaño en vez de sombras |
 | Forma | Un radio (4 px), bordes de 1 px, **sin sombras** | Sobriedad; la jerarquía la dan fondo y borde |
@@ -31,11 +31,12 @@ qué está seleccionado, cuál es la acción principal.
 | Tinta / papel | 17,8 | Texto principal |
 | Apagado `#5B616B` / papel | 6,2 | Texto secundario |
 | Acento-texto `#C2410C` / papel | 5,2 | Enlaces |
-| Tinta / acento `#E8590C` | 5,0 | Botón primario |
+| Sobre-acento / acento `#E8590C` | 5,0 | Botón primario |
+| Sobre-acento / acento oscuro `#FF7A2F` | 6,8 | Botón primario en oscuro |
 | Acento-tinta `#9A3412` / acento-suave `#FFEDD5` | 6,4 | Fila seleccionada |
 | Acento oscuro `#FF7A2F` / `#101216` | 7,2 | Modo oscuro |
 
-Regla: **nunca texto blanco sobre `--acento`**; si se necesita blanco, usar `--acento-texto` como fondo (5,2:1).
+Regla: **texto sobre `--acento` siempre con `--sobre-acento`** (nunca blanco ni `--tinta`); si se necesita blanco, usar `--acento-texto` como fondo (5,2:1).
 
 ## Cómo usarlo en un proyecto
 

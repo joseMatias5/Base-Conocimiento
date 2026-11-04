@@ -89,9 +89,9 @@ describe('Respaldo físico en frío (copia del directorio de datos)', () => {
 describe('Pipeline: falla rápido y no deja nada sin reportar', () => {
   it('se detiene en la primera compuerta que falla y marca el resto como no ejecutadas', () => {
     const { ok, resultados } = ejecutar([
-      { nombre: 'a', cmd: 'node', args: ['-e', '"process.exit(0)"'], cwd: tmp },
-      { nombre: 'b', cmd: 'node', args: ['-e', '"process.exit(3)"'], cwd: tmp },
-      { nombre: 'c', cmd: 'node', args: ['-e', '"process.exit(0)"'], cwd: tmp },
+      { nombre: 'a', cmd: 'node', args: ['-e', 'process.exit(0)'], cwd: tmp },
+      { nombre: 'b', cmd: 'node', args: ['-e', 'process.exit(3)'], cwd: tmp },
+      { nombre: 'c', cmd: 'node', args: ['-e', 'process.exit(0)'], cwd: tmp },
     ], { silencioso: true });
     expect(ok).toBe(false);
     expect(resultados.map((r) => r.estado)).toEqual(['ok', 'falla', 'no ejecutada']);

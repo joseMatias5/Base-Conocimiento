@@ -1,7 +1,7 @@
 # Lecciones aprendidas — Restaurante San Andrés POS
 
 Casos concretos de este proyecto en los que algo salió mal y hubo que corregirlo "a mano". Cada uno remite a la regla
-general (L-xxx) de la base de conocimiento global (`~/.claude/conocimiento/LECCIONES-APRENDIDAS.md`) y al cambio donde
+general (L-xxx) de la base de conocimiento global (`~/.claude/conocimiento/LECCIONES-APRENDIDAS.md` en su momento; hoy `01-fundamentos/LECCIONES-APRENDIDAS.md` de la base) y al cambio donde
 se resolvió. Sirve para no repetir los errores y para que el procedimiento mejore en cada proyecto.
 
 Al cerrar un bloque de trabajo: si hubo una corrección a mano, agregar una fila acá y la regla generalizada en la base global.

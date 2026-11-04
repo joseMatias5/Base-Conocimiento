@@ -1,6 +1,7 @@
 /* Sistema de diseño personal «Naranja señal» — tokens.
-   Fuente única: D:\BaseConocimiento\09-diseno-visual\. Copiar a src/styles/tokens.css del proyecto.
-   Contrastes medidos (WCAG): tinta/papel 17,8 · apagado/papel 6,2 · acento-texto/papel 5,2 · tinta sobre acento 5,0. */
+   Fuente única: /home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/09-diseno-visual/. Copiar a src/styles/tokens.css del proyecto.
+   Contrastes medidos (WCAG): tinta/papel 17,8 · apagado/papel 6,2 · acento-texto/papel 5,2 · sobre-acento/acento 5,0.
+   Oscuro: sobre-acento/acento 6,8 (la tinta clara del modo oscuro sobre el acento daba 2,1: por eso existe --sobre-acento). */
 
 :root {
   /* Color: neutros grafito (fríos, no cálidos) + UN acento naranja. */
@@ -11,7 +12,8 @@
   --apagado:      #5B616B;   /* texto secundario */
   --tinta:        #16181D;   /* texto principal (no es negro puro) */
 
-  --acento:        #E8590C;  /* relleno, marca, gráficos. Texto SOBRE él: --tinta */
+  --acento:        #E8590C;  /* relleno, marca, gráficos. Texto SOBRE él: --sobre-acento */
+  --sobre-acento:  #16181D;  /* texto sobre --acento; igual en claro y oscuro (5,0:1 / 6,8:1). Nunca blanco ni --tinta */
   --acento-texto:  #C2410C;  /* acento usado como texto/enlace sobre claro (5,2:1) */
   --acento-suave:  #FFEDD5;  /* fondo de fila seleccionada / aviso */
   --acento-tinta:  #9A3412;  /* texto sobre --acento-suave (6,4:1) */

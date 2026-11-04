@@ -1,6 +1,6 @@
 """Verifica la numeración de LECCIONES-APRENDIDAS.md y las referencias L-xxx del resto de la base.
 
-Uso:  python -I D:\\BaseConocimiento\\herramientas\\verificar-lecciones.py
+Uso:  python3 -I herramientas/verificar-lecciones.py   (desde la raíz de la base; funciona desde cualquier carpeta)
 Salida: siguiente número libre y, si algo está mal, la lista de problemas (código de salida 1).
 Comprueba: (1) encabezados `### L-nnn` sin repetir, (2) toda referencia `L-nnn` de los .md apunta a una lección
 existente (las carpetas de laboratorios y del proyecto de referencia tienen su propia numeración y se omiten).
