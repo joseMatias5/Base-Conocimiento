@@ -1,5 +1,9 @@
 # Changelog de la base de conocimiento
 
+## 2026-11-04 (noche) — L-086
+- Lección nueva L-086: los e2e con `next start` prueban el último build, no la rama actual (falla espuria al revisar `master` de restaurante-san-andres tras compilar otra rama). Agregada al índice por tema en «CI, pipeline y dependencias» y en «Frontend, e2e y HTTP».
+- Revisado el pendiente de nvm de la entrada de la tarde: `~/.profile` sigue sin cargarlo, pero `node`/`npx` ya se ven desde un shell no interactivo porque Claude Code hereda el `PATH` de la terminal desde la que se lanza (`~/.bashrc` carga nvm). Si se abre Claude Code desde el menú o un acceso directo, no lo verá: ahí sigue haciendo falta cargarlo desde `~/.profile` (L-085).
+
 ## 2026-11-04 (tarde) — Apartado `10-entornos/` y laboratorios en Linux
 - Nueva carpeta `10-entornos/`: `README.md` (reglas para código multiplataforma y qué hacer al cambiar de equipo), `linux.md` (lo descubierto aquí) y `windows.md` (recetas del equipo anterior reunidas; no se borró nada de los documentos originales).
 - Node 26 LTS instalado con nvm (ya existía nvm con Node 22, invisible para Claude Code porque solo se carga en `.bashrc`). Chromium de Playwright instalado sin sudo. **Pendiente del usuario:** cargar nvm desde `~/.profile` (no se me permitió editarlo).

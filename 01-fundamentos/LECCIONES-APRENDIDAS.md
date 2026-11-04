@@ -27,9 +27,9 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | SQLite | L-013, L-030, L-074 |
 | C# / .NET | L-064, L-065 |
 | Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083 |
-| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078 |
+| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078 (y corrección de L-076: `minmax(0, 1fr)`) |
-| CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084 |
+| CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086 |
 | Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081 |
 | Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085 (descubiertas en Linux) |
 
@@ -386,3 +386,9 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Regla:** antes de concluir que algo no está instalado, buscarlo (`ls ~/.nvm ~/.dotnet ~/.pyenv`, `type -a`), y comprobar la herramienta desde un shell **no interactivo** (`bash -c 'command -v npx'`), que es lo que ven el agente y los plugins. Para que la vean, cargarla desde el perfil de sesión (`~/.profile`) o enlazarla en una carpeta del PATH; mientras tanto, cargarla explícitamente en cada comando.
 - **Cómo verificarlo:** `bash -c 'command -v npx'` devuelve una ruta y, al reiniciar Claude Code, el MCP `playwright` conecta.
 - Origen: mudanza a Linux (2026-11-04). Detalle en `10-entornos/linux.md` §1.
+
+### L-086 · Los e2e sobre un build de producción prueban el último build, no la rama en la que estás
+- **Error:** al revisar `master`, 2 de 36 e2e fallaron con un 500 (`PrismaClientValidationError`: campo `estacion` desconocido). El código de `master` no tenía ese campo: el e2e levanta `next start`, que sirve la carpeta `.next` del último `npm run build`, hecho minutos antes en otra rama; el cliente Prisma sí era el de `master`. Mezcla de dos ramas que no existe en ningún lado; casi lo reporto como un bug de lo combinado.
+- **Regla:** al cambiar de rama, regenerar todo lo derivado antes de probar: cliente del ORM (`prisma generate`), build (`npm run build`) y cualquier artefacto que lean los e2e. Un fallo de e2e justo después de cambiar de rama se reproduce con build limpio antes de atribuírselo al código.
+- **Cómo verificarlo:** el error menciona algo que `git grep` no encuentra en la rama actual → artefacto viejo. Comparar la hora de `.next/BUILD_ID` con la del `git checkout`; con build nuevo, los 36 e2e pasaron.
+- Origen: restaurante-san-andres, revisión de los PR #23–#31 (2026-11-04).

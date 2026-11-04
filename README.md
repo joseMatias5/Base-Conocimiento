@@ -14,7 +14,7 @@ Claude lee esta carpeta (el `CLAUDE.md` global, `~/.claude/CLAUDE.md`, lo ordena
 | Carpeta / archivo | Contenido | Cuándo leerlo |
 |---|---|---|
 | `01-fundamentos/REGLAS-ESENCIALES.md` | Una página con las reglas que no se negocian, cada una con sus lecciones y su documento fuente; orden de precedencia entre guías | **Siempre**, antes de escribir código |
-| `01-fundamentos/LECCIONES-APRENDIDAS.md` | 60 lecciones: errores reales → reglas (L-001…L-085; índice por tema, numeración y verificador en su encabezado) | Las del tema de la tarea, antes de escribir código |
+| `01-fundamentos/LECCIONES-APRENDIDAS.md` | 61 lecciones: errores reales → reglas (L-001…L-086; índice por tema, numeración y verificador en su encabezado) | Las del tema de la tarea, antes de escribir código |
 | `01-fundamentos/HERRAMIENTAS-Y-PLUGINS.md` | Plugins y skills instalados (graphify, feature-dev, code-review, security-review, engineering:*, playwright, LSP, token-usage…) y cuándo usar cada uno por fase | Al iniciar un proyecto y antes de revisar o entregar |
 | `01-fundamentos/GUIA-APP-ROBUSTA.md` | Procedimiento en 7 fases con criterio de terminado | Al iniciar un proyecto y al cerrar cada fase |
 | `02-arquitectura/CLAUDE-arquitectura-base.md` | Clean/Hexagonal, SOLID, GRASP, GoF, responsive, antipatrones. Es `CLAUDE_1.md` de Descargas; contenido sin modificar salvo una nota de precedencia al inicio (ante conflicto mandan la plantilla y YAGNI) | Al diseñar módulos y UI |
