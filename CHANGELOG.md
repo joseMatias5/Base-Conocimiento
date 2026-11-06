@@ -1,5 +1,10 @@
 # Changelog de la base de conocimiento
 
+## 2026-11-05 (Consorcio, bloques 37) — `LECCIONES-APRENDIDAS.md` L-118 y L-119
+- L-118: al romper código a propósito (L-060), guardar el estado con `git stash` o `git diff > parche`, no con copias sueltas de archivos: si dos archivos tienen el mismo nombre, el segundo no se copia. Después de restaurar, `git diff --stat` debe coincidir con el de antes.
+- L-119: un test de contrato que compara rutas y métodos contra el OpenAPI no detecta un cuerpo incompleto; el formulario debe probarse al menos una vez con un pedido real, o los tipos del cliente se generan desde el OpenAPI.
+
+
 ## 2026-11-04 (noche) — L-086
 - Lección nueva L-086: los e2e con `next start` prueban el último build, no la rama actual (falla espuria al revisar `master` de restaurante-san-andres tras compilar otra rama). Agregada al índice por tema en «CI, pipeline y dependencias» y en «Frontend, e2e y HTTP».
 - Revisado el pendiente de nvm de la entrada de la tarde: `~/.profile` sigue sin cargarlo, pero `node`/`npx` ya se ven desde un shell no interactivo porque Claude Code hereda el `PATH` de la terminal desde la que se lanza (`~/.bashrc` carga nvm). Si se abre Claude Code desde el menú o un acceso directo, no lo verá: ahí sigue haciendo falta cargarlo desde `~/.profile` (L-085).
@@ -26,6 +31,84 @@
 - `HERRAMIENTAS-Y-PLUGINS.md`: estado en Linux (Playwright y karellen-lsp no conectan), Artifacts y Claude Docs agregados.
 - `.gitattributes`: solo los HTML de `07-grafos/` como binarios (`muestra.html` vuelve a mostrar diferencias).
 - No hecho: deduplicar físicamente las reglas repetidas entre plantilla, guía y documentos (se optó por declarar la fuente de cada una); regenerar los grafos; volver a correr los laboratorios en Linux.
+## 2026-11-02 (Consorcio, auditoría con agentes) — `LECCIONES-APRENDIDAS.md` L-116 y L-117
+- L-117: una prueba de carrera que sigue pasando sin la protección no prueba esa protección; se nombra el invariante, no el mecanismo.
+- L-116: al auditar un repo clonado se listan todas las ramas antes de afirmar qué hay; el informe dice qué rama y commit revisó.
+- Segunda prueba de agentes sobre código real (6 en paralelo sobre FastAPI + React): los 3 hallazgos comprobados a mano fueron ciertos; uno (interés perdido al anular tras emitir) se reprodujo con un test. Informe en `Consorcio/docs/auditoria-2026-11-02.md`.
+
+## 2026-10-19 (Gestion-canchas, ejecutar para ver) — `LECCIONES-APRENDIDAS.md` L-114
+- L-114: al entregar una app para verla se entregan también un usuario por rol y sus credenciales en un `.txt` de `docs/` ignorado por git. Regla añadida al `CLAUDE.md` global.
+
+## 2026-10-19 (Gestion-canchas, revisión con agentes sobre código real) — `LECCIONES-APRENDIDAS.md` L-113, `HERRAMIENTAS-Y-PLUGINS.md` §5
+- Primera prueba de 6 agentes propios sobre código real (no un caso sembrado): hallazgos con archivo y línea, los tres comprobados a mano fueron ciertos. Resultados, solapamiento y límites en HERRAMIENTAS-Y-PLUGINS §5; lista completa en `Gestion-canchas/docs/revision-con-agentes-2026-10-19.md`.
+- L-113: «corregido» en una lección o changelog se comprueba contra el código. `revisor-lecciones` halló que L-111 daba por resuelta la pantalla de puntos y no lo estaba (anotado como repetición en L-111).
+- Primer bloque de correcciones aplicado en el proyecto (frontend y defectos pequeños, con pruebas rojas primero). Pendientes: ocho agentes sin probar en código real y las correcciones de dinero y concurrencia.
+
+## 2026-10-19 (agentes propios e ideas del repo ECC) — `01-fundamentos/HERRAMIENTAS-Y-PLUGINS.md` secciones 5 y 6
+- Se crearon 6 agentes globales en `C:\Users\Jose\.claude\agents\` (`planificador`, `revisor-lecciones`, `revisor-seguridad-api`, `revisor-base-datos`, `guia-tdd`, `cazador-fallos-silenciosos`). Cada uno lee esta carpeta al ejecutarse; no se duplican reglas. **Aún no probados** en un proyecto real.
+- Se evaluó el repo affaan-m/ECC (agentes, skills, hooks, memoria). No se instaló ni se copió código. Las ideas aprovechables quedaron anotadas como pendientes en la sección 6 de HERRAMIENTAS-Y-PLUGINS, con las cautelas de seguridad de su README. Limitación: solo se leyeron el README y la lista de nombres de agentes, no el código ni los prompts.
+- Mismo día, segunda tanda: 8 agentes más (`revisor-lenguaje`, `resolvedor-build`, `analizador-pruebas`, `limpiador-refactor`, `actualizador-docs`, `ejecutor-e2e`, `minero-especificaciones`, `evaluador-agentes`), 14 en total. Se leyeron en crudo 6 agentes de ECC (sin clonar) y se adaptaron ideas: gravedad de huecos, formato requisito/invariante/escenario, falsos positivos de secretos, «ante la duda no elimines». Esos 6 no tienen envío de datos ni URLs; riesgos: `npx`/`npm` que descargan, `rm -rf` en el de builds, `Bash` amplio. El resto de los 71 agentes no se revisó.
+- Prueba de 6 agentes (`revisor-lecciones`, `revisor-base-datos`, `revisor-lenguaje`, `revisor-seguridad-api`, `cazador-fallos-silenciosos`, `analizador-pruebas`) contra un caso aislado con 12 defectos sembrados (no se tocó `restaurante-san-andres`): detectaron 11 a 12 cada uno, sin falsos positivos relevantes y con mucho solapamiento. Ajustes a 4 prompts (documentos obligatorios, criterio de gravedad, enteros en centavos). Resultados y límites en HERRAMIENTAS-Y-PLUGINS sección 5.
+- Pendiente: probar los 6 sobre código real del proyecto (defectos sutiles) y los otros 8 agentes (`planificador`, `guia-tdd`, `resolvedor-build`, `limpiador-refactor`, `actualizador-docs`, `ejecutor-e2e`, `minero-especificaciones`, `evaluador-agentes`). Los agentes nuevos requieren reiniciar la sesión para registrarse.
+
+## 2026-10-19 (Gestion-canchas, ABM de reglas de racha) — sin lecciones nuevas
+- ABM de reglas de racha (cuarta pestaña del catálogo). La lección L-111 se aplicó de forma preventiva (consumidores listados y prueba roja antes de escribir) y se anotó la tercera aparición del defecto. La validación de descuento pasó a un módulo compartido con prueba propia (L-112). Primera e2e de una racha de punta a punta (regla → alquileres completados → cupón). El ABM de catálogo ya está validado en cuatro entidades del mismo proyecto; sigue pendiente aportar la receta cuando se use en un segundo proyecto.
+
+## 2026-10-19 (Gestion-canchas, ABM de premios) — `LECCIONES-APRENDIDAS.md` L-111 y L-112
+- ABM de premios del frontend (misma estructura que canchas y elementos). L-111: al agregar baja lógica a una entidad se revisan todas las pantallas que la consumen (segunda vez que pasa: elementos y premios). L-112: «como máximo dos decimales» se valida sobre el texto, no con `valor * 100` (coma flotante). Aporte pendiente a esta carpeta: receta de ABM con baja lógica y conflicto de versión (ya validada en tres entidades del mismo proyecto; falta un segundo proyecto).
+
+## 2026-10-19 (Gestion-canchas, pantalla de clientes) — `LECCIONES-APRENDIDAS.md` L-110
+- Pantalla de clientes del frontend (listado con búsqueda, alta sin cuenta, edición con versión, baja solo del administrador). L-110: no describir lo que acepta un endpoint sin leer su validador o probarlo (se había dicho «alcanza con el nombre» y la API exige además email o teléfono). Hallazgo de backend registrado en el proyecto (editar el correo de un cliente con cuenta desincroniza ficha e ingreso).
+
+## 2026-10-19 (Gestion-canchas, tema claro/oscuro) — `LECCIONES-APRENDIDAS.md` L-109
+- Selector de tema claro / oscuro / dispositivo en el frontend (`data-tema` en `<html>`, `color-scheme`, script externo anti-parpadeo, bloque oscuro de tokens declarado dos veces con prueba de paridad). L-109: con selector manual nada puede depender solo de `prefers-color-scheme` (el logo con `<picture media>` fue el caso). Aporte pendiente a `09-diseno-visual/`: receta del selector de tema (no se copió por no haberse validado en un segundo proyecto).
+
+## 2026-10-19 (Gestion-canchas, e2e del frontend) — `LECCIONES-APRENDIDAS.md` L-105 a L-108
+- Primera prueba e2e en navegador (Playwright) contra la API y PostgreSQL reales: 10 escenarios (registro, reserva con elementos y cupón, doble reserva, cobros, completar, puntos, canje). Encontró tres defectos que 48 pruebas unitarias con servidor simulado no veían: importe mostrado como `$ 2.250,5` (L-105, y el test lo consagraba por usar `toContain`), cupón usado que seguía ofreciéndose por caché sin invalidar (L-106) y aviso de éxito perdido por `key={saldo}` que remontaba el formulario (L-107). L-108: `Start-Process -Wait` espera a los hijos y stderr aborta con `Stop` en scripts de orquestación. Receta: `Gestion-canchas/scripts/e2e.ps1` + `web/e2e/` (base descartable, API y front levantados por `playwright.config.ts`, escenario «turno ya empezado» armado por SQL). Aporte pendiente a esta carpeta: plantilla de e2e para proyectos nuevos (no se copió por no haberse validado en un segundo proyecto).
+
+## 2026-10-17 (Gestion-canchas, frontend v1) — `LECCIONES-APRENDIDAS.md` L-102 a L-104
+- Primer frontend real con la base de diseño: variante verde/blanco/negro de «Naranja señal» («Verde cancha»: mismos principios, acento verde medido AA), logo ZainSoft en portada, mobile first. Lecciones: logo sobre fondo oscuro (píldora blanca) y falsos positivos del PID en scripts de arranque. Después se construyeron cobros, puntos y premios, y el ABM de canchas y elementos (L-104: un campo numérico vacío no es 0). Detalle en `Gestion-canchas/docs/frontend.md`; lo no verificado y el plan en `Gestion-canchas/docs/frontend-pendientes.md`. Aporte pendiente a esta carpeta: la variante «Verde cancha» de los tokens (hoy solo vive en el proyecto) y la receta de ABM con conflicto de versión; no se copiaron por no haberse validado en más de un proyecto.
+
+## 2026-10-16 (kit ZainSoft) — `09-diseno-visual/recursos-zainsoft/`
+- Copiados del repo propio `Enterprice-portafolio` (commit `6c408ef`) los logos (claro, oscuro, icono, Open Graph, favicons), el pie de página, la cabecera, el botón de WhatsApp, íconos, validación de URLs y encabezados de seguridad, más los enlaces, datos de contacto, equipo y tokens de marca. El `README.md` del kit explica cómo reutilizarlos y que `Footer.tsx` hay que desacoplarlo del panel de admin. No se copiaron fotos del equipo ni capturas de clientes.
+
+
+## 2026-10-16 (revisión de la carpeta + referencia se7en) — `09-diseno-visual/07-referencia-se7en-estudio-oscuro-editorial.md`
+- Revisión de lo escrito por otras sesiones: README con conteo desactualizado (53 lecciones/L-078 → 76/L-101) y sin la fila del documento de portafolio; `Lecciones aprendida del portafolio.md` renombrado a `06-lecciones-portafolio.md` (convención numerada, sin espacios); la repetición de L-054 que estaba dentro de L-100 pasó a L-054 (regla de numeración); L-099 y L-100 completadas con «Cómo verificarlo». El verificador de lecciones queda en OK.
+- Documento nuevo `07`: componentes, tokens, tipografía, interacciones y receta de una página de estilo estudio oscuro/editorial, analizada de se7en.com.ar a partir de su HTML/CSS/JS (no se pudo abrir en navegador: falta Chrome para Playwright; lo dependiente de JS en ejecución está marcado como deducido).
+
+
+## 2026-10-16 (Gestion-canchas, refactorización de responsabilidades) — `02-arquitectura/04-revision-de-responsabilidades.md`, `LECCIONES-APRENDIDAS.md` L-097 a L-101
+- Documento nuevo: la revisión de responsabilidades es una **compuerta propia**, distinta de las pruebas funcionales. «Los tests pasan» no es argumento para dejar o postergar un problema de diseño (L-101). Incluye 7 señales medibles, umbrales (≤ 3 parámetros, ≤ 10 colaboradores por servicio, ≤ 8 métodos por interfaz de lecturas, una clase por archivo), pruebas de arquitectura y recetas probadas.
+- `GUIA-APP-ROBUSTA.md`: pruebas de arquitectura desde la Fase 2; revisión de responsabilidades en los criterios de terminado de las Fases 3 y 5. `README.md`: nueva fila en el mapa. `04-plantillas/CLAUDE.md.plantilla`: regla y checklist.
+- Caso de origen: se había propuesto no dividir `Reserva` «porque los 279 tests ya la protegen»; la revisión con criterios encontró además un servicio con 6 agregados, una interfaz de 15 métodos y 11 firmas con más de 3 parámetros. Resultado: 9 pasos de refactorización con la suite como red de seguridad.
+- L-097 a L-100 (mismo bloque): reloj único para validar tokens, `ILike` de Npgsql sin escape por defecto, EF no traduce `new Registro(entidad, …)` en consultas compuestas, `UseExceptionHandler` borra encabezados.
+
+## 2026-10-15 (crm, Google Sheets real) — `LECCIONES-APRENDIDAS.md` L-096
+- Primera prueba con una cuenta de servicio de Google real: la clave y la API de Sheets funcionan, pero la cuenta tiene 0 bytes de Drive y no puede crear hojas (`storageQuotaExceeded`). La receta cambia a «una persona crea la hoja y la comparte como Editor con la cuenta de servicio; la plataforma la vincula, verifica el acceso y escribe filas con `values.append`, `valueInputOption=RAW`». Alcance mínimo de la cuenta: solo `spreadsheets` (sin Drive).
+
+## 2026-10-15 (crm, permisos de soporte) — `LECCIONES-APRENDIDAS.md` L-095
+- La configuración de las cuentas de los clientes pasa a ser solo del superadmin (servicio de mantenimiento) y el catálogo depende de un plan por negocio (`autogestion_catalogo`). Receta probada: política en una dependencia con etiqueta que lee el test de la matriz, el rol se vuelve a leer de la base en cada petición (el cambio de plan es inmediato), el panel solo oculta/deshabilita y el servidor impone (403), y un e2e que llama a la API sin pasar por la pantalla.
+
+## 2026-10-15 (crm, hoja de Google por canal y Docker) — `LECCIONES-APRENDIDAS.md` L-093 y L-094
+- Primera ejecución real de Docker Compose en este equipo (Docker Desktop en `D:\Docker`, datos de WSL fuera de la carpeta de instalación: el instalador rechaza `--wsl-default-data-root` dentro de `--installation-dir`). Probado: arranque, migraciones, HTTPS local, respaldo verificado, reinicio sin pérdida de datos.
+- Nueva receta probada con un Google simulado (no con el real): una hoja por canal, creada y compartida por una cuenta de servicio, con exportación de pedidos por outbox (`app/services/sheets_service.py`). Se usó `google-auth` + `requests` contra las APIs REST en vez del SDK completo, y escritura con `valueInputOption=RAW` para que Google no interprete fórmulas.
+
+## 2026-10-15 (crm, CI) — `LECCIONES-APRENDIDAS.md` L-092
+- El CI de GitHub se ejecutó por primera vez: estaba en rojo por el socket de PostgreSQL (L-092); corregido, quedó en verde (backend, panel, e2e e imágenes de Docker). El `docker compose up` sigue sin ejecutarse.
+
+## 2026-10-15 (crm, motor + API + panel + despliegue) — `LECCIONES-APRENDIDAS.md` L-087 a L-091
+- Del bloque de integración completa (motor conversacional multinegocio, API con sesiones, panel React, 524 pruebas de backend, 64 unitarias y 16 en navegador real): los registros de `httpx` filtran secretos en las URL (L-087), jsdom no detecta lo que rompe en un navegador real (L-088), el control de origen/CSRF detrás de un proxy HTTPS (L-089), el doble de prueba solo reemplaza la salida (L-090) y la validación de seguridad que solo avisa (L-091).
+- Primera vez que se prueba en este equipo: Playwright con Edge (`channel: "msedge"`) contra un backend real; funcionó sin instalar navegadores. Docker/Caddy/CI quedaron escritos y **no ejecutados** (no hay Docker): ver L-068.
+- Detalle del proyecto: `Lecciones del bot.md` en la raíz del repositorio del bot.
+
+## 2026-10-15 (crm) — `01-fundamentos/LECCIONES-APRENDIDAS.md` L-120 a L-123
+- Del bloque "CRM unificado, etapa 1" (esquema multinegocio en PostgreSQL con Alembic, configuración por canal, 130 tests): una carrera se reproduce con barrera y no con pausa (L-120), SQLite+SQLAlchemy con savepoints y claves foráneas (L-121), base de tests clonada de una plantilla migrada (L-122) y restricciones con nombre para que funcione el `downgrade` (L-123). Se agregó un "Se repitió" a L-054 (heredoc).
+- Recetas ya probadas contra PostgreSQL 18.4 real en este bloque: claves foráneas compuestas `(negocio_id, id)` como aislamiento entre inquilinos (la base rechaza el dato aunque falle el filtro de la aplicación), índices únicos parciales, `config_version = config_version + 1` atómico frente a leer y escribir desde Python, secretos AES-GCM ligados a su contexto.
+
+## 2026-10-09 (portafolio) — `09-diseno-visual/06-lecciones-portafolio.md`
+- Lecciones de diseño de la sesión del portafolio Enterprise: mazo de cartas (carrusel apilado), «más chico» no es «más angosto», mobile first con ilustración reducida, no repetir elementos entre secciones, y cuándo no usar «Naranja señal».
+- Deslizar con dedo real, lector de pantalla y axe quedan sin probar (anotado en el documento).
 
 ## 2026-10-09 (frontend-slides) — `09-diseno-visual/05-presentaciones-html-frontend-slides.md`
 - Analizado el artículo de Webreactiva y contrastado con el repo `zarazhangrui/frontend-slides` (MIT; leídos `SKILL.md` y `viewport-base.css`). Veredicto: útil pero secundario; no instalado (skill de terceros con scripts).

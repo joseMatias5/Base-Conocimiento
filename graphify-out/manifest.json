@@ -1,0 +1,614 @@
+{
+  "05-referencia-proyecto-san-andres/codigo/api-error.ts": {
+    "mtime": 1791375024.2775395,
+    "seen": 1791396644.7931285,
+    "ast_hash": "b2a90158c123bc076c83cfd57d2c8645",
+    "semantic_hash": "b2a90158c123bc076c83cfd57d2c8645"
+  },
+  "05-referencia-proyecto-san-andres/codigo/api-guards.test.ts": {
+    "mtime": 1791375024.5540526,
+    "seen": 1791396644.7931345,
+    "ast_hash": "9ec776cb5ef2b9fe1fb5334cd4297ff1",
+    "semantic_hash": "9ec776cb5ef2b9fe1fb5334cd4297ff1"
+  },
+  "05-referencia-proyecto-san-andres/codigo/auth.ts": {
+    "mtime": 1791375024.0834682,
+    "seen": 1791396644.7931368,
+    "ast_hash": "edb64ddac4c65d74e204bf63933ae1a2",
+    "semantic_hash": "edb64ddac4c65d74e204bf63933ae1a2"
+  },
+  "05-referencia-proyecto-san-andres/codigo/integracion-sqlite.test.ts": {
+    "mtime": 1791375024.4870293,
+    "seen": 1791396644.7931387,
+    "ast_hash": "7b95ed6065c60cbcdd9e6326b75bef28",
+    "semantic_hash": "7b95ed6065c60cbcdd9e6326b75bef28"
+  },
+  "05-referencia-proyecto-san-andres/codigo/migraciones.test.ts": {
+    "mtime": 1791375024.6160343,
+    "seen": 1791396644.7931402,
+    "ast_hash": "3b27e9ce4f63421b6419e9dd401580a9",
+    "semantic_hash": "3b27e9ce4f63421b6419e9dd401580a9"
+  },
+  "05-referencia-proyecto-san-andres/codigo/migraciones.ts": {
+    "mtime": 1791375024.0249546,
+    "seen": 1791396644.7931416,
+    "ast_hash": "518c4a31a1250d0a1c1853afd48365cc",
+    "semantic_hash": "518c4a31a1250d0a1c1853afd48365cc"
+  },
+  "05-referencia-proyecto-san-andres/codigo/money.ts": {
+    "mtime": 1791375023.9212685,
+    "seen": 1791396644.793143,
+    "ast_hash": "6f5d6f29db99eb313628511aea20f481",
+    "semantic_hash": "6f5d6f29db99eb313628511aea20f481"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pedidos.ts": {
+    "mtime": 1791375023.9716012,
+    "seen": 1791396644.7931442,
+    "ast_hash": "f0761cc6fc9e4b5efab337c0a742d903",
+    "semantic_hash": "f0761cc6fc9e4b5efab337c0a742d903"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/contratos-pantallas.test.ts": {
+    "mtime": 1791383427.512607,
+    "seen": 1791396644.7931457,
+    "ast_hash": "69c7c4a4cede2f5841e4f26cb8ff5bd0",
+    "semantic_hash": "69c7c4a4cede2f5841e4f26cb8ff5bd0"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/e2e/accesibilidad.spec.ts": {
+    "mtime": 1791385866.0888002,
+    "seen": 1791396644.7931468,
+    "ast_hash": "c211bfec120c71025ccb661c8477111f",
+    "semantic_hash": "c211bfec120c71025ccb661c8477111f"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/e2e/arrancar-servidor.mjs": {
+    "mtime": 1791379142.7986689,
+    "seen": 1791396644.7931485,
+    "ast_hash": "ef3282c71204b5efaa03a406cbe3f2e8",
+    "semantic_hash": "ef3282c71204b5efaa03a406cbe3f2e8"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/e2e/ayudas.ts": {
+    "mtime": 1791379142.7615826,
+    "seen": 1791396644.79315,
+    "ast_hash": "d4d593aee51b818d760002ddc92d9743",
+    "semantic_hash": "d4d593aee51b818d760002ddc92d9743"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/e2e/flujo-critico.spec.ts": {
+    "mtime": 1791379142.77438,
+    "seen": 1791396644.793151,
+    "ast_hash": "d0dd3dc216e66427b5194ce8627b305f",
+    "semantic_hash": "d0dd3dc216e66427b5194ce8627b305f"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/e2e/ingreso.spec.ts": {
+    "mtime": 1791379142.7888927,
+    "seen": 1791396644.7931526,
+    "ast_hash": "5f7001234c566a28f52ed2b54b6f4d7a",
+    "semantic_hash": "5f7001234c566a28f52ed2b54b6f4d7a"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/fakeDb.ts": {
+    "mtime": 1791379143.0234542,
+    "seen": 1791396644.7931535,
+    "ast_hash": "0a5c63340ebcb2df1e557917672d9c90",
+    "semantic_hash": "0a5c63340ebcb2df1e557917672d9c90"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/money-propiedades.test.ts": {
+    "mtime": 1791379142.9773853,
+    "seen": 1791396644.7931547,
+    "ast_hash": "2e3d844d603b91d6f5458fd9f8889e3b",
+    "semantic_hash": "2e3d844d603b91d6f5458fd9f8889e3b"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/playwright.config.ts": {
+    "mtime": 1791379142.8914504,
+    "seen": 1791396644.7931561,
+    "ast_hash": "54ed4b5ea5866230bbefcf0b34c74630",
+    "semantic_hash": "54ed4b5ea5866230bbefcf0b34c74630"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/stryker.config.json": {
+    "mtime": 1791379142.9022937,
+    "seen": 1791396644.793157,
+    "ast_hash": "72754cea8a1947aeb12ca0f230a0c8f5",
+    "semantic_hash": "72754cea8a1947aeb12ca0f230a0c8f5"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/vitest.config.ts": {
+    "mtime": 1791379142.9112349,
+    "seen": 1791396644.7931583,
+    "ast_hash": "9f6f89d17d6604a1fa51d4634809e658",
+    "semantic_hash": "9f6f89d17d6604a1fa51d4634809e658"
+  },
+  "05-referencia-proyecto-san-andres/codigo/rate-limit.ts": {
+    "mtime": 1791375024.1587825,
+    "seen": 1791396644.7931597,
+    "ast_hash": "8fd94cc6861ebdc81abace6de6cc7418",
+    "semantic_hash": "8fd94cc6861ebdc81abace6de6cc7418"
+  },
+  "05-referencia-proyecto-san-andres/codigo/session.ts": {
+    "mtime": 1791375024.3426795,
+    "seen": 1791396644.793161,
+    "ast_hash": "1c5ad60a57dc22a1815abab913297cee",
+    "semantic_hash": "1c5ad60a57dc22a1815abab913297cee"
+  },
+  "05-referencia-proyecto-san-andres/codigo/transaccion.ts": {
+    "mtime": 1791375023.862425,
+    "seen": 1791396644.7931619,
+    "ast_hash": "3c26147dba78d86d3926f0ccf0817674",
+    "semantic_hash": "3c26147dba78d86d3926f0ccf0817674"
+  },
+  "05-referencia-proyecto-san-andres/codigo/validacion.ts": {
+    "mtime": 1791375024.2302253,
+    "seen": 1791396644.7931638,
+    "ast_hash": "dd7d682eb8aa4cfa29aaaaaf2b7e3da3",
+    "semantic_hash": "dd7d682eb8aa4cfa29aaaaaf2b7e3da3"
+  },
+  "07-grafos/conocimiento-global/graph.json": {
+    "mtime": 1791375950.9681735,
+    "seen": 1791396644.7931647,
+    "ast_hash": "f84ede85f4d2132ec49510e074334849",
+    "semantic_hash": "f84ede85f4d2132ec49510e074334849"
+  },
+  "07-grafos/restaurante-san-andres/graph.json": {
+    "mtime": 1791375950.9003613,
+    "seen": 1791396644.7931662,
+    "ast_hash": "d0b303dde63e312b320aee3b759817f3",
+    "semantic_hash": "d0b303dde63e312b320aee3b759817f3"
+  },
+  "08-laboratorios/lab1-postgres-concurrencia/package.json": {
+    "mtime": 1791388315.7845953,
+    "seen": 1791396644.793167,
+    "ast_hash": "db9a89d9a54b5d18fc2906f2854f6aea",
+    "semantic_hash": "db9a89d9a54b5d18fc2906f2854f6aea"
+  },
+  "08-laboratorios/lab1-postgres-concurrencia/src/db.js": {
+    "mtime": 1791388473.477,
+    "seen": 1791396644.7931683,
+    "ast_hash": "39cf524214ab92e302a238c6a895ae51",
+    "semantic_hash": "39cf524214ab92e302a238c6a895ae51"
+  },
+  "08-laboratorios/lab1-postgres-concurrencia/test/concurrencia.test.js": {
+    "mtime": 1791388372.1041045,
+    "seen": 1791396644.7931697,
+    "ast_hash": "7bd1f985077097c3cfc7e18596472a67",
+    "semantic_hash": "7bd1f985077097c3cfc7e18596472a67"
+  },
+  "08-laboratorios/lab2-csharp-cobros/Lab2.sln": {
+    "mtime": 1791388594.3877487,
+    "seen": 1791396644.7931707,
+    "ast_hash": "251fc43c29cd2c516fe042d5951d0300",
+    "semantic_hash": "251fc43c29cd2c516fe042d5951d0300"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Api/Api.csproj": {
+    "mtime": 1791388596.6096845,
+    "seen": 1791396644.793172,
+    "ast_hash": "51c5fd8cb2a5bce3b617c2a6c6f0b961",
+    "semantic_hash": "51c5fd8cb2a5bce3b617c2a6c6f0b961"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Api/Program.cs": {
+    "mtime": 1791388624.6018705,
+    "seen": 1791396644.7931733,
+    "ast_hash": "4af01196ce36092f08fc0e36921f3707",
+    "semantic_hash": "4af01196ce36092f08fc0e36921f3707"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Api/Properties/launchSettings.json": {
+    "mtime": 1791388570.8001134,
+    "seen": 1791396644.7931743,
+    "ast_hash": "0a3da004a1f270fc173ae63929d7de11",
+    "semantic_hash": "0a3da004a1f270fc173ae63929d7de11"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Api/appsettings.Development.json": {
+    "mtime": 1791388570.775489,
+    "seen": 1791396644.7931755,
+    "ast_hash": "804b473502a4c415cf75db61c56c32aa",
+    "semantic_hash": "804b473502a4c415cf75db61c56c32aa"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Api/appsettings.json": {
+    "mtime": 1791388570.775489,
+    "seen": 1791396644.7931767,
+    "ast_hash": "f7e65dde4e5533740a0d57ac9355c0e8",
+    "semantic_hash": "f7e65dde4e5533740a0d57ac9355c0e8"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Aplicacion/Aplicacion.csproj": {
+    "mtime": 1791388595.0717058,
+    "seen": 1791396644.7931776,
+    "ast_hash": "995586f4c252e869dee64e29544126fa",
+    "semantic_hash": "995586f4c252e869dee64e29544126fa"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Aplicacion/Cobros.cs": {
+    "mtime": 1791388624.189204,
+    "seen": 1791396644.7931788,
+    "ast_hash": "94bf12c4e5bbc31ce946827f96eb260b",
+    "semantic_hash": "94bf12c4e5bbc31ce946827f96eb260b"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Dominio/Dominio.cs": {
+    "mtime": 1791388623.9654806,
+    "seen": 1791396644.79318,
+    "ast_hash": "63ec3ad9bf0bbc249b3af1c65dde64ea",
+    "semantic_hash": "63ec3ad9bf0bbc249b3af1c65dde64ea"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Dominio/Dominio.csproj": {
+    "mtime": 1791388566.3294811,
+    "seen": 1791396644.7931812,
+    "ast_hash": "a09b26111c660da58a84b7d66e16c694",
+    "semantic_hash": "a09b26111c660da58a84b7d66e16c694"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Infraestructura/CobrosNpgsql.cs": {
+    "mtime": 1791388624.396688,
+    "seen": 1791396644.7931824,
+    "ast_hash": "bdf5001916b7536d7431c82f459a96b0",
+    "semantic_hash": "bdf5001916b7536d7431c82f459a96b0"
+  },
+  "08-laboratorios/lab2-csharp-cobros/src/Infraestructura/Infraestructura.csproj": {
+    "mtime": 1791388603.1309004,
+    "seen": 1791396644.7931836,
+    "ast_hash": "4d19411fa15ebf566aa07f43a86041bf",
+    "semantic_hash": "4d19411fa15ebf566aa07f43a86041bf"
+  },
+  "08-laboratorios/lab2-csharp-cobros/test/Pruebas/PostgresFixture.cs": {
+    "mtime": 1791389289.2211523,
+    "seen": 1791396644.7931848,
+    "ast_hash": "3c9886150cd1af06aa4f46960889caac",
+    "semantic_hash": "3c9886150cd1af06aa4f46960889caac"
+  },
+  "08-laboratorios/lab2-csharp-cobros/test/Pruebas/Pruebas.cs": {
+    "mtime": 1791389343.784482,
+    "seen": 1791396644.7931862,
+    "ast_hash": "05cb126ff2117636141b177c244c7634",
+    "semantic_hash": "05cb126ff2117636141b177c244c7634"
+  },
+  "08-laboratorios/lab2-csharp-cobros/test/Pruebas/Pruebas.csproj": {
+    "mtime": 1791388659.9496765,
+    "seen": 1791396644.7931874,
+    "ast_hash": "53bbac2ac963a7fb8f6040f887f970cd",
+    "semantic_hash": "53bbac2ac963a7fb8f6040f887f970cd"
+  },
+  "08-laboratorios/lab3-respaldo-ci/package.json": {
+    "mtime": 1791389462.5624263,
+    "seen": 1791396644.7931893,
+    "ast_hash": "4cdd159122ecb26cd3a34bd1845bc0fe",
+    "semantic_hash": "4cdd159122ecb26cd3a34bd1845bc0fe"
+  },
+  "08-laboratorios/lab3-respaldo-ci/src/ci.mjs": {
+    "mtime": 1791389463.6458633,
+    "seen": 1791396644.7931905,
+    "ast_hash": "1f83d45badf0fcb46189773943bfede1",
+    "semantic_hash": "1f83d45badf0fcb46189773943bfede1"
+  },
+  "08-laboratorios/lab3-respaldo-ci/src/respaldo.js": {
+    "mtime": 1791389463.2771685,
+    "seen": 1791396644.7931914,
+    "ast_hash": "8c23291317a95941ef7b8a80db8450b0",
+    "semantic_hash": "8c23291317a95941ef7b8a80db8450b0"
+  },
+  "08-laboratorios/lab3-respaldo-ci/src/servidor.js": {
+    "mtime": 1791389463.0292828,
+    "seen": 1791396644.7931926,
+    "ast_hash": "d6edfd7a4cce09287ee9ab3089e4b278",
+    "semantic_hash": "d6edfd7a4cce09287ee9ab3089e4b278"
+  },
+  "08-laboratorios/lab3-respaldo-ci/test/respaldo.test.js": {
+    "mtime": 1791389505.7166674,
+    "seen": 1791396644.7931938,
+    "ast_hash": "9cfa7e0fb120f42e13e9b37616fecf01",
+    "semantic_hash": "9cfa7e0fb120f42e13e9b37616fecf01"
+  },
+  "08-laboratorios/lab4-frontend-seguridad/package.json": {
+    "mtime": 1791389649.2843773,
+    "seen": 1791396644.7931948,
+    "ast_hash": "c8650ed33454bc436216fa740983740c",
+    "semantic_hash": "c8650ed33454bc436216fa740983740c"
+  },
+  "08-laboratorios/lab4-frontend-seguridad/playwright.config.js": {
+    "mtime": 1791389693.4305038,
+    "seen": 1791396644.7931957,
+    "ast_hash": "c489d9518c6c3358c8e4c707e7d210f9",
+    "semantic_hash": "c489d9518c6c3358c8e4c707e7d210f9"
+  },
+  "08-laboratorios/lab4-frontend-seguridad/public/app.js": {
+    "mtime": 1791391385.4635239,
+    "seen": 1791396644.793197,
+    "ast_hash": "14af07dd1c170957c49eb213e86da8cd",
+    "semantic_hash": "14af07dd1c170957c49eb213e86da8cd"
+  },
+  "08-laboratorios/lab4-frontend-seguridad/src/servidor.mjs": {
+    "mtime": 1791391385.648319,
+    "seen": 1791396644.793198,
+    "ast_hash": "86e8f5f7a247e3a3e80bd79f4dc8f657",
+    "semantic_hash": "86e8f5f7a247e3a3e80bd79f4dc8f657"
+  },
+  "08-laboratorios/lab4-frontend-seguridad/test/a11y.spec.js": {
+    "mtime": 1791389718.9733074,
+    "seen": 1791396644.793199,
+    "ast_hash": "e3b73cf661db191ee00f7b356b015152",
+    "semantic_hash": "e3b73cf661db191ee00f7b356b015152"
+  },
+  "08-laboratorios/lab4-frontend-seguridad/test/e2e.spec.js": {
+    "mtime": 1791391445.0136826,
+    "seen": 1791396644.7932005,
+    "ast_hash": "9a26b154ee732c04cea2d46396b4fcc4",
+    "semantic_hash": "9a26b154ee732c04cea2d46396b4fcc4"
+  },
+  "08-laboratorios/lab4-frontend-seguridad/test/seguridad.spec.js": {
+    "mtime": 1791389719.1509645,
+    "seen": 1791396644.7932014,
+    "ast_hash": "77e279fba792319df08ff74914846044",
+    "semantic_hash": "77e279fba792319df08ff74914846044"
+  },
+  "herramientas/verificar-lecciones.py": {
+    "mtime": 1791395745.8273065,
+    "seen": 1791396644.7932026,
+    "ast_hash": "561031481a9c57d1eec20090ad103265",
+    "semantic_hash": "561031481a9c57d1eec20090ad103265"
+  },
+  "01-fundamentos/GUIA-APP-ROBUSTA.md": {
+    "mtime": 1791393626.4392684,
+    "seen": 1791396644.7932038,
+    "ast_hash": "b1f18b1f15c5cb30506b9dcffc10f52a",
+    "semantic_hash": "b1f18b1f15c5cb30506b9dcffc10f52a"
+  },
+  "01-fundamentos/HERRAMIENTAS-Y-PLUGINS.md": {
+    "mtime": 1791389727.0559843,
+    "seen": 1791396644.7932048,
+    "ast_hash": "ff28bce03f6dcb4e9a4bc6c2efb07e50",
+    "semantic_hash": "ff28bce03f6dcb4e9a4bc6c2efb07e50"
+  },
+  "01-fundamentos/LECCIONES-APRENDIDAS.md": {
+    "mtime": 1791395737.6422513,
+    "seen": 1791396644.793206,
+    "ast_hash": "3dc9bd139c318dd6bb03091bae560dc8",
+    "semantic_hash": "3dc9bd139c318dd6bb03091bae560dc8"
+  },
+  "02-arquitectura/02-backend-por-tecnologia.md": {
+    "mtime": 1791389395.2869465,
+    "seen": 1791396644.7932074,
+    "ast_hash": "9af8583073407cfe4a1c03c563a5b747",
+    "semantic_hash": "9af8583073407cfe4a1c03c563a5b747"
+  },
+  "02-arquitectura/03-diseno-de-api-y-seguridad.md": {
+    "mtime": 1791375223.1801713,
+    "seen": 1791396644.7932084,
+    "ast_hash": "9427a4e00e2edc6aa5b48b05770f072c",
+    "semantic_hash": "9427a4e00e2edc6aa5b48b05770f072c"
+  },
+  "02-arquitectura/CLAUDE-arquitectura-base.md": {
+    "mtime": 1791375950.5842705,
+    "seen": 1791396644.7932096,
+    "ast_hash": "46da74b6ae4849d9e91ecaeb881171d0",
+    "semantic_hash": "46da74b6ae4849d9e91ecaeb881171d0"
+  },
+  "03-base-de-datos/01-eleccion-de-base-de-datos.md": {
+    "mtime": 1791375094.4995248,
+    "seen": 1791396644.7932105,
+    "ast_hash": "6cc29a35cbd779e140017844e7cba3da",
+    "semantic_hash": "6cc29a35cbd779e140017844e7cba3da"
+  },
+  "03-base-de-datos/02-transacciones-y-atomicidad.md": {
+    "mtime": 1791388553.134942,
+    "seen": 1791396644.7932117,
+    "ast_hash": "c5bede16dc4de2d870a12f2ebd10cde1",
+    "semantic_hash": "c5bede16dc4de2d870a12f2ebd10cde1"
+  },
+  "03-base-de-datos/03-abm-robusto.md": {
+    "mtime": 1791375161.482708,
+    "seen": 1791396644.793213,
+    "ast_hash": "38deae986dc99badfd41e9a1654058f4",
+    "semantic_hash": "38deae986dc99badfd41e9a1654058f4"
+  },
+  "03-base-de-datos/04-esquema-migraciones-respaldos.md": {
+    "mtime": 1791375161.6992257,
+    "seen": 1791396644.7932138,
+    "ast_hash": "845b314223670761ffe3c31930242473",
+    "semantic_hash": "845b314223670761ffe3c31930242473"
+  },
+  "04-plantillas/ADR-y-documento-de-cambio.md": {
+    "mtime": 1791375265.4830332,
+    "seen": 1791396644.793215,
+    "ast_hash": "97b5d14ef0ca36ad2e48f4381815e9b4",
+    "semantic_hash": "97b5d14ef0ca36ad2e48f4381815e9b4"
+  },
+  "04-plantillas/PROMPT-INICIAL.md": {
+    "mtime": 1791389342.7423785,
+    "seen": 1791396644.7932162,
+    "ast_hash": "8bff84962a179867fcd84967ea665ff8",
+    "semantic_hash": "8bff84962a179867fcd84967ea665ff8"
+  },
+  "05-referencia-proyecto-san-andres/CLAUDE-proyecto-san-andres.md": {
+    "mtime": 1791383427.400747,
+    "seen": 1791396644.7932174,
+    "ast_hash": "90d74c900522ad1055095e246ff7ea36",
+    "semantic_hash": "90d74c900522ad1055095e246ff7ea36"
+  },
+  "05-referencia-proyecto-san-andres/LEEME.md": {
+    "mtime": 1791379153.376462,
+    "seen": 1791396644.7932186,
+    "ast_hash": "4caee514c2611feb0c85bbc47f0cb030",
+    "semantic_hash": "4caee514c2611feb0c85bbc47f0cb030"
+  },
+  "05-referencia-proyecto-san-andres/codigo/pruebas/ci.yml": {
+    "mtime": 1791379142.9210272,
+    "seen": 1791396644.7932196,
+    "ast_hash": "80b157b75f6b866ad37f71700f5550f0",
+    "semantic_hash": "80b157b75f6b866ad37f71700f5550f0"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/README.md": {
+    "mtime": 1791385866.009516,
+    "seen": 1791396644.7932208,
+    "ast_hash": "1eaf97b2acba3bff4d0011d245eb7c48",
+    "semantic_hash": "1eaf97b2acba3bff4d0011d245eb7c48"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-01-cobro.md": {
+    "mtime": 1791375023.6012003,
+    "seen": 1791396644.793222,
+    "ast_hash": "94f75c3ffbae2d5220c4f7ce80f004b7",
+    "semantic_hash": "94f75c3ffbae2d5220c4f7ce80f004b7"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-02-precios-pedidos.md": {
+    "mtime": 1791375023.277998,
+    "seen": 1791396644.793223,
+    "ast_hash": "178e798b93902c382d8929df1a14808e",
+    "semantic_hash": "178e798b93902c382d8929df1a14808e"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-03-autenticacion.md": {
+    "mtime": 1791375023.5604353,
+    "seen": 1791396644.7932239,
+    "ast_hash": "1e8f8e7964761d36966f23ce8eed6711",
+    "semantic_hash": "1e8f8e7964761d36966f23ce8eed6711"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-04-estados-anulacion.md": {
+    "mtime": 1791375023.3882942,
+    "seen": 1791396644.7932253,
+    "ast_hash": "d27237e09a75aead7946b8fa132d97f4",
+    "semantic_hash": "d27237e09a75aead7946b8fa132d97f4"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-05-mesas-sse-uploads.md": {
+    "mtime": 1791375023.4171176,
+    "seen": 1791396644.7932262,
+    "ast_hash": "956bafab48798c5441ce231f6ce435c6",
+    "semantic_hash": "956bafab48798c5441ce231f6ce435c6"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-06-validacion-catalogo.md": {
+    "mtime": 1791375023.3046505,
+    "seen": 1791396644.7932274,
+    "ast_hash": "8c153872760f09a918da04e1f81b86fd",
+    "semantic_hash": "8c153872760f09a918da04e1f81b86fd"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-07-periodo-caja-y-limpieza.md": {
+    "mtime": 1791375023.356737,
+    "seen": 1791396644.7932286,
+    "ast_hash": "ee0bba240f38bcf6999ff9c3b942ae1d",
+    "semantic_hash": "ee0bba240f38bcf6999ff9c3b942ae1d"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-08-borrar-temp.md": {
+    "mtime": 1791375023.7546728,
+    "seen": 1791396644.7932298,
+    "ast_hash": "847715a2ac1be2e6959090b8f6cc1232",
+    "semantic_hash": "847715a2ac1be2e6959090b8f6cc1232"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-09-dinero-en-centavos.md": {
+    "mtime": 1791375023.7087684,
+    "seen": 1791396644.793231,
+    "ast_hash": "283a7ecd28dbb368ea41fa5667cb4a20",
+    "semantic_hash": "283a7ecd28dbb368ea41fa5667cb4a20"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-10-recetas-y-stock.md": {
+    "mtime": 1791375023.7802224,
+    "seen": 1791396644.7932322,
+    "ast_hash": "177b50be56a623828cd5e167315dc9cf",
+    "semantic_hash": "177b50be56a623828cd5e167315dc9cf"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-11-seguridad-revision-pr1.md": {
+    "mtime": 1791375023.685158,
+    "seen": 1791396644.7932334,
+    "ast_hash": "c30a334e664ff1c61fc69503b853d25f",
+    "semantic_hash": "c30a334e664ff1c61fc69503b853d25f"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-12-propinas-costos-rango.md": {
+    "mtime": 1791375023.6526594,
+    "seen": 1791396644.7932343,
+    "ast_hash": "bf72be2f488cba2126ac445ae24f5c97",
+    "semantic_hash": "bf72be2f488cba2126ac445ae24f5c97"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-13-estados-eventos-cobro-stock.md": {
+    "mtime": 1791375023.8021212,
+    "seen": 1791396644.7932358,
+    "ast_hash": "4c317fcea4454095933c0daf21dd196a",
+    "semantic_hash": "4c317fcea4454095933c0daf21dd196a"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-14-sqlite-concurrencia.md": {
+    "mtime": 1791375023.5142694,
+    "seen": 1791396644.793237,
+    "ast_hash": "5bc96915ec9c493aefa6fcda5f76bb27",
+    "semantic_hash": "5bc96915ec9c493aefa6fcda5f76bb27"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-15-calidad-de-pruebas.md": {
+    "mtime": 1791379142.614286,
+    "seen": 1791396644.7932394,
+    "ast_hash": "a93c0d36f8314c5e993f22f542d39a3a",
+    "semantic_hash": "a93c0d36f8314c5e993f22f542d39a3a"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-16-integracion-frontend.md": {
+    "mtime": 1791383427.4536853,
+    "seen": 1791396644.7932403,
+    "ast_hash": "b5f9233c25eafe13a7710a67635501f7",
+    "semantic_hash": "b5f9233c25eafe13a7710a67635501f7"
+  },
+  "05-referencia-proyecto-san-andres/docs/auditoria/commit-17-contraste-y-cobertura-axe.md": {
+    "mtime": 1791385866.017068,
+    "seen": 1791396644.7932415,
+    "ast_hash": "01de1172182ecc31cdbefff2ccf2f181",
+    "semantic_hash": "01de1172182ecc31cdbefff2ccf2f181"
+  },
+  "05-referencia-proyecto-san-andres/docs/lecciones-aprendidas.md": {
+    "mtime": 1791379142.5620463,
+    "seen": 1791396644.7932427,
+    "ast_hash": "38843bfd1e8fb73653c2c685da1d0429",
+    "semantic_hash": "38843bfd1e8fb73653c2c685da1d0429"
+  },
+  "05-referencia-proyecto-san-andres/docs/pruebas.md": {
+    "mtime": 1791385866.046139,
+    "seen": 1791396644.793244,
+    "ast_hash": "a42983a174931cfd2c0f13e76e34b48a",
+    "semantic_hash": "a42983a174931cfd2c0f13e76e34b48a"
+  },
+  "06-pruebas/01-TESTING-guia-tdd.md": {
+    "mtime": 1791375950.6329844,
+    "seen": 1791396644.793245,
+    "ast_hash": "0552bbb11a403d12113192e3a5070689",
+    "semantic_hash": "0552bbb11a403d12113192e3a5070689"
+  },
+  "06-pruebas/02-pruebas-del-proyecto-y-brechas.md": {
+    "mtime": 1791379143.585788,
+    "seen": 1791396644.7932463,
+    "ast_hash": "ddc91d32d853dfa9a33ed1f2aa0babb9",
+    "semantic_hash": "ddc91d32d853dfa9a33ed1f2aa0babb9"
+  },
+  "08-laboratorios/README.md": {
+    "mtime": 1791393087.8054502,
+    "seen": 1791396644.7932472,
+    "ast_hash": "1898db8c0302c6f15bf820ec57de242b",
+    "semantic_hash": "1898db8c0302c6f15bf820ec57de242b"
+  },
+  "08-laboratorios/lab3-respaldo-ci/.github/workflows/ci.yml": {
+    "mtime": 1791389626.2319102,
+    "seen": 1791396644.7932484,
+    "ast_hash": "869887da1c63e4aae07c4a800c94f9cd",
+    "semantic_hash": "869887da1c63e4aae07c4a800c94f9cd"
+  },
+  "08-laboratorios/lab3-respaldo-ci/README.md": {
+    "mtime": 1791393087.8042717,
+    "seen": 1791396644.7932496,
+    "ast_hash": "6b224086955bf777b61d3e1fee1d7f4c",
+    "semantic_hash": "6b224086955bf777b61d3e1fee1d7f4c"
+  },
+  "08-laboratorios/lab4-frontend-seguridad/README.md": {
+    "mtime": 1791391509.52621,
+    "seen": 1791396644.7932508,
+    "ast_hash": "614a74f70b526cd89826eb236759a099",
+    "semantic_hash": "614a74f70b526cd89826eb236759a099"
+  },
+  "09-diseno-visual/01-diseno-sin-aspecto-generico.md": {
+    "mtime": 1791389705.7927084,
+    "seen": 1791396644.7932518,
+    "ast_hash": "ab1beb8269c73c1404cf509e4ea8bf7d",
+    "semantic_hash": "ab1beb8269c73c1404cf509e4ea8bf7d"
+  },
+  "09-diseno-visual/02-sistema-naranja-senal.md": {
+    "mtime": 1791396196.3691719,
+    "seen": 1791396644.7932532,
+    "ast_hash": "27e053daef0ed1d4614441f367a80a2f",
+    "semantic_hash": "27e053daef0ed1d4614441f367a80a2f"
+  },
+  "CHANGELOG.md": {
+    "mtime": 1791396196.3691719,
+    "seen": 1791396644.7932541,
+    "ast_hash": "8614b5c5fb432bb66c6c46c245c26b6f",
+    "semantic_hash": "8614b5c5fb432bb66c6c46c245c26b6f"
+  },
+  "README.md": {
+    "mtime": 1791396196.3691719,
+    "seen": 1791396644.7932553,
+    "ast_hash": "e852558b77ead23356cf8b11c2b64554",
+    "semantic_hash": "e852558b77ead23356cf8b11c2b64554"
+  },
+  "SINCRONIZAR.md": {
+    "mtime": 1791376048.327128,
+    "seen": 1791396644.7932565,
+    "ast_hash": "bfb2d6eb197de90fbc0c0888f27aa7a7",
+    "semantic_hash": "bfb2d6eb197de90fbc0c0888f27aa7a7"
+  }
+}

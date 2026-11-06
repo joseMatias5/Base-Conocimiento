@@ -1,0 +1,13 @@
+{
+  "runs": [
+    {
+      "date": "2026-10-07T18:10:44.810495+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 111,
+      "note": "3 subagentes (~426k tokens en total, no medidos por graphify)"
+    }
+  ],
+  "total_input_tokens": 0,
+  "total_output_tokens": 0
+}

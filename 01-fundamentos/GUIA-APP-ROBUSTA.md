@@ -37,8 +37,12 @@ Todo esto va ANTES de las pantallas:
 - **Transacciones:** helper para operaciones de varios pasos; reclamar estados con escritura condicional (L-010, L-011). Con una base de un solo escritor (SQLite), el helper pone las escrituras en fila (L-013).
 - **Tiempo real** (si aplica): eventos emitidos solo tras operaciones exitosas, con el mismo formato que la API, y revalidación de sesión en la conexión.
 
-**Terminado cuando:** la matriz de permisos pasa, hay un test de migración contra la base real, y una ruta de ejemplo
-tiene validación, transacción y test.
+- **Pruebas de arquitectura desde el esqueleto** (no al final): dependencias entre capas, ≤ 3 parámetros por método público,
+  tope de colaboradores por servicio, interfaces de lectura chicas, una clase por archivo. Se prueban rompiéndolas a propósito
+  (`02-arquitectura/04-revision-de-responsabilidades.md` §3, L-101).
+
+**Terminado cuando:** la matriz de permisos pasa, hay un test de migración contra la base real, las pruebas de arquitectura
+existen y se vio que pueden fallar, y una ruta de ejemplo tiene validación, transacción y test.
 
 ## Fase 3 · Funcionalidad, una por una
 Por cada funcionalidad:
@@ -49,7 +53,12 @@ Por cada funcionalidad:
    API falla.
 5. Commit con un documento corto: qué hace, decisiones, cambios visibles para el frontend (L-052).
 
-**Terminado cuando:** tests verdes, **build** verde (detecta violaciones de convenciones del framework, L-056), y probado a mano en la app real.
+5b. **Revisión de responsabilidades** de cada clase tocada (7 señales de `02-arquitectura/04-revision-de-responsabilidades.md`).
+    Los tests verdes **no** sustituyen este paso ni son un argumento para saltearlo (L-101): una funcionalidad con el diseño
+    mezclado no está terminada aunque funcione.
+
+**Terminado cuando:** tests verdes, **build** verde (detecta violaciones de convenciones del framework, L-056), pruebas de
+arquitectura en verde, revisión de responsabilidades hecha (hallazgos corregidos o registrados con motivo y fecha), y probado a mano en la app real.
 
 ## Fase 4 · Pruebas
 - **Unitarias / de rutas:** con base simulada fiel (L-041) y sin tocar la base del desarrollador (L-040).
@@ -65,6 +74,7 @@ Por cada funcionalidad:
 - Detalle y recetas: `06-pruebas/` de la base de conocimiento.
 
 ## Fase 5 · Calidad y seguridad antes de entregar
+- **Revisión de responsabilidades de TODO el código nuevo** (`02-arquitectura/04-...md` §7). Compuerta obligatoria, aparte de las pruebas.
 - Lint y chequeo de tipos sin errores en TODO el repositorio (incluidos scripts y carpetas de escritorio).
 - Revisión de seguridad (`/security-review`) y de código (`/code-review`) sobre la rama.
 - Accesibilidad básica: tamaños táctiles de 44 px, `aria-label`, foco en modales, contraste.

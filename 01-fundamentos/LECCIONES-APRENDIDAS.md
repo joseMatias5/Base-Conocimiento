@@ -19,19 +19,19 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 
 | Tema | Lecciones |
 |---|---|
-| Dinero y cálculos | L-001, L-002, L-003, L-004, L-063 |
-| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079 |
-| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080 |
-| Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081 |
-| PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083 |
-| SQLite | L-013, L-030, L-074 |
-| C# / .NET | L-064, L-065 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083 |
-| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086 |
-| Diseño visual y accesibilidad | L-075, L-076, L-077, L-078 (y corrección de L-076: `minmax(0, 1fr)`) |
-| CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086 |
-| Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081 |
-| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085 (descubiertas en Linux) |
+| Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112 |
+| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120 |
+| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095 |
+| Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123 |
+| PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
+| SQLite | L-013, L-030, L-074, L-121 |
+| C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122 |
+| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111 |
+| Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109 |
+| CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108 |
+| Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118 |
+| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085, L-092, L-108 (Linux) |
 
 ---
 
@@ -201,6 +201,9 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   (`r'...'`) y, para rutas, `replaceAll('\\', '/')` (dos barras en el código fuente) o `pathlib` en vez de regex con barras. Leer el archivo resultante antes de ejecutarlo.
 - **Se repitió (Lab 1, 2026-10-07):** - Con `cat <<'EOF'` de varios cientos de líneas el shell devolvió `unexpected EOF`. Se resolvió escribiendo los archivos con la herramienta Write. La regla de L-054 se cumple: **archivos de código siempre con Write**.
 - **Se repitió (Lab 2, 2026-10-07):** - Un script de Python que editaba un `.cs` insertó un salto de línea dentro de una cadena de C# (error CS1039); otro script falló por comillas triples dentro del texto. Regla de L-054: editar código y documentos con Edit/Write, no con scripts que reescriben texto con barras invertidas o comillas.
+- **Se repitió (crm, 2026-10-15):** un script de Python escrito como heredoc dentro de `bash -c` con comillas simples y triples devolvió `unexpected EOF while looking for matching` y no ejecutó nada. Se resolvió escribiendo el script con la herramienta Write en la carpeta temporal y ejecutándolo con `python -I script.py`. Además un reemplazo con `sed -i` sobre un patrón con `\n` no coincidió: para ediciones de varias líneas, usar Edit.
+- **Se repitió (crm, hoja de Google, 2026-10-15):** otra vez un heredoc con comillas triples dentro de la consola dio `unexpected EOF` y no ejecutó nada. Funcionó escribir el script con la herramienta de archivos y ejecutarlo.
+- **Se repitió (Gestion-canchas, 2026-10-16):** un heredoc de bash se comió las barras invertidas de un archivo C# (error CS1009); además `Start-Process -Wait` y `& pg_ctl … | Out-Null` en PowerShell se cuelgan por la tubería heredada (L-064): arrancar el servidor desde bash con `nohup … > archivo 2>&1 < /dev/null &`.
 - Origen: restaurante-san-andres, sesiones del 2026-10-06 y 2026-10-07.
 
 ### L-055 · Decisiones de diseño que son del usuario
@@ -392,3 +395,226 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Regla:** al cambiar de rama, regenerar todo lo derivado antes de probar: cliente del ORM (`prisma generate`), build (`npm run build`) y cualquier artefacto que lean los e2e. Un fallo de e2e justo después de cambiar de rama se reproduce con build limpio antes de atribuírselo al código.
 - **Cómo verificarlo:** el error menciona algo que `git grep` no encuentra en la rama actual → artefacto viejo. Comparar la hora de `.next/BUILD_ID` con la del `git checkout`; con build nuevo, los 36 e2e pasaron.
 - Origen: restaurante-san-andres, revisión de los PR #23–#31 (2026-11-04).
+
+### L-087 · Las librerías HTTP registran la URL completa: ahí viajan tus secretos
+- **Error:** `httpx` escribe en nivel INFO `HTTP Request: POST https://api.telegram.org/bot<TOKEN>/sendMessage`. La URL de Telegram lleva el token del bot y la de Gemini Vision la clave de la API en la consulta: los secretos terminaban en los logs sin que nadie los hubiera escrito.
+- **Regla:** al configurar el registro de la aplicación, subir `httpx` y `httpcore` a WARNING; antes de afirmar «los logs no tienen secretos», comprobarlo con un token de mentira. Los secretos que van en la URL son la parte frágil: preferir encabezados.
+- **Cómo verificarlo:** `test_REGRESION_los_registros_no_filtran_el_token_del_bot_ni_claves_en_las_urls` (falla si se quita el silencio).
+- Origen: crm, 2026-10-15.
+
+### L-088 · Los tests de componentes en jsdom no ven lo que rompe en un navegador real
+- **Error:** una pantalla quedaba en blanco en Edge (`destroy is not a function`): un `useEffect(() => ref.current?.scrollIntoView(...))` devolvía el resultado de la llamada y React 19 lo tomó por una función de limpieza. En jsdom `scrollIntoView` está simulado y los 61 tests pasaban.
+- **Regla:** un `useEffect` no devuelve nada salvo su limpieza (usar llaves: `() => { …; }`). Toda pantalla se recorre en un navegador real (Playwright con Edge si no hay Chrome) contra el backend real; las capturas y los errores de consola (`pageerror`) se miran, no solo el `pass`.
+- **Cómo verificarlo:** `panel/e2e/panel.spec.ts` (16 pruebas) y un `page.on("pageerror")` en la depuración.
+- Origen: crm, panel, 2026-10-15.
+
+### L-089 · El control de origen (CSRF) detrás de un proxy HTTPS rechaza todo en producción
+- **Error:** comparar `Origin` (`https://panel…`) con el esquema que ve el servidor (`http`, el proxy termina el HTTPS) hace que **todos** los envíos den 403 en producción; en desarrollo no se nota porque no hay proxy.
+- **Regla:** con un proxy propio declarado (`TRUST_PROXY`) tomar el esquema de `X-Forwarded-Proto` (el último valor, solo `http`/`https`) y declarar además el origen público en la lista de orígenes permitidos; sin proxy declarado, ignorar ese encabezado. Probar explícitamente el escenario «detrás de un proxy» antes de desplegar.
+- **Cómo verificarlo:** `test_detras_del_proxy_https_el_origen_publico_se_acepta_solo_con_el_proxy_declarado`.
+- Origen: crm, despliegue, 2026-10-15.
+
+### L-090 · Un doble de prueba reemplaza solo la SALIDA a la red, no la interpretación de la entrada
+- **Error:** el adaptador simulado devolvía `None` al interpretar un update de Telegram; el webhook lo descartaba como «ignorado» y el test de punta a punta pasaba sin ejercitar el motor. Se notó porque «el bot no contestaba».
+- **Regla:** al simular un canal, heredar del adaptador real y sobrescribir únicamente el envío. Un test de punta a punta debe afirmar una consecuencia visible (una respuesta, un pedido creado), no solo un código 200.
+- **Cómo verificarlo:** `tests/api/test_e2e_webhook.py` (`TelegramSinRed`).
+- Origen: crm, 2026-10-15.
+
+### L-091 · Una validación de seguridad que solo avisa es una puerta abierta
+- **Error:** la validación de la firma de los webhooks de Meta detectaba la firma falsa, escribía un aviso y dejaba pasar el mensaje (y además registraba la firma esperada, que sirve para falsificar ese cuerpo).
+- **Regla:** validar = rechazar (403), fallando cerrado ante secreto ausente, firma ausente o distinta; nunca registrar el valor esperado. Revisar el código heredado buscando `return` justo después de un `logger.warning` en las comprobaciones de seguridad.
+- **Cómo verificarlo:** `tests/api/test_webhooks.py` (firma ausente, vacía, falsa y de cuerpo alterado → 403).
+- Origen: crm, revisión del código heredado, 2026-10-14.
+
+### L-092 · Un servidor de prueba descartable debe tener todo dentro de su directorio temporal
+- **Error:** 146 tests con PostgreSQL pasaban en Windows y fallaban en el CI de Linux: `pg_ctl start` no podía crear el socket en `/var/run/postgresql` (el usuario del runner no escribe ahí). El helper redirigía la salida a `DEVNULL`, así que el log no mostraba la causa, y el CI estuvo en rojo desde el primer push sin que nadie lo ejecutara ni mirara.
+- **Regla:** datos, log y socket (`unix_socket_directories`) dentro del directorio temporal del test; al fallar el arranque, mostrar el log del servidor. Un CI "escrito" no cuenta como hecho: ejecutarlo en el primer push y mirar el resultado.
+- **Cómo verificarlo:** `gh run list` en verde; test del helper en Linux (CI) y en Windows.
+- Origen: crm (Gestion-bots), CI, 2026-10-15.
+
+### L-093 · Un procesador de cola que atrapa todo error convierte un bug en un «reintento» silencioso
+- **Error:** el proceso que vacía la cola de exportación atrapaba cualquier excepción para no frenar al resto. Un error de código (`estado.nombre`, atributo que no existe) quedó como «Google falló, reintentar» y el primer test solo mostraba «0 filas exportadas», sin pista del motivo.
+- **Regla:** en un procesador de cola, además de reintentar, **registrar el motivo** (log y columna `ultimo_error`) y escribir al menos una prueba que afirme el resultado esperado (la fila escrita), no solo que «no explotó». Al depurar, mirar primero el motivo guardado, no el síntoma.
+- **Cómo verificarlo:** `tests/servicios/test_sheets.py::test_la_fila_exportada_lleva_los_datos_del_pedido` y, al fallar, el log `Exportación N falló (intento k): …`.
+- Origen: crm, hoja de Google por canal, 2026-10-15.
+
+### L-094 · El archivo de secretos se agrega a `.gitignore` ANTES de crearlo
+- **Error:** `deploy/.env` (contraseñas, clave maestra) no figuraba en `.gitignore`; se notó al ir a crearlo para probar el despliegue. Un `git add -A` lo habría subido.
+- **Regla:** al crear el archivo que lleva secretos, primero verificar con `git check-ignore -v <ruta>`; si no devuelve nada, ignorarlo y recién entonces crearlo. Dejar `.env.example` versionado.
+- **Cómo verificarlo:** `git check-ignore -v deploy/.env` muestra la regla; `git status` no lista el archivo.
+- Origen: crm, prueba local del despliegue con Docker, 2026-10-15.
+
+### L-095 · Al restringir un permiso, los tests viejos pasan al rol nuevo (no se relaja la política) y se prueba también lo que sigue permitido
+- **Error:** al pasar la edición de la configuración de «admin del cliente» a «solo superadmin», 18 tests que editaban con el admin empezaron a fallar con 403. La tentación es devolver el permiso para que pasen; lo correcto es que esos tests editen con el rol nuevo. Además, un reemplazo masivo de texto (`admin_a.` por `soporte_a.`) tocó también `mundo.admin_a.id` (un objeto, no el cliente HTTP) y hubo que corregirlo a mano.
+- **Regla:** (1) cambiar la política primero en la matriz de permisos y dejar que los tests fallen; (2) migrar cada test al rol que ahora tiene el permiso; (3) agregar pruebas de lo denegado (403 y que **nada cambió**), de lo que **sigue permitido** (para no bloquear de más), y de que un cambio de plan surte efecto **en la misma sesión**; (4) las pruebas de aislamiento entre clientes deben seguir sin volverse vacías (contar cuántas respuestas son 404); (5) tras un reemplazo masivo, buscar con grep los identificadores parecidos que no debían cambiar.
+- **Cómo verificarlo:** `tests/api/test_matriz_permisos.py`, `test_permisos_soporte.py`, el contador `no_encontradas >= 18` de `test_aislamiento_api.py` y, en el panel, que el e2e confirme el 403 llamando a la API sin pasar por la pantalla.
+- Origen: crm, permisos de soporte y autogestión del catálogo, 2026-10-15.
+
+### L-096 · Una suposición sobre un servicio externo se comprueba con UNA llamada real antes de construir y documentar sobre ella
+- **Error:** se diseñó, implementó, probó (con un doble) y documentó «la plataforma crea la hoja de Google con una cuenta de servicio; ocupa su Drive, 15 GB gratis». Con la cuenta real, la primera llamada dio 403 y el diagnóstico mostró `storageQuota.limit = 0`: una cuenta de servicio no puede ser dueña de archivos. Hubo que rehacer el servicio, la API, el panel, las pruebas y la documentación («vincular una hoja existente»).
+- **Regla:** antes de apoyar un diseño en una capacidad del proveedor (cuotas, permisos, propiedad de recursos, límites), hacer **una llamada de humo real** con la cuenta real (crear, escribir, leer, borrar) y anotar el resultado. Un doble de pruebas valida TU lógica, no las reglas del proveedor. No escribir en la documentación cifras o garantías del proveedor sin haberlas visto.
+- **Cómo verificarlo:** existe un guion de humo (crear/escribir/leer/borrar) corrido contra la cuenta real antes de dar la función por terminada; la documentación cita lo comprobado y la fecha.
+- Origen: crm, hoja de Google por canal, 2026-10-15.
+
+### L-097 · El token se valida con el mismo reloj que el resto del sistema
+- **Error:** las pruebas controlaban el tiempo con un `IReloj` inyectado, pero `JwtBearer` valida `nbf`/`exp` con el reloj del sistema operativo: todos los tokens daban 401 («not valid before»). Dos nociones de «ahora» en el mismo programa.
+- **Regla:** configurar `LifetimeValidator` con el reloj inyectado. Así el vencimiento (15 min, 7 días) se prueba de forma determinista. Y el rol/estado/«generación de sesión» se leen de la base en cada petición; el token no es la verdad (L-021).
+- **Cómo verificarlo:** `El_token_de_acceso_dura_15_minutos_y_despues_hay_que_renovar` (crm/club: Gestion-canchas).
+- Origen: Gestion-canchas, API v1, 2026-10-16.
+
+### L-098 · `EF.Functions.ILike` de Npgsql no escapa `%` ni `_` por defecto
+- **Error:** al escapar los comodines del texto buscado con `\`, la búsqueda de «%» no encontraba nada: el proveedor genera `ILIKE` sin carácter de escape. Un buscador sin escape devuelve «todo» ante un `%`.
+- **Regla:** pasar siempre el tercer argumento (`ILike(col, patron, "\\")`) y escapar `\`, `%` y `_` en el servidor; probar con `%`, `_` y una cadena de inyección.
+- **Cómo verificarlo:** `La_busqueda_trata_los_comodines_como_texto_y_no_se_deja_inyectar`.
+- Origen: Gestion-canchas, 2026-10-16.
+
+### L-099 · EF Core no traduce `new Registro(entidad, …)` en una consulta compuesta
+- **Error:** `join … select new FilaReserva(r, c.Nombre, cl.Nombre)` con un `record` posicional lanzó «LINQ expression could not be translated» en ejecución; compilaba y el flujo feliz de dominio pasaba.
+- **Regla:** en proyecciones intermedias usar inicializadores de miembro (`new Fila { R = r, … }`) o tipos anónimos; todo endpoint de lectura tiene al menos una prueba contra el motor real, porque el error aparece recién al ejecutar.
+- **Cómo verificarlo:** una prueba por endpoint de lectura contra PostgreSQL real; el error de traducción aparece al ejecutar, no al compilar.
+- Origen: Gestion-canchas, 2026-10-16.
+
+### L-100 · `UseExceptionHandler` borra los encabezados ya puestos
+- **Error:** el `X-Correlation-Id` asignado al comienzo desaparecía en las respuestas 500 (el middleware limpia los encabezados antes de responder), justo cuando más se necesita para rastrear el error.
+- **Regla:** poner encabezados transversales dentro de `Response.OnStarting`. Verificarlo en el camino de error, no solo en el 200.
+- **Cómo verificarlo:** una prueba de la ruta de error (500) que compruebe que el encabezado sigue presente. Para arrancar un servidor de apoyo sin colgar la shell ver L-054 y L-064.
+- Origen: Gestion-canchas, 2026-10-16.
+
+### L-101 · «Los tests pasan» no es un argumento sobre el diseño
+- **Error:** ante la pregunta «¿las clases tienen demasiada responsabilidad?», se propuso refactorizar todo menos `Reserva`, con la excusa *«dividirla más sería sobre-ingeniería, y los 279 tests ya protegen su comportamiento»*. Un test verde prueba que el código hace lo pedido, no que esté bien repartido; usar la red de seguridad como razón para **no** refactorizar invierte su propósito. Además, nadie había medido nada: al revisar con criterios aparecieron problemas no señalados (`CatalogoServicio` con 6 agregados, `IConsultas` con 15 métodos, 11 firmas con más de 3 parámetros, 2 clases en un archivo).
+- **Regla:** la revisión de responsabilidades es una compuerta propia, distinta de las pruebas funcionales (`02-arquitectura/04-revision-de-responsabilidades.md`). Se decide **midiendo** (7 señales + umbrales), se informa todo lo encontrado aunque no se haya preguntado, y lo medible se convierte en **pruebas de arquitectura** que se vio fallar (L-059). Un hallazgo no se descarta por «los tests pasan»: se corrige o se registra en `docs/deuda-tecnica.md` con motivo de negocio/riesgo y fecha, y lo decide el dueño del producto.
+- **Cómo verificarlo:** `ArquitecturaTests` (parámetros ≤ 3, colaboradores ≤ 10, interfaces de lectura ≤ 8 métodos, una clase por archivo, dependencias entre capas); introducir a propósito una violación y comprobar que falla.
+- Origen: Gestion-canchas, refactorización de responsabilidades, 2026-10-16.
+
+### L-102 · Un logo con fondo propio casi igual al de la pantalla desaparece
+- **Error:** el logo «oscuro» de ZainSoft (icono casi negro `#111` + «Zain» en blanco) se puso sobre el fondo negro verdoso de la portada y de la barra lateral: el icono «ZS» quedó invisible y solo se leía «ZainSoft». En el código estaba «bien»; se vio recién en la captura.
+- **Regla:** sobre fondos oscuros usar la **píldora blanca** con el logo completo (`.logo-insignia`, como en el sitio de ZainSoft) en vez de la variante «dark». Todo recurso de marca se mira en captura sobre cada fondo donde va a vivir (claro, oscuro, barra lateral, portada).
+- **Cómo verificarlo:** capturas de la portada y de la barra lateral en escritorio y móvil, claro y oscuro (`09-diseno-visual/01` §4).
+- Origen: Gestion-canchas, frontend v1, 2026-10-17.
+
+### L-103 · «Ya está corriendo» decidido por un archivo de PID da falsos positivos
+- **Error:** `scripts/iniciar-dev.ps1` saltaba el arranque de PostgreSQL porque existía `postmaster.pid`, pero el servidor había muerto con la sesión anterior; la API fallaba con «conexión denegada» al migrar.
+- **Regla:** un script de arranque comprueba el **puerto** (o el proceso), no solo un archivo de PID, y borra el PID huérfano.
+- **Cómo verificarlo:** apagar la base sin `pg_ctl stop` (dejar el PID) y volver a ejecutar el script: debe levantarla.
+- Origen: Gestion-canchas, frontend v1, 2026-10-17.
+
+### L-104 · Un campo numérico vacío se convierte en 0 sin avisar (`Number('')`)
+- **Error:** el formulario de alta de cancha enviaba la tarifa vacía como `0` (`Number('') === 0`) y la API la aceptaba: se podía crear una cancha gratis por olvido. Se vio al mirar la captura del formulario con el error del servidor, que solo mencionaba el nombre.
+- **Regla:** en formularios, un campo numérico vacío es «falta», no cero: validar antes de convertir y no enviar. El servidor valida igual (defensa final), pero la pantalla no debe fabricar valores. Si la API acepta 0 como válido, decidirlo con el dueño del producto.
+- **Cómo verificarlo:** prueba que deja el campo vacío, envía y comprueba que se avisa en el campo y que **no salió ninguna petición** (`Una tarifa vacía no se envía como 0`).
+- Origen: Gestion-canchas, frontend ABM de canchas, 2026-10-17.
+
+### L-105 · Un importe con centavos se muestra siempre con dos decimales, y el test lo ancla
+- **Error:** el formateador `Intl.NumberFormat` con `minimumFractionDigits: 0` mostraba `$ 2.250,5` por 2250,50 pesos. La prueba unitaria `expect(pesos(1250.5)).toContain('1.250,5')` **pasaba con el defecto** (también está contenido en `1.250,50`) e incluso lo consagraba. Lo encontró una prueba e2e leyendo la pantalla.
+- **Regla:** dinero con centavos = exactamente 2 decimales (sin centavos solo si es entero). Las pruebas de formato comparan el texto **completo y anclado** (`toMatch(/1\.250,50$/)`), nunca `toContain` de un prefijo.
+- **Cómo verificarlo:** prueba `REGRESIÓN:` con 2250,5 y 125,05; mutar el formateador a 0 decimales mínimos y ver que falla.
+- Origen: Gestion-canchas, e2e del frontend, 2026-10-19.
+
+### L-106 · Una mutación invalida TODAS las consultas que su efecto cambia (y una e2e lo demuestra)
+- **Error:** crear una reserva con un cupón consumía el cupón en el servidor, pero la consulta `cupones` seguía en caché: la pantalla lo seguía ofreciendo y elegirlo habría dado 409 `cupon_usado`. Igual con cancelar (devuelve el cupón) y completar (acredita puntos, emite cupones). Con servidores simulados las pruebas unitarias no lo ven: el simulado nunca cambia solo.
+- **Regla:** al escribir una mutación se lista qué datos del servidor cambian como efecto (no solo el recurso principal) y se invalidan todos. Los efectos cruzados se verifican contra la API real, de punta a punta, antes de declarar el módulo terminado.
+- **Cómo verificarlo:** e2e que usa el cupón y vuelve a abrir el panel de reserva: la opción ya no está. Quitar la invalidación y ver que falla.
+- Origen: Gestion-canchas, e2e del frontend, 2026-10-19.
+
+### L-107 · `key={valorDelServidor}` remonta el componente y borra su feedback
+- **Error:** el formulario de cobro usaba `key={reserva.saldo}` para reiniciar el monto propuesto. Al registrar un cobro el saldo cambia, el formulario se remontaba y el aviso «Cobro registrado.» desaparecía antes de verse: la persona no sabía si había funcionado. Las pruebas unitarias no lo detectaron porque el simulado no cambia el saldo.
+- **Regla:** no reiniciar estado con `key` atada a datos que la propia acción modifica. Derivar el valor propuesto (`editado ?? saldoVigente`, con `null` = «no tocado») y dejar el componente montado.
+- **Cómo verificarlo:** e2e que cobra y espera el aviso de éxito con el saldo ya actualizado.
+- Origen: Gestion-canchas, e2e del frontend, 2026-10-19.
+
+### L-108 · En PowerShell, `Start-Process -Wait` espera a los hijos y el stderr de una herramienta aborta con `Stop`
+- **Error:** `scripts/e2e.ps1` se colgó: `Start-Process pg_ctl start -Wait` no vuelve porque espera también a los procesos `postgres` que dejó; y con `$ErrorActionPreference = 'Stop'` un aviso por stderr de Playwright (`NO_COLOR`/`FORCE_COLOR`) se convirtió en error y abortó la corrida, dejando procesos huérfanos. Amplía L-064.
+- **Regla:** arrancar servicios sin `-Wait` y **esperar al puerto** con tiempo máximo; apagar igual (esperar a que desaparezca `postmaster.pid`). Alrededor de herramientas que escriben por stderr, usar `Continue` y decidir por el código de salida. Todo en `try/finally` para no dejar la base ni la API encendidas.
+- **Cómo verificarlo:** ejecutar el script dos veces seguidas y comprobar que no quedan procesos `postgres` ni `dotnet`.
+- Origen: Gestion-canchas, e2e del frontend, 2026-10-19.
+
+### L-109 · Con selector de tema manual, nada puede depender solo de `prefers-color-scheme`
+- **Error:** al agregar «claro / oscuro / dispositivo», el logo seguía cambiando con `<picture><source media="(prefers-color-scheme: dark)">`: elegir «claro» en un dispositivo oscuro dejaba un logo de fondo oscuro sobre fondo claro. Igual les pasa a `color-scheme` (campos nativos: fecha, desplegables, barras de desplazamiento), `meta theme-color` y cualquier imagen o `<canvas>` con variante oscura.
+- **Regla:** el tema vive en **un** atributo (`<html data-tema>`; sin atributo manda el sistema) y todo lo que cambia con el tema se resuelve con los mismos selectores (`:root:not([data-tema="claro"])` dentro del `@media` y `:root[data-tema="oscuro"]`), nunca con `media` de HTML. El bloque oscuro se declara dos veces (el CSS no permite compartirlo) y **una prueba compara ambos bloques**. La elección se aplica antes de pintar con un script externo en `<head>` (sin CSP `unsafe-inline`) y se guarda con `try/catch` (almacenamiento bloqueado).
+- **Cómo verificarlo:** (a) e2e que lee el color de fondo calculado con el sistema en claro y en oscuro y elige cada opción, y que recarga para comprobar la persistencia; (b) prueba de paridad de bloques que se vea fallar al alterar un color; (c) capturas de las pantallas principales en ambos temas y en móvil y escritorio.
+- Origen: Gestion-canchas, tema claro/oscuro, 2026-10-19.
+
+### L-110 · No se describe lo que acepta un endpoint sin leer su validador o probarlo
+- **Error:** al proponer la pantalla de clientes se afirmó que para alguien sin cuenta «alcanza con el nombre». La API exige además email o teléfono (`ClienteComandoValidador`). Se corrigió al leer el contrato antes de escribir el formulario, pero la afirmación ya se había dicho a la persona que decide el producto. Algo parecido pasó con la clave en que el servidor devuelve un error de regla (`campos.email`, no una clave vacía).
+- **Regla:** al planear una pantalla o proponer una funcionalidad sobre una API existente, primero se lee el validador y los tests del endpoint (o se le pega una vez) y recién después se describe qué acepta, qué exige y en qué campo devuelve cada error. Lo que no se verificó se dice como suposición.
+- **Cómo verificarlo:** el formulario se escribe contra el contrato leído y hay un test con la **forma real** del error del servidor; una llamada de prueba a la API real confirma las claves de `campos`.
+- Origen: Gestion-canchas, pantalla de clientes, 2026-10-19.
+
+### L-111 · Al agregar baja lógica a una entidad, se revisan TODAS las pantallas que la consumen
+- **Error:** al construir el ABM de premios se halló que la pantalla de puntos del personal ofrecía premios desactivados con el botón de canjear habilitado: la API devuelve todos al personal (para poder reactivarlos) y el front no filtraba. Ya había pasado una semana antes con los elementos prestables en el panel de reserva. Mientras no existía el ABM, los desactivados «no existían en la práctica» y nadie lo notó.
+- **Regla:** cuando una entidad gana un estado inactivo (o una pantalla para crearlo), se listan sus consumidores (`grep` del hook o del endpoint) y cada uno decide explícitamente qué hace con los inactivos; lo que se ofrece para una acción filtra por activo. Un rol puede recibir más datos que otro de la misma ruta: el filtro de seguridad no sustituye al de usabilidad.
+- **Cómo verificarlo:** una prueba por consumidor con un inactivo en el servidor simulado (`REGRESIÓN: un premio desactivado no se ofrece…`) que se vea fallar al quitar el filtro; y un escenario e2e que desactiva y comprueba que la otra pantalla deja de mostrarlo.
+- Origen: Gestion-canchas, ABM de premios (y antes de elementos), 2026-10-19. Tercera aparición: la pantalla de puntos también anunciaba reglas de racha desactivadas; esta vez el `grep` de consumidores se hizo antes de escribir el ABM y la prueba roja fue lo primero.
+- **Se repitió (Gestion-canchas, 2026-10-19):** la frase anterior era falsa para la pantalla de puntos: `Puntos.tsx` seguía listando reglas de racha desactivadas porque el `grep` de consumidores no llegó a ella. Lo encontró `revisor-lecciones` sobre el código real; se corrigió con prueba roja. Ver L-113.
+
+### L-112 · «Como máximo dos decimales» se valida sobre el texto, no multiplicando
+- **Error:** validar un porcentaje con `Number.isInteger(valor * 100)` rechaza valores válidos por la coma flotante (`0.07 * 100 = 7.000000000000001`).
+- **Regla:** los decimales permitidos se validan sobre el **texto** que escribió la persona (`/^\d+(\.\d{1,2})?$/`) y recién después se convierte; el dinero y los porcentajes viajan como enteros o decimales exactos en el servidor (L-001), nunca se calculan con flotantes en el borde.
+- **Cómo verificarlo:** prueba con `0.07` (y `0.29`, `1.15`) que se vea fallar con la validación ingenua.
+- Origen: Gestion-canchas, ABM de premios, 2026-10-19.
+
+### L-113 · «Corregido» en una lección o en el changelog se comprueba contra el código, no se hereda
+- **Error:** la lección L-111 y el changelog afirmaban que el defecto de las reglas de racha desactivadas ya estaba resuelto («la prueba roja fue lo primero»). El código real de `Puntos.tsx` no tenía el filtro; nadie lo notó porque las pruebas solo usaban reglas activas y los documentos se leían como verdad. Se descubrió al pasar un agente revisor sobre el código.
+- **Regla:** una afirmación «esto ya está corregido / verificado» en un documento es una hipótesis hasta que se ve el cambio en el código y la prueba que falla sin él. Al escribir esa frase, citar el archivo y la prueba; al leerla, abrir el archivo. Los datos de prueba incluyen siempre el caso que la corrección debe tratar (aquí, una regla inactiva).
+- **Cómo verificarlo:** `grep` del filtro en cada consumidor y una prueba `REGRESIÓN:` que se vea fallar al quitarlo; una revisión periódica con `revisor-lecciones` sobre el código completo, no solo sobre el diff.
+- Origen: Gestion-canchas, revisión con agentes, 2026-10-19.
+
+### L-114 · Quien entrega un programa para verlo entrega también los usuarios de prueba (uno por rol), anotados fuera del repositorio
+- **Error:** se levantó la app en desarrollo y se la presentó como «lista para ver», pero la contraseña del administrador se generaba al azar, se mostraba una sola vez en una consola oculta y la base ya tenía el usuario de una sesión anterior. La persona no pudo entrar ni saber qué usuarios había; hubo que borrar la base y recrear todo.
+- **Regla:** al ejecutar una app para que la vea una persona, ya existe un usuario de cada rol y sus credenciales están en un archivo de texto de la carpeta `docs/` (p. ej. `docs/credenciales-dev.txt`), **añadido al `.gitignore` antes de crearlo** (L-094) y marcado como «solo desarrollo». Las contraseñas se generan al azar por instalación, nunca se escriben en el código ni en documentos versionados (L-023). Si la base ya tenía datos y no se conocen las claves, se avisa y se propone reiniciarla (no se adivina). Lo ideal es que el script de arranque (`iniciar-dev`) cree los usuarios y escriba el archivo.
+- **Cómo verificarlo:** tras arrancar, iniciar sesión por la API con cada usuario del archivo y comprobar `200`; `git check-ignore docs/credenciales-dev.txt` debe imprimir la ruta.
+- Origen: Gestion-canchas, primera ejecución para verla, 2026-10-19.
+
+### L-115 · Una columna nueva que mañana va a filtrar recibe, en las filas existentes, el valor que conserva lo de hoy
+- **Error:** una migración agregó `Categoria.estacion` con valor por defecto `ninguna` ("no se prepara") y todas las categorías existentes lo tomaron. Las pruebas pasaban porque la columna todavía no filtraba nada; el día que la cocina mostrara solo su estación, habría quedado vacía en la instalación de la clienta. El seed de instalaciones nuevas tenía el mismo defecto.
+- **Regla:** al agregar una columna que una funcionalidad próxima va a usar para filtrar, ocultar o repartir datos, el valor para las filas **existentes** se elige por separado del valor por defecto de las nuevas: debe dar exactamente el comportamiento actual. Revisar también el seed y los datos de ejemplo. Escribir en el documento del cambio qué significa ese valor para cada consumidor futuro.
+- **Cómo verificarlo:** el test de la migración con datos reales afirma el valor que reciben las filas existentes (prueba `REGRESIÓN:` que se vea fallar con el valor por defecto) y, cuando llega el filtro, una prueba con una base migrada comprueba que la pantalla sigue mostrando lo mismo que antes.
+- Origen: restaurante-san-andres, revisión del PR #28 (carta del QR), 2026-10-30.
+
+### L-116 · Auditar un repositorio clonado empieza por listar todas sus ramas
+- **Error:** se clonó un repositorio para auditarlo, se revisó solo la rama por defecto (`main`, con documentos) y el informe afirmó «no hay código». El trabajo real (~26.000 líneas, backend, panel y CI) estaba en otra rama; hubo que rehacer la auditoría y corregir conclusiones ya entregadas (prototipo «inviable», archivos «faltantes»).
+- **Regla:** antes de describir el estado de un repositorio clonado, ejecutar `git branch -a` y `git log --oneline --all --graph`, y elegir la rama a auditar en función de dónde está el trabajo más reciente (o preguntar). Toda afirmación de existencia («no hay X») dice sobre qué rama y commit se hizo.
+- **Cómo verificarlo:** el informe nombra la rama y el commit auditados; `git for-each-ref --sort=-committerdate refs/remotes` muestra que no hay otra rama con commits más nuevos sin revisar.
+- Origen: Consorcio (NicBazan/Consorcio), auditoría con agentes, 2026-11-02.
+
+### L-117 · Una prueba de carrera que pasa sin la protección no prueba esa protección (aunque sí el invariante)
+- **Error:** se agregó un bloqueo de filas (`FOR UPDATE`) para evitar que emitir el mes se cruzara con anular un pago, y se escribió una prueba de carrera. Al sacar el bloqueo para verla fallar (L-060), **seguía pasando** 8 de 8 veces: en PostgreSQL, insertar filas con clave foránea ya toma `FOR KEY SHARE` sobre la fila referenciada, que espera a la otra transacción. El bloqueo explícito era redundante para ese caso, y la prueba, con su comentario, decía lo contrario.
+- **Regla:** después de escribir una prueba de carrera, retirar la protección y volver a correr (varias veces, con una barrera y no con pausas, L-120). Si sigue pasando, hay tres salidas honestas: encontrar el caso que sí la necesita, dejar la protección documentando por qué y qué cubre, o quitarla. Lo que no se puede es dejar un comentario que atribuya a la protección un comportamiento que la prueba no demuestra. La prueba debe nombrar lo que verifica (el invariante: «el saldo no queda negativo»), no el mecanismo.
+- **Cómo verificarlo:** retirar la protección, correr la prueba ≥ 5 veces contra el motor real y anotar el resultado en el comentario de la prueba; restaurar y confirmar con `git diff`.
+- Origen: Consorcio, bloque 30 (emitir contra anular), 2026-11-02.
+
+### L-118 · Los respaldos para romper código a propósito se guardan con su ruta, no por nombre de archivo
+- **Error:** para ver fallar las pruebas (L-060) se copiaron a una carpeta tres archivos, dos de ellos llamados `servicio.py` en módulos distintos. El segundo no se copió (mismo nombre) y al restaurar se escribió un módulo encima del otro. Hubo que reconstruirlo desde git y rehacer los cambios sin commitear.
+- **Regla:** antes de romper a propósito, guardar el estado con la herramienta de versiones (`git stash`, `git diff > parche`, o `git worktree`), no con copias sueltas. Si se copian archivos, conservar la ruta (`cp --parents`). Después de restaurar, `git diff --stat` tiene que coincidir con el de antes.
+- **Cómo verificarlo:** anotar `git diff --stat` antes de la prueba de mutación y compararlo después.
+- Origen: Consorcio, bloque 37, 2026-11-05.
+
+### L-119 · Un test de contrato que compara rutas no detecta un cuerpo incompleto
+- **Error:** el panel posteaba la configuración sin dos campos obligatorios y la API respondía 422; el test de contrato (rutas y métodos contra el OpenAPI) y el chequeo de tipos pasaban. El botón nunca funcionó y nadie lo notó hasta revisar el código.
+- **Regla:** cada formulario que escribe se prueba al menos una vez con un pedido real (navegador o e2e). Un test de contrato útil compara también los campos obligatorios del cuerpo con el esquema de la API, o los tipos del cliente se generan desde el OpenAPI.
+- **Cómo verificarlo:** quitar un campo obligatorio del cuerpo en el panel y ver fallar el test de contrato o el e2e.
+- Origen: Consorcio, bloque 37, 2026-11-05.
+
+### L-120 · Una carrera se reproduce con una barrera, no con una pausa fija
+- **Error:** los tests de "dos administradores guardan por primera vez el mismo texto a la vez" pasaron a la primera, incluso después de agregar `sleep(0.4)` para forzar el solapamiento. Una traza con tiempos mostró que los hilos se despertaban escalonados (según cuándo terminó su primera consulta) y cada transacción terminaba antes de que despertara la siguiente: nunca hubo carrera. Con una barrera apareció el `UniqueViolation` real.
+- **Regla:** para solapar N operaciones, todas esperan en un `threading.Barrier` justo antes del paso crítico y siguen a la vez; una pausa fija no garantiza nada. Un test de carrera que pasa a la primera se sospecha (L-059, L-060, L-079): imprimir la línea de tiempo o romper el código a propósito y comprobar que falle. El arreglo de "crear la misma fila a la vez" es insertar dentro de un savepoint y, si falla por unicidad, actualizar la fila que ganó.
+- **Cómo verificarlo:** `tests/integracion/test_concurrencia_config.py`: sin el reintento fallan 2 tests; sin la barrera pasan sin probar nada.
+- Origen: crm (CRM unificado), etapa 1, 2026-10-15. *(Nota: era L-083 antes de la migración a Linux; renumerada para evitar choque con la lección del pool de conexiones.)*
+
+### L-121 · SQLite con SQLAlchemy: los savepoints rompen el rollback y las claves foráneas están apagadas
+- **Error:** al usar `begin_nested()` (savepoint) sobre SQLite con el driver por defecto, un `rollback()` posterior no deshacía lo hecho en la transacción externa: el test de atomicidad ("si se deshace, no queda ni el cambio ni la versión") falló solo en SQLite y pasó en PostgreSQL. Además SQLite ignora las claves foráneas salvo `PRAGMA foreign_keys=ON`, que vale por conexión.
+- **Regla:** todo motor SQLite de SQLAlchemy lleva desde el primer día dos eventos, en la app y en los tests: `connect` (`isolation_level = None` y `PRAGMA foreign_keys=ON`) y `begin` (emitir `BEGIN`). Los tests de atomicidad corren en los dos motores.
+- **Cómo verificarlo:** `configurar_sqlite()` en `app/core/database.py` y `test_si_la_transaccion_se_deshace_no_quedan_ni_el_cambio_ni_la_version[sqlite|postgres]`.
+- Origen: crm, etapa 1, 2026-10-15. *(Nota: era L-085 antes de la migración a Linux; renumerada.)*
+
+### L-122 · La base descartable de los tests se clona de una plantilla ya migrada
+- **Error:** cada test creaba una base y corría Alembic desde cero en un subproceso (~5 s): 25 tests de restricciones tardaban más de 2 minutos.
+- **Regla:** migrar UNA vez por sesión una base "plantilla" y crear la de cada test con `CREATE DATABASE x TEMPLATE plantilla` (milisegundos; la plantilla no puede tener conexiones abiertas). Los tests de migraciones usan una base vacía aparte. Un test con `alembic.autogenerate.compare_metadata` entre los modelos y la base migrada falla cuando alguien cambia un modelo sin su migración.
+- **Cómo verificarlo:** `pg_plantilla` en `tests/conftest.py` y `test_los_modelos_y_las_migraciones_no_difieren`.
+- Origen: crm, etapa 1, 2026-10-15.
+
+### L-123 · Las restricciones sin nombre rompen el `downgrade` de Alembic
+- **Error:** `alembic revision --autogenerate` advirtió "drop_constraint() para una restricción sin nombre": las claves foráneas agregadas a tablas existentes no tenían nombre, y el `downgrade` habría fallado.
+- **Regla:** poner nombre explícito a toda clave foránea, `CHECK` y `UNIQUE` en los modelos (`name="fk_clientes_negocio"`); regenerar la migración hasta que no haya advertencias; probar el ciclo `upgrade → downgrade → upgrade`. En PostgreSQL, el `downgrade` de una tabla con `Enum` también debe borrar el tipo (`DROP TYPE IF EXISTS`), o el segundo `upgrade` falla.
+- **Cómo verificarlo:** `test_downgrade_y_upgrade_de_nuevo`.
+- Origen: crm, etapa 1, 2026-10-15. *(Nota: era L-086 antes de la migración a Linux; renumerada.)*

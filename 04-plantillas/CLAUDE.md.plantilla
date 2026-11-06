@@ -71,6 +71,9 @@
 - Nombres en el lenguaje del negocio. Funciones cortas, un nivel de abstracción, ≤3 parámetros (si no, objeto).
 - Sin números ni strings mágicos. Comentarios explican el **porqué**.
 - Prohibido: God Class, dominio anémico, `catch` vacío, dependencias circulares, copiar y pegar lógica entre módulos.
+- **«Los tests pasan» nunca es argumento sobre el diseño** (L-101). La revisión de responsabilidades es una compuerta aparte
+  (`D:\BaseConocimiento\02-arquitectura\04-revision-de-responsabilidades.md`): se mide, se corrige o se registra en
+  `docs/deuda-tecnica.md` con motivo y fecha. Pruebas de arquitectura desde el esqueleto, probadas rompiéndolas a propósito.
 - Archivos del framework (rutas, páginas) exportan solo lo que el framework espera; la lógica va en `lib/`/capas.
 - No correr formateadores sobre archivos enteros dentro de un cambio funcional.
 
@@ -85,7 +88,7 @@ Luego:
 
 ## 8. Checklist final
 
-**Diseño:** capa y módulo correctos · dominio sin infraestructura · una responsabilidad por clase · dependencias externas con Adapter.
+**Diseño:** capa y módulo correctos · dominio sin infraestructura · una responsabilidad por clase (7 señales medidas, no opinadas) · ≤ 3 parámetros · pruebas de arquitectura en verde · dependencias externas con Adapter.
 **Datos:** transacción única · estado reclamado al inicio · restricciones en la base · efectos tras el `COMMIT` · migración probada.
 **Seguridad:** permisos por rol y fila · entrada validada · sin secretos en el repo · sin datos sensibles en logs.
 **Calidad:** tests verdes (incluidos concurrencia y fallo inyectado contra el motor real) · build · linter · tipos.

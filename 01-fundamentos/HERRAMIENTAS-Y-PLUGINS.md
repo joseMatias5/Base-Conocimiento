@@ -61,3 +61,100 @@ Datadog sería la pieza de monitoreo en producción (brecha conocida del README)
    amplias, no para trabajo que cabe en la conversación.
 5. **Lo que una herramienta descubre y cuesta corregir a mano → lección** en `LECCIONES-APRENDIDAS.md`.
 6. Este inventario cambia: al instalar o quitar un plugin, actualizar esta tabla y anotarlo en `CHANGELOG.md`.
+
+## 5. Agentes propios (`C:\Users\Jose\.claude\agents\`, creados el 2026-10-19)
+
+Inspirados en la idea del repo ECC (affaan-m/ECC): un agente por función, con prompt especializado. No se copió código
+de ECC; cada agente lee esta carpeta en el momento de ejecutarse, así que las reglas siguen en un solo lugar.
+
+| Agente | Usar cuando | Modifica archivos |
+|---|---|---|
+| `planificador` | Antes de codificar una funcionalidad o proyecto nuevo (Fase 0–1): plan por fases con criterio de terminado | No |
+| `revisor-lecciones` | Al cerrar un bloque: revisa el diff contra `LECCIONES-APRENDIDAS.md` y cita la L-xxx violada | No |
+| `revisor-seguridad-api` | Al cerrar rutas, autenticación o permisos (`02-arquitectura/03`) | No |
+| `revisor-base-datos` | Al tocar esquema, migraciones, transacciones o ABM (`03-base-de-datos/`) | No |
+| `guia-tdd` | Funcionalidad nueva con pruebas primero, o auditoría de pruebas existentes (`06-pruebas/`) | Sí |
+| `cazador-fallos-silenciosos` | Código que maneja errores o integra servicios: `catch` vacíos, resultados sin verificar | No |
+| `revisor-lenguaje` | Al terminar cambios en Python, TypeScript/React, C#, Java/Kotlin o Go (`02-arquitectura/02`) | No |
+| `analizador-pruebas` | Antes de entregar: cruza el diff con las pruebas y marca huecos por gravedad | No |
+| `minero-especificaciones` | Antes de auditar o tocar código heredado: extrae reglas, estados, permisos y flujos con evidencia | No (guarda solo si se pide) |
+| `evaluador-agentes` | Tras crear o cambiar un agente: lo prueba contra defectos conocidos y mide aciertos y falsos positivos | No |
+| `resolvedor-build` | El build, el tipado o el linter no pasan: arregla con el cambio mínimo, sin borrar cachés sin permiso | Sí |
+| `limpiador-refactor` | Al cerrar cada funcionalidad: mide responsabilidades con los umbrales de `02-arquitectura/04`; propone, aplica solo si se pide | Solo si se pide |
+| `actualizador-docs` | Al cerrar un bloque: sincroniza la documentación y prepara la lección | Sí (solo documentos) |
+| `ejecutor-e2e` | Al cerrar pantallas o flujos: escenarios Playwright en escritorio y móvil, con base descartable | Sí (pruebas) |
+
+**Estado:** los 14 están creados. **6 probados el 2026-10-19** sobre un caso aislado con 12 defectos sembrados (un handler
+de cobro en TypeScript con: clave en el código, precio decidido por el cliente, dinero con decimales, doble cobro, escrituras
+sin transacción, `await` faltante, borrado sin permiso, `pedido` nulo, fecha `ahora − días`, `catch` que devuelve `[]`, prueba
+sin aserciones y entrada sin validar). Los otros 8 siguen **sin probar** (necesitan un proyecto real o ejecutar código).
+Complementan, no reemplazan, a `code-review` y `security-review` (obligatorias antes de entregar, regla 2).
+
+| Agente | Defectos detectados | Falsos positivos | Aporte propio |
+|---|---|---|---|
+| `revisor-lecciones` | 12 de 12 | Ninguno claro | Cita la L-xxx de cada uno; único que relacionó la fecha con L-003 |
+| `revisor-base-datos` | 12 de 12 (la fecha, a medias) | «ABM incompleto» (ruido) | Stock negativo, índices, paginación, baja lógica |
+| `revisor-lenguaje` | 12 de 12 | Ninguno | Falta `strict`, ESLint, zod, tipos `any`; lógica dentro del handler |
+| `revisor-seguridad-api` | 11 de 12 (no marca la fecha, correcto) | Ninguno | No copió el secreto; entrada sin esquema, CSRF y auditoría |
+| `cazador-fallos-silenciosos` | 11 de 12 (no marca la fecha, correcto) | Ninguno | Separa «confirmado» de «a confirmar» |
+| `analizador-pruebas` | Tabla de huecos + 15 casos | Ninguno | Casos concretos (entrada → esperado) |
+
+**Conclusiones:**
+- Con defectos obvios y sembrados, los 6 aciertan lo central y se **solapan mucho**: el valor de cada uno está en el enfoque
+  y en citar el documento correcto, no en encontrar cosas distintas. Un caso con defectos obvios no demuestra que detecten
+  defectos sutiles: falta probarlos sobre código real.
+- La prueba se hizo con subagentes genéricos que leen el archivo del agente (los agentes recién creados no se registran
+  hasta reiniciar la sesión), sin aplicar sus restricciones de herramientas.
+- **Ajustes hechos tras la prueba:** `revisor-seguridad-api` y `analizador-pruebas` omitieron leer un documento obligatorio
+  (ahora lo exigen y piden declararlo si no se pudo); `cazador-fallos-silenciosos` marcó como «media» una carrera y un borrado
+  sin permiso (ahora tiene criterio de gravedad); `revisor-lecciones` no marcó la falta de enteros en centavos (ahora lo pide).
+- Para ahorrar tokens basta usar 2 o 3 a la vez: `revisor-lecciones` + el de la especialidad del cambio + `analizador-pruebas`.
+
+**Prueba sobre código real (Gestion-canchas, 2026-10-19):** se corrieron 6 agentes de solo lectura sobre `main` completo (C#/.NET + React,
+sin diff): `revisor-lecciones`, `revisor-seguridad-api`, `revisor-base-datos`, `cazador-fallos-silenciosos`, `analizador-pruebas` y
+`limpiador-refactor`. Los tres hallazgos que se comprobaron a mano resultaron ciertos; no se vio ningún falso positivo (el resto sigue sin
+comprobar). Resultado y lista completa: `Gestion-canchas/docs/revision-con-agentes-2026-10-19.md`.
+- **Con código real el solapamiento es bajo** (5 hallazgos en dos agentes): aquí valió la pena correr los seis, a diferencia del caso sembrado.
+- **Aportes que solo dio uno:** `revisor-lecciones` halló que una lección decía «corregido» y el código no (L-113); `revisor-seguridad-api`
+  un 500 por fecha fuera de rango y la denegación de servicio por bloqueo de cuenta; `cazador-fallos-silenciosos` los errores tragados del
+  frontend; `analizador-pruebas` un test que prometía más de lo que verificaba; `revisor-base-datos` las carreras de dinero.
+- **Límite repetido:** ninguno leyó todos los documentos obligatorios (uno no leyó las lecciones, otro solo una parte de lecciones y guía);
+  declararlo funcionó, pero hay que endurecer esa instrucción en los prompts. Dos dejaron zonas sin auditar (Aplicación/endpoints y el frontend).
+- **Un hallazgo no se corrige sin verlo:** se comprobó cada uno en el código y se escribió la prueba roja antes de arreglarlo (para las
+  correcciones de backend se demostró retirando temporalmente el arreglo con `git stash` de los archivos fuente).
+
+**Revisión de seguridad de los agentes de ECC (2026-10-19, leídos en crudo, sin clonar):** `silent-failure-hunter`,
+`pr-test-analyzer`, `spec-miner`, `refactor-cleaner`, `build-error-resolver` y `security-reviewer` no contienen URLs, envío
+de datos a terceros ni instrucciones ocultas. Riesgos observados, no maliciosos: `npx`/`npm` que descargan paquetes, un
+`rm -rf` de recuperación en el de builds, `Bash` sin límites en varios y un bloque «Prompt Defense Baseline» ajeno a la
+función del agente. En los agentes propios se evitó o se pide confirmación para cada uno. El resto de los 71 agentes
+**no se revisó**.
+
+## 6. Ideas del repo ECC: qué se incorporó y qué sigue pendiente
+
+**Incorporadas el 2026-10-19 como agentes propios (sección 5):** revisor por lenguaje, resolvedor de builds, analizador de
+pruebas, limpieza/refactor, actualizador de docs, e2e, minero de especificaciones y evaluador de agentes. **Siguen pendientes:**
+aprendizaje continuo/«Memory Vault» automático, AgentShield, `type-design-analyzer`, `comment-analyzer` y los agentes de
+dominio (healthcare, redes, SEO, marketing), que hoy no aplican. La tabla de abajo conserva el análisis original.
+
+Fuente: README, lista de `agents/` y 6 agentes leídos en crudo (2026-10-19). No se clonó ni se instaló; la tabla es un
+análisis de ideas, no una receta validada. **No instalar ECC completo**: trae 311 skills
+y 71 agentes que se solaparían con esta base, y sus hooks ejecutan código en la máquina (ver seguridad abajo).
+
+| Idea de ECC | Qué aportaría a esta base | Cómo adaptarla sin instalarlo |
+|---|---|---|
+| Agentes por lenguaje (`python-`, `typescript-`, `react-`, `java-`, `csharp-reviewer`) | Revisión con reglas propias de cada lenguaje | Un solo agente `revisor-lenguaje` que lea `02-arquitectura/02-backend-por-tecnologia.md` |
+| Resolvedores de build (`build-error-resolver`, `*-build-resolver`) | Arreglar errores de compilación con cambios mínimos | Agente `resolvedor-build` con la regla «cambio mínimo, no refactorizar» |
+| `silent-failure-hunter`, `pr-test-analyzer`, `type-design-analyzer`, `comment-analyzer` | Fallos silenciosos (ya adaptado), huecos de cobertura, diseño de tipos y comentarios desactualizados | `pr-test-analyzer` es el siguiente candidato (cruza el diff con `06-pruebas/02`) |
+| `refactor-cleaner`, `code-simplifier` | Código muerto y simplificación, alineado con `02-arquitectura/04-revision-de-responsabilidades.md` | Agente con los umbrales medibles de ese documento |
+| `doc-updater`, `docs-lookup` | Mantener documentación al día; consultar API vigente | `doc-updater` propio; para `docs-lookup` ya existe Context7 (sección 3) |
+| `e2e-runner` | Pruebas e2e: brecha conocida (README, «Brechas») | Agente que use Playwright y la receta de `08-laboratorios/` |
+| `spec-miner` | Extraer especificación de código existente (útil al auditar proyectos heredados) | Agente de solo lectura previo a `backend-audit-testing` |
+| Aprendizaje continuo / «Memory Vault» | Convertir correcciones repetidas en reglas automáticamente | Ya cubierto a mano por el cierre de bloque → lección. Automatizarlo con un hook propio es una opción; ECC advierte que su memoria es contexto **no revisado**, no política |
+| AgentShield (escáner de prompts, hooks, MCP y permisos) | Auditar la configuración de Claude Code | Evaluar solo tras revisar su código; mientras tanto, `security-review` y revisión manual de hooks |
+| Evaluación de agentes (`agent-evaluator`, `harness-optimizer`) | Medir si un agente mejora los resultados | Probar cada agente propio contra defectos conocidos y registrar el resultado |
+
+**Cautelas (según su propio README):** instalar solo desde canales oficiales (hay copias con malware); `/astra-review`
+envía el diff a OpenAI; algunos comandos `multi-*` requieren un runtime externo; soporte de Windows nativo limitado; el
+fijado de versión de `npx` no es una auditoría. Si algún día se instala algo, hacerlo en un proyecto sin datos sensibles
+y revisar antes los `postinstall` y los hooks.
