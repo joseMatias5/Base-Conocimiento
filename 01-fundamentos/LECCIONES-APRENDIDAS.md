@@ -21,12 +21,12 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 |---|---|
 | Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112 |
 | Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120 |
-| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095 |
-| Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123 |
+| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126 |
+| Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128 |
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127 |
 | Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108 |
@@ -618,3 +618,34 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Regla:** poner nombre explícito a toda clave foránea, `CHECK` y `UNIQUE` en los modelos (`name="fk_clientes_negocio"`); regenerar la migración hasta que no haya advertencias; probar el ciclo `upgrade → downgrade → upgrade`. En PostgreSQL, el `downgrade` de una tabla con `Enum` también debe borrar el tipo (`DROP TYPE IF EXISTS`), o el segundo `upgrade` falla.
 - **Cómo verificarlo:** `test_downgrade_y_upgrade_de_nuevo`.
 - Origen: crm, etapa 1, 2026-10-15. *(Nota: era L-086 antes de la migración a Linux; renumerada.)*
+
+### L-124 · Una librería "de solo lectura" puede desactivar la verificación TLS
+- **Error:** PyOBD (cliente de BYMA Open Data, candidata para traer precios) hace todas sus peticiones con `verify=False` y silencia el aviso con `urllib3.disable_warnings()`. Instalada sin leerla, cualquiera en la red podría inyectar precios falsos sin que nada lo muestre. Además traía pandas y otras dependencias para hacer 1 petición GET.
+- **Regla:** antes de adoptar una dependencia que habla con la red, leer su capa HTTP: buscar `verify=False`, `disable_warnings`, `CERT_NONE`, `check_hostname = False`. Si la API es simple, preferir un cliente propio con la biblioteca estándar: host fijo, contexto TLS por defecto, timeout, tamaño máximo de respuesta y validación del formato antes de usar los datos.
+- **Cómo verificarlo:** `grep -rnE "verify=False|disable_warnings|CERT_NONE|check_hostname *= *False" <paquete>` vacío; el cliente propio funcionó contra el host real con `ssl.create_default_context()`, o sea que el `verify=False` ni siquiera hacía falta.
+- Origen: proyecto Inversiones, etapa 1 de precios automáticos (2026-11-07).
+
+### L-125 · Las instrucciones de recuperación de un script se prueban ejecutándolas, en cada paso donde puede fallar
+- **Error:** el script de migración a carpeta cifrada (gocryptfs) tenía un único `trap ERR` que imprimía siempre la misma vuelta atrás ("desmontá, borrá la carpeta, renombrá la copia `.SIN-CIFRAR`"). Si fallaba la copia del paso 2, esa copia todavía no existía, la instrucción no aplicaba y además quedaba montado el punto temporal, lo que bloqueaba reintentar. Solo apareció al forzar una falla (archivo ilegible) en una prueba con datos falsos. Después, en el uso real, falló el **paso 1** (las contraseñas no coincidieron): el script ya había creado la carpeta de destino vacía y el reintento se negaba con "ya existe". Ese paso no se había probado porque la prueba usaba `-passfile`. Y una tercera vez: un error de contraseña al montar **dentro de una función** no disparó el `trap ... ERR` (bash no lo hereda en funciones sin `set -E`), y un `die` con `exit` tampoco lo dispara nunca; quedó un punto de montaje temporal colgado. Se rehízo con `trap ... EXIT` + una bandera "migración en curso" que deshace sola (desmonta, devuelve el original a su lugar y borra la copia cifrada incompleta).
+- **Regla:** en todo script que mueve datos del usuario, el mensaje de falla depende del paso alcanzado (o del estado real en disco), limpia lo que dejó a medias (montajes, temporales) y nunca borra el original antes de verificar la copia. Lo que el script crea antes de un paso que puede fallar se deshace si ese paso falla. En bash, la limpieza va en `trap ... EXIT` con una bandera de estado (cubre `set -e` dentro de funciones, `exit` y Ctrl+C), no en `trap ... ERR`. Se prueba inyectando una falla en **cada** paso, incluidos los interactivos (contraseña, confirmación), simulándolos si la prueba es automática, y **ejecutando** la instrucción de vuelta atrás que imprime.
+- **Cómo verificarlo:** con carpetas de prueba, forzar la falla antes y después de apartar el original; en ambos casos los datos se recuperan siguiendo literalmente el mensaje y `mount` no muestra montajes colgados.
+- Origen: proyecto Inversiones, cifrado de la carpeta (2026-11-07).
+
+### L-126 · Un cliente que inicia sesión en un servicio tiene que cerrarla: hay límite de sesiones simultáneas
+- **Error:** un diagnóstico contra la API web de un broker iniciaba sesión y, al terminar, solo descartaba el token en memoria. Tras 2 o 3 corridas el broker rechazó al usuario real ("demasiadas sesiones activas, intente en 15 minutos"). Además, el aviso de este riesgo se le dio al usuario después de las pruebas, no antes.
+- **Regla:** antes de automatizar el inicio de sesión en un servicio de terceros: (1) averiguar y usar su cierre de sesión, en un `finally`, y testearlo; (2) asumir un límite de sesiones e intentos y no reintentar sin confirmación; (3) avisar al usuario **antes** de la primera prueba de lo que puede pasar con su cuenta. Si existe una vía sin credenciales (reporte descargable, export), preferirla.
+- **Cómo verificarlo:** un test con transporte falso exige que la última petición sea el cierre de sesión, también cuando una lectura intermedia falla.
+- Origen: proyecto Inversiones, etapa 2 (2026-11-07). Llevó a reemplazar la API por la importación del PDF "Posición consolidada".
+
+### L-127 · Un test de rechazo puede pasar por otro motivo: exigir el motivo y comprobarlo por mutación
+- **Error:** dos tests ("rechaza PDF fuera de la carpeta", "rechaza sección desconocida") pasaban, pero al quitar ese control seguían pasando: el PDF de prueba no existía (lo rechazaba otro chequeo) y la sección desconocida rompía igual el control de sumas.
+- **Regla:** en cada caso de rechazo, armar la entrada para que **solo** el control bajo prueba la rechace (el archivo existe y es PDF, pero está afuera) y afirmar el motivo (`assertRaisesRegex` o código de error, L-066). Toda protección de seguridad o de integridad se verifica rompiéndola en una copia: el test tiene que fallar.
+- **Cómo verificarlo:** la mutación "if False:" sobre el control hace fallar exactamente ese test.
+- Relacionada: L-117 (lo mismo para pruebas de carrera).
+- Origen: proyecto Inversiones, importador de Balanz (2026-11-07).
+
+### L-128 · Con una carpeta cifrada montada a demanda, todo lo automático debe verificar que esté montada
+- **Error:** después de cifrar la carpeta de un proyecto con gocryptfs, el cron seguía haciendo `cd carpeta && script >> avisos.log`. Con la carpeta cerrada, el punto de montaje es una carpeta vacía y común: el `cd` funciona, el log se crearía **sin cifrar** en el disco y, además, el script de apertura se niega a montar sobre una carpeta que no está vacía, así que el usuario no podría volver a abrirla.
+- **Regla:** toda tarea programada, hook o servicio que escribe en una carpeta cifrada montada a demanda empieza con `mountpoint -q CARPETA &&`. Si no está montada, no hace nada y no escribe en ningún lado (tampoco logs fuera de la carpeta, salvo sin datos).
+- **Cómo verificarlo:** correr la línea del cron contra una carpeta vacía no montada: termina sin crear ningún archivo; con la carpeta montada, corre normal.
+- Origen: proyecto Inversiones, cifrado de la carpeta (2026-11-07).

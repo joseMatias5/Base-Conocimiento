@@ -1,5 +1,13 @@
 # Changelog de la base de conocimiento
 
+## 2026-11-07 (Inversiones) — L-124 a L-128
+- L-124: revisar la capa HTTP de una dependencia antes de adoptarla (una librería de cotizaciones usaba `verify=False`; reemplazada por un cliente propio con TLS verificado). Índice: «Seguridad».
+- L-125: el mensaje de recuperación de un script que mueve datos depende del paso y se prueba ejecutándolo; limpieza con `trap EXIT` + bandera (bugs del script de cifrado con gocryptfs). Índice: «Datos, esquema, respaldos y despliegue».
+- L-126: al automatizar el inicio de sesión en un servicio, cerrar siempre la sesión y avisar antes al usuario (el broker lo bloqueó por demasiadas sesiones). Índice: «Seguridad».
+- L-127: un test de rechazo debe fallar solo por el control que prueba; verificarlo por mutación (relacionada con L-117). Índice: «Pruebas».
+- L-128: con una carpeta cifrada montada a demanda, cron y tareas automáticas empiezan con `mountpoint -q`. Índice: «Datos, esquema, respaldos y despliegue».
+- Escritas primero como L-087…L-091 en este equipo; renumeradas al integrar con el remoto, que ya usaba L-087…L-123.
+
 ## 2026-11-05 (Consorcio, bloques 37) — `LECCIONES-APRENDIDAS.md` L-118 y L-119
 - L-118: al romper código a propósito (L-060), guardar el estado con `git stash` o `git diff > parche`, no con copias sueltas de archivos: si dos archivos tienen el mismo nombre, el segundo no se copia. Después de restaurar, `git diff --stat` debe coincidir con el de antes.
 - L-119: un test de contrato que compara rutas y métodos contra el OpenAPI no detecta un cuerpo incompleto; el formulario debe probarse al menos una vez con un pedido real, o los tipos del cliente se generan desde el OpenAPI.
