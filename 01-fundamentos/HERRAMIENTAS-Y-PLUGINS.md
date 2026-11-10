@@ -83,6 +83,12 @@ de ECC; cada agente lee esta carpeta en el momento de ejecutarse, así que las r
 | `limpiador-refactor` | Al cerrar cada funcionalidad: mide responsabilidades con los umbrales de `02-arquitectura/04`; propone, aplica solo si se pide | Solo si se pide |
 | `actualizador-docs` | Al cerrar un bloque: sincroniza la documentación y prepara la lección | Sí (solo documentos) |
 | `ejecutor-e2e` | Al cerrar pantallas o flujos: escenarios Playwright en escritorio y móvil, con base descartable | Sí (pruebas) |
+| `auditor-calculos-financieros` | Al tocar o entregar cálculos de dinero: expensas, prorrateo, pronto pago/recargo, intereses, imputación, alquileres e índices (ICL, IPC). Recalcula con `Decimal` y compara con el sistema | No |
+
+**Linux (2026-11-10):** los 14 agentes de arriba quedaron en el equipo Windows y **no están** en `~/.claude/agents/` de
+este equipo. El nuevo, `auditor-calculos-financieros`, tiene su fuente en `herramientas/agentes/` de esta base y un
+enlace simbólico en `~/.claude/agents/` (así viaja con la base; en otro equipo, recrear el enlace). Aún **no probado**
+sobre un caso real: el primero previsto es el motor de cálculo de Consorcio.
 
 **Estado:** los 14 están creados. **6 probados el 2026-10-19** sobre un caso aislado con 12 defectos sembrados (un handler
 de cobro en TypeScript con: clave en el código, precio decidido por el cliente, dinero con decimales, doble cobro, escrituras

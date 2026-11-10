@@ -19,7 +19,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 
 | Tema | Lecciones |
 |---|---|
-| Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112 |
+| Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132 |
 | Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120 |
 | Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126 |
 | Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128 |
@@ -667,3 +667,16 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Regla:** un cambio que se aparta de un ADR **enmienda el ADR en el mismo commit**, con una sección «Enmienda» que diga qué cambió y por qué (no se reescribe en silencio). Todo documento que nombra archivos o tests (mapas de módulo, «Cómo verificarlo» de una lección, README) tiene una prueba que compruebe que esos nombres existen, o se revisa con `grep` al cerrar el bloque.
 - **Cómo verificarlo:** `test_regresion_el_mapa_de_cada_modulo_nombra_archivos_que_existen` en `backend/tests/unit/test_arquitectura.py` (Consorcio) falló con el mapa viejo (`plan.py`, `mails.py`) y pasa con el nuevo. Al cerrar un refactor de estructura: `git diff --stat` toca el ADR correspondiente.
 - Origen: Consorcio, bloque 48, 2026-11-10.
+
+### L-132 · Una regla de cálculo copiada en varios lugares: el cambio llega al importe y no al desglose
+- **Error:** la base y el redondeo de un recargo estaban escritos en tres lugares (cobro, mora y liquidación), cada
+  uno con su `if` sobre el tipo de política. El cliente cambió la regla y hubo que tocar los tres: en uno se redondeó
+  el importe pero no el paso del desglose, y la pantalla «¿Cómo se calculó?» mostraba $ 346,50 para un cobro de $ 347.
+- **Regla:** una regla de negocio con variantes es una Estrategia (una clase por variante y una fábrica que es el
+  único lugar que mira el tipo); el resto le pregunta. Las transformaciones del importe (redondeo, tope) devuelven el
+  resultado **con su paso**, no un número suelto, para que el desglose y el importe no puedan separarse.
+- **Cómo verificarlo:** buscar el `enum` de la política fuera de la fábrica (solo la vista puede usarlo para elegir qué
+  mostrar); un test afirma que el último paso del desglose es igual al importe cobrado; mutación: quitar el redondeo
+  o agregar un concepto exento debe hacer fallar tests.
+- Relacionada: L-063 (cada número de un documento es un test), `02-arquitectura/04` §2 señal 1.
+- Origen: proyecto Consorcio, bloque 47 (2026-11-10). *(Escrita como L-129 en este equipo; renumerada al integrar con el remoto, que ya usaba L-129…L-131.)*

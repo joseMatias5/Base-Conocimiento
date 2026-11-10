@@ -5,6 +5,23 @@
 - L-131: un ADR o un documento que nombra archivos se desactualiza en silencio cuando la estructura cambia sin pasar por él; enmendar el ADR en el mismo commit y probar que los nombres citados existen. Índice: «Proceso».
 - Integración con el remoto: las lecciones locales del Consorcio L-124 y L-125 (sin publicar) chocaban con L-124…L-128 de Inversiones; renumeradas a **L-129** y **L-130** (regla 3 de la numeración). L-130 corregida: citaba dos tests que ya no existen.
 
+## 2026-11-10 — Agente `auditor-calculos-financieros`
+- Nuevo agente de solo lectura en `herramientas/agentes/` (enlazado desde `~/.claude/agents/`): audita cálculos de
+  expensas (prorrateo por mayor resto, FR, pronto pago/recargo, mora simple y compuesta, imputación CCyC 900–903,
+  anatocismo art. 770), alquileres (régimen según fecha: Ley 27.551/ICL, 27.737, DNU 70/2023; fórmulas de ajuste por
+  índice y por IPC encadenado) y errores de implementación (float, modos de redondeo, fechas UTC). Recalcula con
+  `Decimal`/`Fraction` y separa errores de código de «riesgos de criterio o legales». Registrado en
+  `HERRAMIENTAS-Y-PLUGINS.md` §5, con la nota de que los 14 agentes anteriores no están en el equipo Linux. §8: a
+  pedido genera un PDF que explica cada cálculo con ejemplos trabajados (todo número sale del script de recálculo).
+  Primera prueba en curso sobre el motor de cálculo de Consorcio.
+
+## 2026-11-10 (Consorcio, bloque 47) — L-132 (escrita como L-129)
+- L-132: una regla de cálculo con variantes copiada en varios lugares; al cambiarla, el importe y el desglose se
+  separaron (recargo redondeado al peso, desglose sin redondear). Regla: Estrategia + fábrica única y redondeo que
+  devuelve el resultado con su paso. Índice: «Dinero y cálculos». Escrita como L-129 en este equipo; renumerada al
+  integrar con el remoto, que ya tenía L-129…L-131 (regla 3 de la numeración). Referencias corregidas en la base;
+  **en el repo Consorcio, revisar las citas a «L-129» que se refieran a esta lección.**
+
 ## 2026-11-07 (Inversiones) — L-124 a L-128
 - L-124: revisar la capa HTTP de una dependencia antes de adoptarla (una librería de cotizaciones usaba `verify=False`; reemplazada por un cliente propio con TLS verificado). Índice: «Seguridad».
 - L-125: el mensaje de recuperación de un script que mueve datos depende del paso y se prueba ejecutándolo; limpieza con `trap EXIT` + bandera (bugs del script de cifrado con gocryptfs). Índice: «Datos, esquema, respaldos y despliegue».
