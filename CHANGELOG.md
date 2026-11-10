@@ -1,5 +1,10 @@
 # Changelog de la base de conocimiento
 
+## 2026-11-10 (Consorcio, bloque 53) — L-133
+- L-133: una salida temprana (`if capital <= 0: return`) que miraba solo una parte de la base del interés; al cambiar
+  el orden de imputación, el recargo y los intereses impagos dejaron de generar interés. Lo encontró el agente
+  `auditor-calculos-financieros` en su primera prueba. Índice: «Dinero y cálculos».
+
 ## 2026-11-10 (Consorcio, bloque 48) — L-131 y riesgos de la organización por módulos
 - `02-arquitectura/04-revision-de-responsabilidades.md` §7 nuevo: tres riesgos a vigilar al organizar un backend en módulos con capas (estructura de más para el tamaño, módulos que usan el interior de otros, dos lugares para las reglas puras) y cómo medirlos. El checklist pasó a §8 con tres ítems más (referencia actualizada en `GUIA-APP-ROBUSTA.md`).
 - L-131: un ADR o un documento que nombra archivos se desactualiza en silencio cuando la estructura cambia sin pasar por él; enmendar el ADR en el mismo commit y probar que los nombres citados existen. Índice: «Proceso».

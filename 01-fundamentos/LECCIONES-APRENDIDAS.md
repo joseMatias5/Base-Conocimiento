@@ -19,7 +19,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 
 | Tema | Lecciones |
 |---|---|
-| Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132 |
+| Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132, L-133 |
 | Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120 |
 | Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126 |
 | Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128 |
@@ -680,3 +680,19 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   o agregar un concepto exento debe hacer fallar tests.
 - Relacionada: L-063 (cada número de un documento es un test), `02-arquitectura/04` §2 señal 1.
 - Origen: proyecto Consorcio, bloque 47 (2026-11-10). *(Escrita como L-129 en este equipo; renumerada al integrar con el remoto, que ya usaba L-129…L-131.)*
+
+### L-133 · Una salida temprana que mira solo una parte de la base del cálculo
+- **Error:** el cálculo de la mora salteaba cada período con `if capital <= 0: return`, pero el interés se calcula sobre
+  capital + recargo impago + intereses impagos. La condición era correcta mientras los pagos iban primero a los
+  intereses. Cuando el cliente cambió el orden de imputación (primero al capital), quien pagaba la expensa atrasada
+  dejó de generar interés sobre lo que seguía debiendo: $ 0 en vez de $ 41,90 el mes siguiente. Ningún test lo vio,
+  porque todos pagaban todo o nada. Lo encontró el agente `auditor-calculos-financieros` recalculando a mano.
+- **Regla:** una salida temprana (`return` antes de calcular) mira **la misma base** que el cálculo que evita, no una
+  parte. Cuando cambia el orden de imputación o la base de una regla, se buscan las condiciones que cortan ese cálculo.
+  Se prueba el pago que cubre **justo** una parte de la deuda (solo el capital, solo el recargo).
+- **Cómo verificarlo:** `grep -n "<= 0: return\|== 0: return"` en el código del cálculo y comparar cada condición con la
+  fórmula que saltea; en Consorcio,
+  `test_regresion_el_recargo_y_el_interes_impagos_siguen_generando_interes_con_el_capital_pagado` falló antes del
+  arreglo (346,50 contra 388,40).
+- Relacionada: L-132 (la regla en un solo lugar), L-059 (bordes exactos como ejemplos).
+- Origen: proyecto Consorcio, bloque 53 (2026-11-10), lección C-044.
