@@ -87,8 +87,17 @@ de ECC; cada agente lee esta carpeta en el momento de ejecutarse, así que las r
 
 **Linux (2026-11-10):** los 14 agentes de arriba quedaron en el equipo Windows y **no están** en `~/.claude/agents/` de
 este equipo. El nuevo, `auditor-calculos-financieros`, tiene su fuente en `herramientas/agentes/` de esta base y un
-enlace simbólico en `~/.claude/agents/` (así viaja con la base; en otro equipo, recrear el enlace). Aún **no probado**
-sobre un caso real: el primero previsto es el motor de cálculo de Consorcio.
+enlace simbólico en `~/.claude/agents/` (así viaja con la base; en otro equipo, recrear el enlace).
+
+**Primera prueba (Consorcio, rama `refactor/politica-de-ajuste`, commit `eb2735e`, 2026-11-10):** 36 controles
+recalculados con `Fraction`/`Decimal` coincidieron con el motor, 205 tests del cálculo verdes y un PDF de 14 páginas
+para el cliente. Hallazgo alto **comprobado a mano en el código**: `devengar.py` corta con `capital <= 0` y el recargo y
+los intereses impagos dejan de generar interés cuando el capital está pago ($ 182,70 el mes siguiente en el ejemplo;
+$ 2.339,98 en 11 meses). También comprobado: el redondeo «para arriba al peso» se aplica sobre el valor ya redondeado al
+centavo (−$ 1 en ~0,5 % de los importes). Más tres hallazgos de documentación y cinco riesgos legales cuantificados
+(anatocismo, imputación). Ningún falso positivo visto entre lo comprobado. Ajustes al prompt tras la prueba: rutas y
+reglas superadas, rama y commit en el informe, techo sobre el valor exacto, salidas tempranas del cálculo de mora,
+flujos con base solo vía los tests del proyecto, permiso explícito para escribir el PDF en el proyecto.
 
 **Estado:** los 14 están creados. **6 probados el 2026-10-19** sobre un caso aislado con 12 defectos sembrados (un handler
 de cobro en TypeScript con: clave en el código, precio decidido por el cliente, dinero con decimales, doble cobro, escrituras

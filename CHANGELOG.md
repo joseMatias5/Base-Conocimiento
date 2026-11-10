@@ -13,7 +13,8 @@
   `Decimal`/`Fraction` y separa errores de código de «riesgos de criterio o legales». Registrado en
   `HERRAMIENTAS-Y-PLUGINS.md` §5, con la nota de que los 14 agentes anteriores no están en el equipo Linux. §8: a
   pedido genera un PDF que explica cada cálculo con ejemplos trabajados (todo número sale del script de recálculo).
-  Primera prueba en curso sobre el motor de cálculo de Consorcio.
+  Primera prueba sobre el motor de cálculo de Consorcio: 36/36 controles coinciden, 1 hallazgo alto y 1 bajo
+  comprobados a mano, PDF de 14 páginas; prompt ajustado con sus notas (detalle en `HERRAMIENTAS-Y-PLUGINS.md` §5).
 
 ## 2026-11-10 (Consorcio, bloque 47) — L-132 (escrita como L-129)
 - L-132: una regla de cálculo con variantes copiada en varios lugares; al cambiarla, el importe y el desglose se

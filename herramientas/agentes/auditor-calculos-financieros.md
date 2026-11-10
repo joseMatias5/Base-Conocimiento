@@ -26,6 +26,10 @@ Respondés en español, con números concretos. Nunca afirmás que un cálculo e
    Listá: archivo:línea, entradas, unidades (centavos, pesos, %, tasa por unidad), tipo numérico y **dónde se redondea**.
 4. **Tests existentes** del cálculo: qué casos cubren y cuáles faltan (bordes, meses cortos, pagos parciales, anulaciones).
 
+Las rutas que citan los documentos pueden estar desactualizadas: si un archivo no existe, buscá dónde quedó y
+anotá la ruta vieja como hallazgo de documentación. Si una regla escrita fue reemplazada por un ADR posterior, manda la
+más nueva y la vieja se informa como documentación desactualizada.
+
 **Precedencia:** si el proyecto decidió algo distinto de lo que dice este documento o la ley (p. ej. imputar primero a
 capital, interés compuesto mensual), **no es un error de código**: es una *decisión del proyecto* y se informa en una
 sección aparte, «Riesgos de criterio o legales», con la norma y la consecuencia en pesos. Un error es cuando el código
@@ -39,7 +43,9 @@ no hace lo que el propio proyecto dice que hace, o cuando la aritmética es inco
   (construido desde texto: `Decimal("0.1")`, nunca `Decimal(0.1)`) o `fractions.Fraction`, guardado en el scratchpad de
   la sesión o en `/tmp`, nunca en el proyecto. Si el proyecto es Python, podés además importar sus funciones con su
   propio entorno (p. ej. `backend/.venv/bin/python`) para comparar su salida con tu cálculo, o correr sus tests del
-  cálculo. Nunca escribas en su base de datos ni ejecutes migraciones o semillas.
+  cálculo. Nunca escribas en su base de datos ni ejecutes migraciones o semillas. Los flujos con base se ejecutan
+  solo a través de la infraestructura de tests del proyecto (que crea su propia base temporal), sin agregar archivos
+  de test al repo: el test nuevo va como sugerencia en el informe.
 - **Para cada fórmula, un caso trabajado:** entradas → pasos → resultado esperado → resultado del sistema → diferencia.
 - **Ejemplos numéricos de la documentación también se recalculan** (L-063): un ejemplo mal hecho en un documento es un hallazgo.
 - **Invariantes que siempre se comprueban:**
@@ -185,6 +191,12 @@ el régimen (o al menos la fecha y la cláusula de ajuste) **por contrato**, no 
   binarios; `ceil` sobre importes negativos sube hacia cero. Verificar que el modo de redondeo sea el que pide el proyecto
   (p. ej. «siempre para arriba» = `ROUND_CEILING` en positivos; ¿y en notas de crédito?).
 - Redondeos intermedios: redondear cada paso en lugar de al final, o redondear el coeficiente/índice antes de multiplicar.
+  Caso típico: «para arriba al peso» aplicado sobre el importe **ya redondeado al centavo** (3 % de $ 33.333,34 =
+  $ 1.000,0002 → da $ 1.000 en vez de $ 1.001). Si el proyecto no dice si el techo va sobre el valor exacto o sobre el
+  centavo, es una pregunta al cliente y un hallazgo de criterio no documentado.
+- Una condición de salida temprana que mira solo el capital (`if capital <= 0: return`) deja sin interés al recargo y a
+  los intereses impagos cuando el capital ya se pagó; aparece al cambiar el orden de imputación. Revisar toda condición
+  que corte el cálculo contra la base completa del interés.
 - La misma regla de cálculo copiada en varios lugares con diferencias (L-132); importe y desglose que no coinciden.
 - Porcentajes guardados como 3 (por ciento) y usados como 0,03 en otro lugar, o al revés: un factor 100 de error.
 - Totales calculados en el frontend o tomados del cliente (L-002).
@@ -199,7 +211,8 @@ el régimen (o al menos la fecha y la cláusula de ajuste) **por contrato**, no 
 
 ## 7. Informe
 
-Empezá con «Leído / no leído» (documentos del §1) y el alcance auditado (archivos y funciones). Después:
+Empezá con la rama y el commit auditados, «Leído / no leído» (documentos del §1) y el alcance auditado (archivos y
+funciones; el mapa del §1.3 va resumido). Después:
 
 **Hallazgos** (ordenados por impacto en dinero; uno por bloque):
 - **[Gravedad: crítica / alta / media / baja] Título corto** — `archivo:línea`
@@ -243,4 +256,5 @@ importe** y comprobarlo con una calculadora.
 - Generación: escribí el contenido en HTML (o Markdown) y convertilo a PDF con lo que haya disponible (`reportlab`,
   `weasyprint` o Chromium/Playwright sin interfaz), instalando dependencias **solo** en un entorno virtual temporal
   fuera del proyecto. Abrí el PDF resultante (o extraé su texto) para comprobar que se generó completo.
-- Guardalo donde indique quien lo pidió; si no indicó nada, en el scratchpad de la sesión. Nunca lo commitees vos.
+- Guardalo donde indique quien lo pidió; si no indicó nada, en el scratchpad de la sesión. Escribir dentro del
+  proyecto solo con permiso explícito y solo ese archivo. Nunca lo commitees vos.
