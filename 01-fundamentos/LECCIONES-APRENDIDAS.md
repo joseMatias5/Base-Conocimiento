@@ -26,11 +26,11 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129 |
 | Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108 |
-| Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118 |
+| Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131 |
 | Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085, L-092, L-108 (Linux) |
 
 ---
@@ -649,3 +649,21 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Regla:** toda tarea programada, hook o servicio que escribe en una carpeta cifrada montada a demanda empieza con `mountpoint -q CARPETA &&`. Si no está montada, no hace nada y no escribe en ningún lado (tampoco logs fuera de la carpeta, salvo sin datos).
 - **Cómo verificarlo:** correr la línea del cron contra una carpeta vacía no montada: termina sin crear ningún archivo; con la carpeta montada, corre normal.
 - Origen: proyecto Inversiones, cifrado de la carpeta (2026-11-07).
+
+### L-129 · Un test que repara el estado después de la acción tapa el efecto que debía ver
+- **Error:** el test de «cambiar la clave» hacía `login()` con la clave nueva justo después de cambiarla. Nunca miró si la sesión de quien la cambió seguía viva, y no seguía: el servicio borraba todas las sesiones aunque su comentario decía «las otras». En la pantalla, el siguiente clic mandaba al login.
+- **Regla:** después de la acción, el test comprueba el estado **tal como queda**, sin repararlo (sin volver a loguearse, recargar, recrear datos ni reiniciar el cliente). Si lo siguiente que hace el usuario real es seguir trabajando, el test sigue trabajando con la misma sesión. Un comentario que promete un comportamiento («las otras sesiones») es un caso de test.
+- **Cómo verificarlo:** buscar en los tests un `login()`/`recargar()`/`crear_*()` inmediatamente después de la acción probada; `test_regresion_cambiar_la_clave_cierra_las_otras_sesiones_pero_no_la_propia` (Consorcio) dio 401 sin el arreglo.
+- Origen: Consorcio, bloque 43, 2026-11-07. *(Escrita como L-124 en este equipo; renumerada al integrar con el remoto.)*
+
+### L-130 · Los imports dentro de funciones esconden ciclos de dependencias que el grafo no muestra
+- **Error:** una revisión con el grafo de imports informó «ciclos: ninguno», y la prueba de arquitectura prohibía imports dentro de funciones solo en las rutas. Contando también los 51 imports escondidos dentro de funciones, 12 paquetes formaban un único ciclo: todo dependía de todo, y por eso cada cambio tocaba varios módulos.
+- **Regla:** las dependencias entre módulos se miden **contando los imports dentro de funciones** (en Python, `ast.walk` sobre todo el archivo; en TS, los `import()` dinámicos y `require` internos). En el código nuevo se prohíben; en el heredado, los paquetes en ciclo se congelan con un umbral que no retrocede y se achican módulo a módulo. Una prueba recorre el grafo de imports y exige **cero ciclos** entre módulos y entre capas.
+- **Cómo verificarlo:** `test_ningun_import_escondido_dentro_de_una_funcion` y `test_no_hay_ciclos_entre_capas_ni_entre_modulos` en `backend/tests/unit/test_arquitectura.py` (Consorcio), vistos fallar agregando un import a propósito. (La primera versión usaba un umbral `PAQUETES_EN_CICLO` y una lista `DEPENDENCIAS_PERMITIDAS`; al terminar la migración quedaron en cero ciclos, ver ADR-0012.)
+- Origen: Consorcio, bloque 43, 2026-11-07. *(Escrita como L-125 en este equipo; renumerada al integrar con el remoto.)*
+
+### L-131 · Un ADR o un documento que nombra archivos se desactualiza en silencio cuando la estructura cambia sin pasar por él
+- **Error:** el ADR-0012 del Consorcio decía «módulos planos», `app/modelos.py` en un solo archivo y una lista `DEPENDENCIAS_PERMITIDAS`. En otra sesión se pasó a subcarpetas por capa y a un modelo por archivo, y se actualizaron las pruebas de arquitectura, pero no el ADR ni los mapas de archivos de los `__init__.py` (`cobranza` seguía nombrando `plan.py` y `mails.py`). Tampoco L-130, que citaba dos tests que ya no existían. Se notó recién cuando el usuario preguntó qué era cada carpeta: la documentación describía una estructura que no estaba en el código.
+- **Regla:** un cambio que se aparta de un ADR **enmienda el ADR en el mismo commit**, con una sección «Enmienda» que diga qué cambió y por qué (no se reescribe en silencio). Todo documento que nombra archivos o tests (mapas de módulo, «Cómo verificarlo» de una lección, README) tiene una prueba que compruebe que esos nombres existen, o se revisa con `grep` al cerrar el bloque.
+- **Cómo verificarlo:** `test_regresion_el_mapa_de_cada_modulo_nombra_archivos_que_existen` en `backend/tests/unit/test_arquitectura.py` (Consorcio) falló con el mapa viejo (`plan.py`, `mails.py`) y pasa con el nuevo. Al cerrar un refactor de estructura: `git diff --stat` toca el ADR correspondiente.
+- Origen: Consorcio, bloque 48, 2026-11-10.

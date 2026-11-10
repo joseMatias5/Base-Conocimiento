@@ -1,5 +1,10 @@
 # Changelog de la base de conocimiento
 
+## 2026-11-10 (Consorcio, bloque 48) — L-131 y riesgos de la organización por módulos
+- `02-arquitectura/04-revision-de-responsabilidades.md` §7 nuevo: tres riesgos a vigilar al organizar un backend en módulos con capas (estructura de más para el tamaño, módulos que usan el interior de otros, dos lugares para las reglas puras) y cómo medirlos. El checklist pasó a §8 con tres ítems más (referencia actualizada en `GUIA-APP-ROBUSTA.md`).
+- L-131: un ADR o un documento que nombra archivos se desactualiza en silencio cuando la estructura cambia sin pasar por él; enmendar el ADR en el mismo commit y probar que los nombres citados existen. Índice: «Proceso».
+- Integración con el remoto: las lecciones locales del Consorcio L-124 y L-125 (sin publicar) chocaban con L-124…L-128 de Inversiones; renumeradas a **L-129** y **L-130** (regla 3 de la numeración). L-130 corregida: citaba dos tests que ya no existen.
+
 ## 2026-11-07 (Inversiones) — L-124 a L-128
 - L-124: revisar la capa HTTP de una dependencia antes de adoptarla (una librería de cotizaciones usaba `verify=False`; reemplazada por un cliente propio con TLS verificado). Índice: «Seguridad».
 - L-125: el mensaje de recuperación de un script que mueve datos depende del paso y se prueba ejecutándolo; limpieza con `trap EXIT` + bandera (bugs del script de cifrado con gocryptfs). Índice: «Datos, esquema, respaldos y despliegue».
@@ -7,6 +12,10 @@
 - L-127: un test de rechazo debe fallar solo por el control que prueba; verificarlo por mutación (relacionada con L-117). Índice: «Pruebas».
 - L-128: con una carpeta cifrada montada a demanda, cron y tareas automáticas empiezan con `mountpoint -q`. Índice: «Datos, esquema, respaldos y despliegue».
 - Escritas primero como L-087…L-091 en este equipo; renumeradas al integrar con el remoto, que ya usaba L-087…L-123.
+
+## 2026-11-07 (Consorcio, bloque 43) — `LECCIONES-APRENDIDAS.md` L-129 y L-130 (escritas como L-124 y L-125)
+- L-129: un test que repara el estado después de la acción (volver a loguearse) tapó que cambiar la clave echaba al propio usuario.
+- L-130: los imports dentro de funciones esconden ciclos de dependencias; medirlos, congelar los ciclos heredados con un umbral que no retrocede y declarar las dependencias de cada módulo.
 
 ## 2026-11-05 (Consorcio, bloques 37) — `LECCIONES-APRENDIDAS.md` L-118 y L-119
 - L-118: al romper código a propósito (L-060), guardar el estado con `git stash` o `git diff > parche`, no con copias sueltas de archivos: si dos archivos tienen el mismo nombre, el segundo no se copia. Después de restaurar, `git diff --stat` debe coincidir con el de antes.

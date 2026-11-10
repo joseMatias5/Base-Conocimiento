@@ -74,7 +74,7 @@ arquitectura en verde, revisión de responsabilidades hecha (hallazgos corregido
 - Detalle y recetas: `06-pruebas/` de la base de conocimiento.
 
 ## Fase 5 · Calidad y seguridad antes de entregar
-- **Revisión de responsabilidades de TODO el código nuevo** (`02-arquitectura/04-...md` §7). Compuerta obligatoria, aparte de las pruebas.
+- **Revisión de responsabilidades de TODO el código nuevo** (`02-arquitectura/04-...md` §8; en módulos con capas, también los riesgos de §7). Compuerta obligatoria, aparte de las pruebas.
 - Lint y chequeo de tipos sin errores en TODO el repositorio (incluidos scripts y carpetas de escritorio).
 - Revisión de seguridad (`/security-review`) y de código (`/code-review`) sobre la rama.
 - Accesibilidad básica: tamaños táctiles de 44 px, `aria-label`, foco en modales, contraste.

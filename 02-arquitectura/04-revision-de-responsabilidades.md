@@ -95,10 +95,62 @@ se vio al romperla, no al leerla.)
 
 La diferencia con el error original: **se decide midiendo contra estas señales, no por intuición ni por el estado de las pruebas.**
 
-## 7. Checklist de cierre de bloque
+## 7. Organizar en módulos con capas: tres riesgos a vigilar
+
+Origen: Consorcio (2026-11-10, ADR-0012). El backend pasó de servicios de 600 líneas a `app/modulos/<tema>/<capa>/` con
+`dominio/ aplicacion/ datos/ infraestructura/ api/`, más `calculo/` (funciones puras de dinero) y `modelos/` (tablas)
+compartidos, todo protegido por pruebas de arquitectura (sin ciclos, dirección de capas, archivos ≤ 200 líneas).
+La organización es buena, pero al revisarla aparecieron tres riesgos que las pruebas **no** ven. Se tienen en cuenta
+desde el diseño en todo proyecto nuevo.
+
+### 7.1 Estructura de más para el tamaño del sistema
+- **Riesgo:** dividir en capas por costumbre deja carpetas casi vacías. En el Consorcio había ≈ 220 archivos en 60 carpetas
+  de capa, 25 de ellas con un solo archivo, para 2 usuarios. Cada carpeta de más es un salto más para leer y un lugar más
+  donde dudar «¿esto va acá?».
+- **Regla:** una capa existe en un módulo **cuando tiene algo que poner**, no por simetría con los demás. Un módulo de solo
+  lectura puede ser `datos/` + `api/`. Para un sistema chico, empezar con módulos planos (la capa en el nombre del
+  archivo) y pasar a subcarpetas cuando el módulo supere ~10 archivos o cuando haga falta medir la dirección de las capas
+  por carpeta. La decisión va en el ADR (L-055).
+- **Cómo medirlo:** contar capas con un solo archivo (`for d in modulos/*/*/; do ls $d*.py | grep -vc __init__; done`).
+  Si son más de un tercio, la estructura es más grande que el problema: no agregar capas nuevas sin necesidad.
+
+### 7.2 Un módulo que usa el interior de otro
+- **Riesgo:** «sin ciclos» y «capas en la dirección correcta» no impiden que `cobranza/aplicacion` importe
+  `consorcios/datos/repositorio.py` directamente. Cada import así ata un módulo a los **detalles** de otro: cambiar una
+  consulta de `consorcios` rompe `cobranza`, `cuentas` y `documentos` a la vez. En el Consorcio, `consorcios.datos` y
+  `auditoria.aplicacion` ya se usaban desde casi todos los módulos.
+- **Regla:** que eso pase sea una decisión visible, no un accidente. Dos opciones:
+  1. Reconocer la **base compartida**: los módulos que todos usan (configuración del consorcio, auditoría) se declaran
+     como base en el ADR, y la base no importa a los de arriba.
+  2. Una **cara pública** por módulo: un archivo (`publico.py` o `consultas.py`) es lo único que otro módulo puede
+     importar; una prueba de arquitectura lo verifica (`import-linter` en Python, `eslint-plugin-boundaries` o
+     `dependency-cruiser` en TS, `ArchUnit` en Java, reglas de ensamblados en .NET).
+- **Cómo medirlo:** contar imports entre módulos por `origen.capa → destino.capa` (`grep -rhoE "^from app\.modulos\.[a-z_]+\.[a-z_]+"`).
+  Un destino que aparece desde más de la mitad de los módulos es base compartida: se declara como tal o se le da una cara
+  pública.
+
+### 7.3 Dos lugares para las reglas puras
+- **Riesgo:** con un `calculo/` compartido **y** un `dominio/` por módulo, una regla pura nueva no tiene un lugar obvio. Dos
+  personas (o dos sesiones) la ponen en lugares distintos, o aparece duplicada.
+- **Regla:** escribir en el ADR el criterio de una línea. En el Consorcio: **`calculo/` si es cálculo de dinero que usan
+  varios módulos; `<tema>/dominio/` si es propia de un tema.** Lo que empezó en un `dominio/` y otro módulo necesita se
+  **mueve** a `calculo/`; no se importa el dominio de otro módulo ni se copia.
+- **Cómo medirlo:** buscar un `dominio/` importado desde otro módulo (ya es el caso 7.2) y nombres de funciones repetidos
+  entre `calculo/` y los `dominio/`.
+
+### 7.4 Y lo que sí se prueba: los documentos que nombran archivos
+Los mapas de archivos de cada módulo (`__init__.py`), el ADR y los «Cómo verificarlo» de las lecciones quedan viejos sin
+que nadie se entere cuando la estructura cambia (L-131). Una prueba comprueba que cada archivo nombrado en un mapa existe;
+un cambio que se aparta del ADR lo enmienda en el mismo commit.
+
+## 8. Checklist de cierre de bloque
 
 - [ ] Recorrí las 7 señales de §2 sobre cada clase que toqué o creé.
 - [ ] Las pruebas de arquitectura de §3 existen, pasan y **se vio que pueden fallar**.
 - [ ] Ningún hallazgo quedó sin corregir ni sin entrada en `docs/deuda-tecnica.md` con motivo y fecha.
 - [ ] En ningún informe usé «los tests pasan» como argumento sobre el diseño.
 - [ ] Compilación con `-warnaserror` y suite completa en verde después de la refactorización.
+- [ ] Si hay módulos con capas: ninguna capa nueva vacía o de un solo archivo sin motivo (§7.1).
+- [ ] Los imports nuevos entre módulos van a la base compartida o a la cara pública del otro módulo (§7.2); las reglas
+      puras nuevas están donde dice el criterio del ADR (§7.3).
+- [ ] Si la estructura cambió: ADR enmendado y mapas de archivos al día, con su prueba (§7.4, L-131).
