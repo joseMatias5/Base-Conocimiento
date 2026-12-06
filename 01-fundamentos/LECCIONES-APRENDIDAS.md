@@ -20,18 +20,18 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | Tema | Lecciones |
 |---|---|
 | Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132, L-133 |
-| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138 |
+| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138, L-146 |
 | Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135 |
 | Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128 |
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121, L-138 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138 |
-| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111 |
-| Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147 |
+| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144 |
+| Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108 |
 | Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131 |
-| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085, L-092, L-108 (Linux) |
+| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085, L-092, L-108, L-145 (Linux); L-140 (Arduino / USB-serie) |
 
 ---
 
@@ -326,6 +326,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   **En Linux:** `npx playwright install --with-deps chromium` y capturar con Playwright (permite viewport real de 390 px y emulación de dispositivo), o `chromium --headless=new --screenshot=… --window-size=1280,900 file://…`. Requiere Node/npx en el PATH.
 - Origen: `09-diseno-visual/` (2026-10-07).
 - **Corrección (2026-11-04, Linux):** con Playwright a 390 px reales, `muestra.html` medía 492 px de ancho mínimo: el "ancho mínimo de Edge" era en realidad un desborde de la página (columna de grilla `1fr` con una tabla `nowrap` dentro; arreglo `minmax(0, 1fr)`). La regla se amplía: **medir** `document.documentElement.scrollWidth` contra el ancho de la ventana antes de atribuir un desborde a la herramienta. Ver `10-entornos/linux.md` §4.
+- **Corrección (2026-11-24):** en emulación móvil (`isMobile`), `innerWidth` crece hasta el contenido: medir contra `page.viewportSize().width`, no contra `innerWidth` (L-142).
 - **Se repitió (Enterprice-portafolio, 2026-12-06, Windows):** tarjetas en grilla `md:grid-cols-2` cortadas a 390 px con la medición en 0: el desborde estaba dentro de un `<main>` con `overflow-y-auto` (el documento no se ensancha). Regla agregada: medir `scrollWidth - clientWidth` también en cada contenedor con scroll propio y sus hijos; la columna de grilla siempre `minmax(0, 1fr)`, también la columna única de móvil. Si el plugin de Playwright no encuentra Chrome, `playwright-core` con `executablePath` al Chromium ya descargado en `%LOCALAPPDATA%\ms-playwright` sirve sin instalar nada.
 
 ### L-077 · Un acento usado en todos los botones deja de ser señal
@@ -497,6 +498,11 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Regla:** sobre fondos oscuros usar la **píldora blanca** con el logo completo (`.logo-insignia`, como en el sitio de ZainSoft) en vez de la variante «dark». Todo recurso de marca se mira en captura sobre cada fondo donde va a vivir (claro, oscuro, barra lateral, portada).
 - **Cómo verificarlo:** capturas de la portada y de la barra lateral en escritorio y móvil, claro y oscuro (`09-diseno-visual/01` §4).
 - Origen: Gestion-canchas, frontend v1, 2026-10-17.
+- **Se repitió (App para editar pdf, 2026-11-24):** muestras de color negras y gris oscuro con borde `rgb(0 0 0 / 0.25)`
+  desaparecían en tema oscuro; cambiar el borde a `--linea-fuerte` tampoco alcanzaba (#3A3F49 contra un negro claro
+  #3A3D42). Se vio en la captura de móvil oscuro. Arreglo general para cualquier muestra de color: aro
+  `color-mix(in srgb, var(--tinta) 35%, transparent)`, que se invierte solo con el tema. La regla vale para **todo
+  elemento cuyo color elige el usuario**, no solo para logos: probarlo con el más oscuro y el más claro en ambos temas.
 
 ### L-103 · «Ya está corriendo» decidido por un archivo de PID da falsos positivos
 - **Error:** `scripts/iniciar-dev.ps1` saltaba el arranque de PostgreSQL porque existía `postmaster.pid`, pero el servidor había muerto con la sesión anterior; la API fallaba con «conexión denegada» al migrar.
@@ -745,3 +751,118 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Cómo verificarlo:** existe un test de paridad con una hoja real del cliente que cubre la regla, y se lo vio fallar
   con la lectura descartada.
 - Origen: Consorcio, bloque 69 (deuda anterior como saldo único), 2026-11-25.
+
+### L-140 · Dos placas por USB-serie iguales no se distinguen por el puerto: se identifican por lo que responden
+- **Error:** un Arduino Nano y un UNO clones aparecían como `/dev/ttyUSB0` y `/dev/ttyUSB1`, los dos con el mismo
+  chip CH340 (`1a86:7523`), el mismo `ID_SERIAL` y sin número de serie. Nada en `lsusb` ni en `udevadm` decía cuál
+  era cuál, y el orden de los `ttyUSB` depende de en qué orden se enchufen. Subir el firmware "al USB0" habría sido
+  adivinar. Además, el usuario no estaba en `dialout` y no se podía abrir ningún puerto.
+- **Regla:** antes de grabar, identificar cada placa **por cómo responde**: el bootloader (UNO/optiboot a 115200,
+  Nano con bootloader viejo a 57600: `avrdude -c arduino -b <baudios> -n` lee la firma solo con el correcto). Después,
+  que cada firmware se **anuncie** al arrancar (`#FIBRA TX` / `#FIBRA RX`) y que el programa de la PC busque el puerto
+  por ese anuncio, nunca por el nombre del dispositivo. En Linux, comprobar primero `ls -l /dev/ttyUSB*` y `id -nG`
+  (grupo `dialout`; `usermod -aG` rige recién en la próxima sesión, `chmod` sirve para la actual).
+- **Cómo verificarlo:** `fibra.py puertos` lista `/dev/ttyUSB1: TRANSMISOR` y `/dev/ttyUSB0: RECEPTOR` sin que se le
+  diga cuál es cuál. Una carga al Nano con `arduino-cli upload` falló una vez en la escritura ("programmer is not
+  responding" al 0 %) y la repetición con avrdude funcionó: reintentar antes de cambiar la configuración de la placa
+  (causa no aislada).
+- Relacionada: L-085 (lo que existe para el usuario puede no existir para el agente).
+- Origen: proyecto Fibra emulada (2026-11-12).
+
+### L-141 · Un efecto visual que solo existe en píxeles no lo ve ninguna prueba del DOM: `mix-blend-mode` dentro de un SVG con `z-index`
+- **Error:** el resaltado de un editor de PDF tenía `mix-blend-mode: multiply` en su `<g>`, dentro de un `<svg>` con
+  `position: absolute; z-index: 2` encima del `<canvas>` de la página. El SVG posicionado con `z-index` es su propio
+  contexto de apilamiento, así que la mezcla se hacía contra su fondo transparente: la franja salía **opaca y tapaba el
+  texto**. Las 24 pruebas e2e pasaban (comprobaban que el `<rect>` existía y su `fill`); se vio recién en la captura.
+- **Regla:** `mix-blend-mode`, `backdrop-filter` y opacidades solo se mezclan con lo que está **dentro del mismo contexto
+  de apilamiento**: ponerlos en la capa que está encima del contenido (aquí, el SVG entero) y aislar el conjunto con
+  `isolation: isolate` en el contenedor (la página) para que no se mezcle con la interfaz. Todo efecto cuyo resultado es
+  visual (transparencia, mezcla, contraste sobre una imagen) lleva una prueba que **mira píxeles**, no atributos.
+- **Cómo verificarlo:** captura de Playwright recortada a la marca, decodificada en el propio navegador
+  (`Image` → `canvas` → `getImageData`) contando píxeles oscuros: 0 antes del arreglo, > 20 después
+  (`REGRESIÓN: el resaltado deja ver el texto de abajo` en `App para editar pdf/tests/e2e/editor.spec.ts`).
+- Relacionada: L-088 (lo que jsdom no ve), L-078 (pruebas que miden estilos).
+- Origen: proyecto «App para editar pdf» (2026-11-24).
+
+### L-142 · En emulación móvil `innerWidth` crece hasta el contenido: medir el desborde contra el ancho del dispositivo
+- **Error:** la prueba «sin desborde» (`scrollWidth − innerWidth <= 0`, la receta de L-076) pasaba en un Pixel 7 con la
+  página midiendo **1197 px** en un dispositivo de 412: con `isMobile`, Chrome agranda la ventana de maquetación hasta
+  el contenido y `innerWidth` también vale 1197. Se vio en la captura (barra de herramientas enorme). Dos causas reales:
+  (1) `body` con `display: grid` sin `grid-template-columns`: la columna `auto` crecía con la barra, aunque la barra
+  tenía `overflow-x: auto`; (2) etiquetas ocultas con `position: absolute` dentro de botones **no posicionados**: se
+  ubicaban respecto de la página y escapaban del área desplazable.
+- **Regla:** el desborde se mide contra el ancho conocido del dispositivo (`page.viewportSize().width`), nunca contra
+  `innerWidth`, y en cada estado de la pantalla (vacía y con contenido). Toda grilla de página declara
+  `grid-template-columns: minmax(0, 1fr)`; todo contenedor con `overflow: auto` y todo elemento que contiene un
+  `position: absolute` (incluidos los textos «solo para lectores») lleva `position: relative`.
+- **Cómo verificarlo:** `REGRESIÓN: sin desborde horizontal, medido contra el ancho del dispositivo` falló con 1197 y
+  luego con 1153 (segunda causa) antes de pasar; listar `getBoundingClientRect().right > ancho` encuentra al culpable.
+- Relacionada: L-076 (corrige su «cómo verificarlo» para emulación móvil).
+- Origen: proyecto «App para editar pdf» (2026-11-24).
+
+### L-143 · La ruta de respaldo es la principal si la persona usa el navegador que no tiene la API: averiguar su navegador en la Fase 0
+- **Error:** «Guardar sobre el mismo archivo» se implementó con File System Access (Chrome/Edge) y una descarga como
+  respaldo, probada solo en Chromium. El usuario usaba **Firefox** (el único navegador instalado): siempre le tocaba
+  el respaldo, y como la descarga era un `Blob` `application/pdf`, Firefox la abría en su visor, que parecía «otra
+  página». Hubo que rehacer el guardado como app de escritorio (Electron) a pedido del usuario.
+- **Regla:** en la Fase 0 de una app web, averiguar **qué navegador usa la persona** (`command -v firefox
+  google-chrome chromium microsoft-edge`, `xdg-settings get default-web-browser`, o preguntarlo) y si la función
+  central depende de una API que ese navegador no tiene (File System Access, Web Serial, Web USB…), decidir **antes**
+  entre escritorio, servidor local u otro navegador. Una descarga que no debe abrirse en el navegador se crea como
+  `application/octet-stream`. Las e2e corren también en el navegador de la persona (proyecto `firefox` de Playwright).
+- **Cómo verificarlo:** en el proyecto, `tests/escritorio-e2e/guardar.spec.ts` comprueba que Guardar reescribe el
+  mismo archivo en disco dos veces, sin ventanas nuevas ni cambio de URL. La pregunta del navegador queda en `docs/decisiones.md`.
+- Origen: proyecto «App para editar pdf» (2026-11-24). Ver su ADR 0002.
+
+### L-144 · «Ajustar al ancho» calculado antes de que aparezca la barra vertical deja una barra horizontal
+- **Error:** el zoom «ajustar al ancho» se calculaba con `clientWidth` del contenedor vacío; al cargar las páginas
+  aparecía la barra de desplazamiento vertical, le quitaba ~15 px y sobraba una barra horizontal (1280 contra 1265).
+  Se vio en la captura de la app de escritorio.
+- **Regla:** todo contenedor desplazable cuyo contenido se dimensiona con su ancho declara `scrollbar-gutter: stable`
+  (o se recalcula después del primer pintado). Las medidas se comparan `scrollWidth <= clientWidth`, no a ojo.
+- **Cómo verificarlo:** `REGRESIÓN: «ajustar al ancho» no deja barra de desplazamiento horizontal`
+  (`App para editar pdf/tests/escritorio-e2e/guardar.spec.ts`): falló con 1280 > 1265 sin el arreglo.
+- Relacionada: L-142 (medir el desborde).
+- Origen: proyecto «App para editar pdf» (2026-11-24).
+
+### L-145 · `pkill -f patrón` dentro de un comando que contiene ese patrón mata a la propia consola
+- **Error:** para cerrar un servidor de prueba y después un AppImage se usó `pkill -f "vite preview --port 4174"` y
+  `pkill -f "Editor-PDF-…AppImage"` dentro de comandos de bash más largos. `-f` compara contra la línea de comando
+  **completa** de cada proceso, y la del propio `bash -c "… pkill -f '…' …"` contiene el patrón: el shell se mató a sí
+  mismo (código de salida 144) y no se ejecutó nada de lo que venía después. Pasó dos veces en la misma sesión.
+- **Regla:** no usar `pkill -f`/`pgrep -f` en un comando que incluya el mismo texto. Obtener el PID por separado
+  (`ps -eo pid,args | grep "[v]ite preview"`: el corchete evita que el `grep` se encuentre a sí mismo) y hacer `kill <PID>`,
+  o guardar el PID al lanzar el proceso (`proceso & echo $!`). Mejor todavía, lanzar con `timeout N` para que termine solo.
+- **Cómo verificarlo:** el comando de cierre no termina con código 144 y los pasos siguientes se ejecutan; `ps -eo pid,args
+  | grep "[p]atrón"` queda vacío.
+- Origen: proyecto «App para editar pdf» (2026-11-24).
+
+### L-146 · En sincronización entre réplicas, lo que se registra no puede depender del orden de llegada
+- **Error:** la regla de fusión (gana el HLC mayor por campo y el texto perdedor de una edición concurrente se guarda
+  como conflicto) pasaba todos sus ejemplos unitarios. Una prueba de propiedades con dos réplicas que editan sin conexión,
+  se sincronizan de a pedazos y reciben operaciones repetidas encontró dos divergencias en segundos. (1) El conflicto
+  guardaba también «contra cuál versión perdió», y ese dato depende del orden en que llegan las operaciones: cada PC
+  anotaba otro ganador. (2) Una versión intermedia que su propio autor ya había reemplazado quedaba como conflicto
+  solo en la otra réplica.
+- **Regla:** todo lo que una réplica deriva al aplicar una operación (valores, conflictos, avisos guardados) tiene que ser
+  función del **conjunto** de operaciones, no del orden. Guardar solo datos propios de la operación (el valor perdedor y
+  su HLC), nunca «el estado que había cuando llegó». Una edición escrita sobre una versión (con su `base`) la quita de
+  los conflictos. Antes de cualquier UI de sincronización, una propiedad de convergencia: dos réplicas, entrega parcial,
+  repetida y en orden por origen, y al final `estado_A == estado_B` **incluidos los conflictos**. Un tercer observador
+  que recibe todo desordenado tiene que coincidir al menos en los valores.
+- **Cómo verificarlo:** `Puente/crates/core/tests/convergencia.rs` (proptest, 2.000 casos; 50.000 en `--release`) y las
+  pruebas `REGRESIÓN:` de `Puente/crates/core/src/domain/replica.rs`.
+- Relacionada: L-059 (las propiedades encuentran lo que los ejemplos no), L-134 (dos modelos deben coincidir).
+- Origen: proyecto «Puente», Fase 1 (2026-12-06).
+
+### L-147 · Un test de borde que arma el borde con la misma constante no detecta que cambió el valor acordado
+- **Error:** las pruebas de límites (`MENSAJE_MAX_BYTES`, `CUERPO_MAX_BYTES`, `DESFASE_MAXIMO_MS`) armaban el caso con la
+  constante (`"a".repeat(MAX)` pasa, `MAX + 1` falla). Las pruebas de mutación (`cargo mutants`) cambiaron `64 * 1024` por
+  `64 + 1024` y nada falló: el test sigue la constante adonde vaya.
+- **Regla:** el valor que es una decisión de diseño se fija **también** con un literal en un test propio
+  (`assert_eq!(MENSAJE_MAX_BYTES, 65_536)`), aparte de los tests de borde que usan la constante. Los mutantes que quedan
+  vivos se clasifican uno por uno: brecha real (se agrega el test) o equivalente (se anota por qué).
+- **Cómo verificarlo:** `cargo mutants` sin mutantes vivos salvo los anotados como equivalentes. En Rust, no pasarle
+  `-- -q`: choca con el `--verbose` que agrega la herramienta y no prueba ningún mutante («cannot set both --verbose and --quiet»).
+- Relacionada: L-059.
+- Origen: proyecto «Puente», Fase 1 (2026-12-06); detalle en `Puente/docs/fase-1-dominio.md`.

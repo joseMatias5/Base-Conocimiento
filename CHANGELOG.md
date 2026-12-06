@@ -1,5 +1,22 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-06 (Linux, proyecto Puente) — L-146 y L-147
+- L-146: en la sincronización entre réplicas, lo que se registra (conflictos incluidos) no puede depender del orden de
+  llegada; propiedad de convergencia obligatoria antes de la UI de sincronización. Índice: «Concurrencia» y «Pruebas».
+- L-147: un test de borde que arma el caso con la constante no detecta un cambio del valor acordado; fijarlo con un
+  literal. `cargo mutants -- -q` no prueba nada. Índice: «Pruebas».
+- Primera vez que la base registra un proyecto en Rust (Tauri 2): `Puente`, en `Proyectos/Puente/`.
+
+## 2026-12-06 (Linux) — Plugins igualados con Windows
+- `HERRAMIENTAS-Y-PLUGINS.md` §0: estado de Linux. 8 plugins del marketplace oficial instalados (sin C#: pesado para este equipo), LSP de TypeScript y
+  Pyright por npm, `karellen-lsp-mcp` arreglado (faltaba el ejecutable de PyPI; instalado en un venv), puente de
+  `token-usage` apagado. Pendiente: los 14 agentes y `backend-audit-testing` solo están en Windows.
+
+## 2026-12-06 (Linux) — Integración con el remoto: lecciones de Linux renumeradas
+- **Renumeración (regla 3):** las lecciones escritas en Linux sin publicar (App para editar pdf, Fibra emulada)
+  chocaban con L-134…L-139 publicadas desde Windows. Pasaron de L-134…L-139 a **L-140…L-145** (mismo orden);
+  referencias corregidas en `LECCIONES-APRENDIDAS.md` (índice, L-076, L-144), `GUIA-APP-ROBUSTA.md` Fase 0 y este archivo.
+
 ## 2026-12-06 — Integración de los dos equipos (Windows + Linux) y plugins en la cuenta nueva
 - **Renumeración (regla 3):** las lecciones escritas en Windows sin publicar chocaban con L-132 y L-133, publicadas desde
   Linux. Pasaron de L-132…L-137 a **L-134…L-139** (incluida L-139, Consorcio bloque 69, que no tenía entrada aquí);
@@ -13,6 +30,35 @@
 ## 2026-12-06 (Enterprice-portafolio) — panel online en Cloudflare
 - L-056 «se repitió»: build de OpenNext (Cloudflare) falló por una página con sesión que abría la base antes de leer la cookie; correr todos los destinos de build.
 - L-076 «se repitió»: desborde dentro de un contenedor con scroll propio que la medición del documento no ve; Chromium de `ms-playwright` vía `playwright-core` cuando el plugin no encuentra Chrome.
+
+## 2026-11-24 (App para editar pdf, instaladores) — L-145
+- L-145: `pkill -f patrón` dentro de un comando que contiene el patrón mata a la propia consola (código 144); se repitió
+  dos veces en la sesión. Usar el PID (`ps … | grep "[p]atrón"`, `$!`) o `timeout`. Índice: «Entornos» (Linux).
+- Receta nueva, probada en Linux: instaladores Electron para Windows/Linux/Mac con electron-builder, cada uno armado en
+  su sistema con GitHub Actions y **probado ya empaquetado** antes de publicar (`App para editar pdf/electron-builder.yml`,
+  `.github/workflows/instaladores.yml`, `scripts/ejecutable-empaquetado.mjs`, ADR 0003).
+
+## 2026-11-24 (App para editar pdf, guardar en el mismo archivo) — L-143 y L-144
+- L-143: «Guardar sobre el mismo archivo» dependía de File System Access y el usuario usaba Firefox: siempre caía a la
+  descarga, que Firefox abría en su visor. Se rehízo como app de escritorio (Electron). Regla: averiguar el navegador de
+  la persona en la Fase 0 y decidir antes si la función central depende de una API que no tiene; descargas como
+  `application/octet-stream`. `GUIA-APP-ROBUSTA.md` Fase 0 actualizada. Índice: «Frontend».
+- L-144: «ajustar al ancho» calculado sin la barra vertical deja una barra horizontal; `scrollbar-gutter: stable`.
+  Índices: «Frontend» y «Diseño visual».
+- Primera app Electron de la base con seguridad verificada por e2e (sin rutas en la página, solo ids; sandbox; CSP en
+  protocolo propio; escritura atómica): `App para editar pdf/escritorio/` y `tests/escritorio-e2e/` sirven de receta.
+
+## 2026-11-24 (App para editar pdf) — L-141 y L-142
+- L-141: `mix-blend-mode` en un elemento dentro de un SVG con `z-index` se mezcla solo con el SVG: el resaltado tapaba
+  el texto y ninguna prueba del DOM lo vio. Mezcla en la capa entera + `isolation: isolate`; prueba que cuenta píxeles
+  de una captura. Índices: «Frontend» y «Diseño visual».
+- L-142: en emulación móvil `innerWidth` crece hasta el contenido, así que `scrollWidth − innerWidth` no detecta
+  desbordes; medir contra `page.viewportSize().width`. Causas: grilla sin `minmax(0, 1fr)` y absolutos que escapan de
+  botones no posicionados. Nota agregada en L-076. Índices: «Frontend» y «Diseño visual».
+- Primer proyecto de la base 100 % frontend sin backend (pdf.js + pdf-lib, capas con puertos, pruebas de arquitectura
+  con la API de TypeScript): `App para editar pdf/tests/unit/arquitectura.test.ts` sirve de plantilla para proyectos TS.
+- L-102 «Se repitió»: muestras de color oscuras invisibles en tema oscuro (colores personalizables de la misma app);
+  la regla se amplía a todo elemento cuyo color elige el usuario.
 
 ## 2026-11-22 (Gestion-bots) — L-138
 - L-138: cerrar la sesión de la petición antes de encolar una tarea de fondo (FastAPI cierra `get_db` después de las tareas de fondo) y configurar la base de las pruebas con la misma función que la app (un WAL solo en la prueba escondió «database is locked»). Índice: «Concurrencia y transacciones» y «Pruebas».
@@ -29,9 +75,15 @@
 ## 2026-11-15 (Auditoría NicBazan/Diario) — L-136
 - L-136: antes de sondear una API viva, comprobar el estado del seed, dar una IP por cliente cuando hay límite por IP y registrar la secuencia de pedidos en los recorridos de navegador. Índice: «Pruebas».
 
+## 2026-11-12 (Fibra emulada) — L-140
+- L-140: dos Arduinos clones con el mismo chip CH340 no se distinguen por `ttyUSB` ni por el ID USB; se identifican
+  por el baudrate del bootloader y por un anuncio del firmware al arrancar. Incluye el grupo `dialout` en Linux.
+  Índice: «Entornos y sistemas operativos».
+
 ## 2026-11-11 (TFI Redes) — L-134 y L-135
 - L-134: en una simulación, contrastar contra una fórmula cerrada o contra una segunda implementación independiente; un desvío del mismo signo en todos los puntos que no baja al alargar las corridas es un error del modelo. Índice: «Pruebas».
 - L-135: cliente TLS en PowerShell 5.1 con versiones explícitas (el valor por defecto puede ser TLS 1.0 en Server 2019), traducir enumerados sin nombre (`44550` = ECDHE) y probar cada rama dependiente del sistema forzándola. Índice: «Seguridad».
+
 
 ## 2026-11-10 (Consorcio, bloque 53) — L-133
 - L-133: una salida temprana (`if capital <= 0: return`) que miraba solo una parte de la base del interés; al cambiar
