@@ -8,6 +8,7 @@
   plantillas (`CLAUDE.md.plantilla`, `PROMPT-INICIAL.md`, `CLAUDE-diseno.md.plantilla`, `tokens.css`) citan la base como `BC/`.
 - **Cuenta nueva de Claude en Windows:** plugins instalados del marketplace oficial (ver `HERRAMIENTAS-Y-PLUGINS.md` §0)
   y servidores de lenguaje (`typescript-language-server`, `pyright`, `csharp-ls` 0.15.0: la última compatible con el SDK .NET 8).
+- L-054 «se repitió»: un reemplazo general pisó texto recién insertado que contenía el mismo patrón.
 
 ## 2026-12-06 (Enterprice-portafolio) — panel online en Cloudflare
 - L-056 «se repitió»: build de OpenNext (Cloudflare) falló por una página con sesión que abría la base antes de leer la cookie; correr todos los destinos de build.

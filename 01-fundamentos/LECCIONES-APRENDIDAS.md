@@ -199,6 +199,10 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   dentro de una cadena de Python (no cruda) se convirtió en un carácter de control dentro de un archivo. **Regla reforzada:** todo archivo con
   barras invertidas, comillas o regex se crea con la herramienta de escritura de archivos (no `cat <<EOF` ni `sed`); en Python, cadenas crudas
   (`r'...'`) y, para rutas, `replaceAll('\\', '/')` (dos barras en el código fuente) o `pathlib` en vez de regex con barras. Leer el archivo resultante antes de ejecutarlo.
+- **Se repitió (2026-12-06):** un script en heredoc insertó un texto con la ruta de Linux y, en el paso siguiente, el reemplazo
+  general de esa misma ruta por `BC/` lo pisó (más avisos de `"\B"` inválido). **Regla reforzada:** en un script de reemplazos,
+  el texto que se inserta no debe contener el patrón que se reemplaza después (o se reemplaza primero y se inserta al final);
+  `grep` del resultado antes de seguir.
 - **Se repitió (Lab 1, 2026-10-07):** - Con `cat <<'EOF'` de varios cientos de líneas el shell devolvió `unexpected EOF`. Se resolvió escribiendo los archivos con la herramienta Write. La regla de L-054 se cumple: **archivos de código siempre con Write**.
 - **Se repitió (Lab 2, 2026-10-07):** - Un script de Python que editaba un `.cs` insertó un salto de línea dentro de una cadena de C# (error CS1039); otro script falló por comillas triples dentro del texto. Regla de L-054: editar código y documentos con Edit/Write, no con scripts que reescriben texto con barras invertidas o comillas.
 - **Se repitió (crm, 2026-10-15):** un script de Python escrito como heredoc dentro de `bash -c` con comillas simples y triples devolvió `unexpected EOF while looking for matching` y no ejecutó nada. Se resolvió escribiendo el script con la herramienta Write en la carpeta temporal y ejecutándolo con `python -I script.py`. Además un reemplazo con `sed -i` sobre un patrón con `\n` no coincidió: para ediciones de varias líneas, usar Edit.
