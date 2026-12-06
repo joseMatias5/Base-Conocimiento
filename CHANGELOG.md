@@ -1,5 +1,37 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-06 — Integración de los dos equipos (Windows + Linux) y plugins en la cuenta nueva
+- **Renumeración (regla 3):** las lecciones escritas en Windows sin publicar chocaban con L-132 y L-133, publicadas desde
+  Linux. Pasaron de L-132…L-137 a **L-134…L-139** (incluida L-139, Consorcio bloque 69, que no tenía entrada aquí);
+  referencias corregidas en este archivo, en el índice y en `Gestion-bots/docs/lecciones-aprendidas.md`.
+- **Dos equipos:** `SINCRONIZAR.md` y README dan la ruta de cada uno (`D:\BaseConocimiento\` y la de Linux). Las
+  plantillas (`CLAUDE.md.plantilla`, `PROMPT-INICIAL.md`, `CLAUDE-diseno.md.plantilla`, `tokens.css`) citan la base como `BC/`.
+- **Cuenta nueva de Claude en Windows:** plugins instalados del marketplace oficial (ver `HERRAMIENTAS-Y-PLUGINS.md` §0)
+  y servidores de lenguaje (`typescript-language-server`, `pyright`, `csharp-ls` 0.15.0: la última compatible con el SDK .NET 8).
+
+## 2026-12-06 (Enterprice-portafolio) — panel online en Cloudflare
+- L-056 «se repitió»: build de OpenNext (Cloudflare) falló por una página con sesión que abría la base antes de leer la cookie; correr todos los destinos de build.
+- L-076 «se repitió»: desborde dentro de un contenedor con scroll propio que la medición del documento no ve; Chromium de `ms-playwright` vía `playwright-core` cuando el plugin no encuentra Chrome.
+
+## 2026-11-22 (Gestion-bots) — L-138
+- L-138: cerrar la sesión de la petición antes de encolar una tarea de fondo (FastAPI cierra `get_db` después de las tareas de fondo) y configurar la base de las pruebas con la misma función que la app (un WAL solo en la prueba escondió «database is locked»). Índice: «Concurrencia y transacciones» y «Pruebas».
+
+## 2026-11-22 (Gestion-bots) — reescritura de historia verificada
+- `HIGIENE-DE-PROCEDENCIA.md` §4: la receta con `git filter-repo` se ejecutó de punta a punta (18 trailers quitados, árbol idéntico). Se agregan los detalles prácticos: `python -m git_filter_repo`, clon de prueba con `--no-local`, `--force` en el repo real, comparar `HEAD^{tree}` y volver a agregar `origin`. Cierra el pendiente del 2026-11-21.
+
+## 2026-11-21 — Higiene de procedencia
+- `01-fundamentos/HIGIENE-DE-PROCEDENCIA.md` nuevo: atribución vacía (`attribution`: `commit`, `pr`, `sessionUrl`; `includeCoAuthoredBy` obsoleta), escáner de Unicode invisible, rastro del flujo en el repo, limpieza de proyectos ya desarrollados (incluida la reescritura de historia con `git filter-repo`, con sus consecuencias) y evaluación de `guillaumemeyer/watermarks-remover` (no adoptado).
+- `herramientas/escanear-unicode-invisible.py` + `test_escanear_unicode_invisible.py` (9 pruebas en verde); la base misma: 0 caracteres peligrosos.
+- Enlazado en README, `REGLAS-ESENCIALES.md`, `GUIA-APP-ROBUSTA.md` (Fase 0 y Fase 6) y `CLAUDE.md.plantilla` §7.
+- Pendiente de verificar: la reescritura de historia con `git filter-repo` (la herramienta no estaba instalada; la expresión regular sí se probó).
+
+## 2026-11-15 (Auditoría NicBazan/Diario) — L-136
+- L-136: antes de sondear una API viva, comprobar el estado del seed, dar una IP por cliente cuando hay límite por IP y registrar la secuencia de pedidos en los recorridos de navegador. Índice: «Pruebas».
+
+## 2026-11-11 (TFI Redes) — L-134 y L-135
+- L-134: en una simulación, contrastar contra una fórmula cerrada o contra una segunda implementación independiente; un desvío del mismo signo en todos los puntos que no baja al alargar las corridas es un error del modelo. Índice: «Pruebas».
+- L-135: cliente TLS en PowerShell 5.1 con versiones explícitas (el valor por defecto puede ser TLS 1.0 en Server 2019), traducir enumerados sin nombre (`44550` = ECDHE) y probar cada rama dependiente del sistema forzándola. Índice: «Seguridad».
+
 ## 2026-11-10 (Consorcio, bloque 53) — L-133
 - L-133: una salida temprana (`if capital <= 0: return`) que miraba solo una parte de la base del interés; al cambiar
   el orden de imputación, el recargo y los intereses impagos dejaron de generar interés. Lo encontró el agente

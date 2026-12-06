@@ -33,7 +33,7 @@ EQUIPO
 - Frontend: [lo hago yo / lo hace ...]. Carpetas del backend: [...]. Un cambio de contrato se avisa antes.
 
 CÓMO TRABAJAR
-- Lee primero /home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/ (README.md, 01-fundamentos/REGLAS-ESENCIALES.md y lo que corresponda a la fase).
+- Lee primero la base de conocimiento, BC/ (D:\BaseConocimiento\ en Windows, /home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/ en Linux; README.md, 01-fundamentos/REGLAS-ESENCIALES.md y lo que corresponda a la fase).
 - Usa los plugins y skills que correspondan a cada fase (ver 01-fundamentos/HERRAMIENTAS-Y-PLUGINS.md); /code-review y /security-review son obligatorias antes de entregar.
 - Sigue las fases 0 a 6 de GUIA-APP-ROBUSTA.md; no pases de fase sin cumplir su criterio de terminado.
 - Elige la base de datos con 03-base-de-datos/01 y regístrala en un ADR.

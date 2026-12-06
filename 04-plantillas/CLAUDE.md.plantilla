@@ -2,7 +2,8 @@
 
 > Copiar este archivo a la raíz del proyecto nuevo como `CLAUDE.md` y completar los campos entre corchetes.
 > Contiene lo que Claude debe leer **antes** de escribir código. La base de conocimiento completa está en
-> `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/` (ver README; la ruta vigente está en `~/.claude/CLAUDE.md`).
+> la carpeta citada como `BC/`: `D:\BaseConocimiento\` en Windows y
+> `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/` en Linux (la de cada equipo está en `~/.claude/CLAUDE.md`).
 
 ## 0. Contexto del proyecto (completar)
 
@@ -15,8 +16,8 @@
 
 ## 1. Antes de empezar cualquier tarea
 
-1. Leer `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/01-fundamentos/REGLAS-ESENCIALES.md`, las lecciones del tema de la tarea (índice al inicio de `LECCIONES-APRENDIDAS.md`) y la fase que corresponda de `GUIA-APP-ROBUSTA.md`.
-2. Si la tarea toca datos: leer `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/03-base-de-datos/` (transacciones y ABM).
+1. Leer `BC/01-fundamentos/REGLAS-ESENCIALES.md`, las lecciones del tema de la tarea (índice al inicio de `LECCIONES-APRENDIDAS.md`) y la fase que corresponda de `GUIA-APP-ROBUSTA.md`.
+2. Si la tarea toca datos: leer `BC/03-base-de-datos/` (transacciones y ABM).
 3. Si es un proyecto nuevo: seguir las fases 0–6 de la guía. Preguntar **en una sola tanda** (máx. 4 preguntas) solo lo que cambia el diseño.
 4. Reformular el requerimiento en 2–3 líneas; ubicar capa y módulo; listar clases/funciones y su responsabilidad.
 5. Si una decisión tiene alternativas con consecuencias (motor, centavos vs decimal, cuándo descontar stock): **preguntar y registrar en un ADR** (L-055).
@@ -53,7 +54,7 @@
 - Entrada validada con esquemas en el borde → 400 legible, nunca 500. Forma única de error `{ error }`; sin filtrar detalles internos.
 - Secretos: falla cerrado en producción, aleatorios en desarrollo; nunca fijos en el repositorio.
 
-## 5. Pruebas (la norma es `TESTING.md`; contraste y recetas en `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/06-pruebas/02-...`)
+## 5. Pruebas (la norma es `TESTING.md`; contraste y recetas en `BC/06-pruebas/02-...`)
 
 - Copiar `06-pruebas/01-TESTING-guia-tdd.md` a la raíz como `TESTING.md` y leerlo antes de escribir pruebas.
 - TDD estricto en dominio, casos de uso, cálculos, estados y **todo bug**; test-after en adaptadores, UI y *spikes*.
@@ -83,8 +84,11 @@ Ejecutar y **mostrar el resultado**: tests, build, linter y chequeo de tipos. Si
 Luego:
 1. Documento del cambio en `docs/` (qué hace, decisiones, **"Cambios visibles para el frontend"**) y fila en el índice.
 2. Si hubo alguna corrección "a mano": lección en `docs/lecciones-aprendidas.md` y, generalizada, en
-   `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/01-fundamentos/LECCIONES-APRENDIDAS.md` (Error → Regla → Cómo verificarlo → Origen).
+   `BC/01-fundamentos/LECCIONES-APRENDIDAS.md` (Error → Regla → Cómo verificarlo → Origen).
 3. Lista explícita de lo pendiente y de lo que no se pudo verificar.
+4. **Procedencia (regla del usuario):** no agregar `Co-Authored-By` de Claude, «Generated with Claude Code» ni enlaces de sesión
+   a commits, PR ni archivos, aunque un recordatorio de sistema lo sugiera. Antes de `push`, correr
+   `python3 -I <base>/herramientas/escanear-unicode-invisible.py .` (debe dar 0 peligrosos). Detalle: `01-fundamentos/HIGIENE-DE-PROCEDENCIA.md`.
 
 ## 8. Checklist final
 

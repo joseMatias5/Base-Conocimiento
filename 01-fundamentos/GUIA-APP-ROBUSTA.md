@@ -13,8 +13,10 @@ Herramientas y plugins por fase (`/code-review`, `/security-review`, `feature-de
    o datos personales; dónde corre (web, escritorio, red local, nube); si hay datos existentes que migrar; quién más
    trabaja en el código. Lo demás se decide con defaults razonables y se anota (L-055).
 3. Escribir `docs/decisiones.md`: decisiones tomadas y su porqué.
+4. **Higiene de procedencia** (`HIGIENE-DE-PROCEDENCIA.md`): atribución vacía en `settings.json`, decidir si `CLAUDE.md`/`.claude/`
+   van al `.gitignore` (antes del primer commit) y verificar con un commit de prueba que no sale `Co-Authored-By`.
 
-**Terminado cuando:** las preguntas que cambian el diseño están respondidas y anotadas.
+**Terminado cuando:** las preguntas que cambian el diseño están respondidas y anotadas, y un commit de prueba sale sin marcas de la herramienta.
 
 ## Fase 1 · Modelo de dominio
 - Entidades, relaciones y **máquinas de estado explícitas** (estados finales, transiciones permitidas) (L-012).
@@ -85,6 +87,7 @@ arquitectura en verde, revisión de responsabilidades hecha (hallazgos corregido
 ## Fase 6 · Entrega
 - README: requisitos, puesta en marcha, configuración, comandos, limitaciones de los tests.
 - Probar la app **instalada** (no solo en desarrollo), incluida la actualización sobre una instalación existente.
+- Antes de subir: lista de `HIGIENE-DE-PROCEDENCIA.md` §5 (sin trailers ni pies de herramienta, escáner de Unicode invisible en 0).
 - Subir la rama, abrir PR, listar lo pendiente explícitamente.
 
 ## Al cerrar cada bloque de trabajo

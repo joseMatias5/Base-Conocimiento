@@ -1,12 +1,21 @@
 # Fuente única y ubicación de la base
 
-**Ubicación vigente (desde 2026-11-04, equipo Linux):** `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/`.
-Es la única fuente; no hay copias que sincronizar. Antes estuvo en `D:\BaseConocimiento\` (Windows, 2026-10-07); las
-menciones a esa ruta que quedan en `CHANGELOG.md` y en `05-referencia-proyecto-san-andres/docs/auditoria/` son historia.
+**Dos equipos (desde 2026-12-06):** el usuario trabaja en una PC con Windows y otra con Linux. La base es la misma en
+las dos, en una carpeta distinta en cada una:
 
-- `~/.claude/CLAUDE.md` (global) manda leer esta carpeta al iniciar o tocar un proyecto y registrar aquí las lecciones.
-  **Es el único archivo fuera de la base que contiene su ruta absoluta.** Las plantillas (`04-plantillas/`,
-  `09-diseno-visual/CLAUDE-diseno.md.plantilla`) también la llevan porque se copian a otros proyectos.
+| Equipo | Ruta |
+|---|---|
+| Windows | `D:\BaseConocimiento\` |
+| Linux | `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/` |
+
+Historia: nació en Windows (`D:\`, 2026-10-07), se mudó a Linux el 2026-11-04 y desde el 2026-12-06 se usa en los dos.
+**Pendiente:** cómo se mantienen iguales las dos copias. Lo recomendado es un remoto Git privado: `pull` al empezar,
+`commit` y `push` al cerrar en cada equipo. Hasta tenerlo, copiar a mano y no editar en los dos equipos a la vez.
+
+- `~/.claude/CLAUDE.md` (global, uno por equipo) manda leer esta carpeta al iniciar o tocar un proyecto y registrar aquí
+  las lecciones. **Es el único archivo que lleva la ruta absoluta de ese equipo.**
+- Las plantillas (`04-plantillas/`, `09-diseno-visual/CLAUDE-diseno.md.plantilla`, `tokens.css`) se copian a otros
+  proyectos: citan la base como **`BC/`** y la plantilla de `CLAUDE.md` da las dos rutas.
 - Dentro de la base, los documentos se citan entre sí por **ruta relativa a la raíz** (`01-fundamentos/...`).
 - Al cerrar un bloque de trabajo: lección nueva → `01-fundamentos/LECCIONES-APRENDIDAS.md` (y su fila en el índice por tema);
   si cambia una regla esencial → `01-fundamentos/REGLAS-ESENCIALES.md`; cambio de procedimiento →
@@ -14,9 +23,9 @@ menciones a esa ruta que quedan en `CHANGELOG.md` y en `05-referencia-proyecto-s
 
 ## Si la base se mueve de carpeta o de equipo
 
-1. Actualizar la ruta en `~/.claude/CLAUDE.md`.
-2. Buscar la ruta vieja y reemplazarla en las plantillas:
-   `grep -rn "Proyectos/Baseconocimiento" --include=*.md --include=*.plantilla --include=*.css .`
+1. Actualizar la ruta en el `~/.claude/CLAUDE.md` de ese equipo.
+2. Actualizar la tabla de arriba y las dos rutas que da `04-plantillas/CLAUDE.md.plantilla` (y `PROMPT-INICIAL.md`):
+   `grep -rn "BaseConocimiento\|Proyectos/Baseconocimiento" --include=*.md --include=*.plantilla --include=*.css .`
 3. Anotar el cambio en este archivo y en `CHANGELOG.md`.
 
 Por qué una carpeta visible y no `~/.claude`: es fácil de respaldar y de copiar a otro equipo, y contiene documentos largos

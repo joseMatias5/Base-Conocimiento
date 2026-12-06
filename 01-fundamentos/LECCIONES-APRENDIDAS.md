@@ -20,13 +20,13 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | Tema | Lecciones |
 |---|---|
 | Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132, L-133 |
-| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120 |
-| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126 |
+| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138 |
+| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135 |
 | Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128 |
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
-| SQLite | L-013, L-030, L-074, L-121 |
+| SQLite | L-013, L-030, L-074, L-121, L-138 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138 |
 | Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108 |
@@ -214,6 +214,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Error:** dos veces casi se exportó una constante propia desde un archivo de ruta de Next (`route.ts` solo admite los handlers y la configuración de segmento); se detectó antes de compilar.
 - **Regla:** la lógica y las constantes compartidas van en `src/lib/`; los archivos con convenciones del framework (`route.ts`, `page.tsx`, `proxy.ts`) exportan solo lo que el framework espera. Correr `npm run build`, no solo los tests, antes de dar algo por terminado.
 - Origen: restaurante-san-andres, commits 11 y 13.
+- **Se repitió (Enterprice-portafolio, 2026-12-06):** `next dev` funcionaba, pero el build para Cloudflare (OpenNext) falló al pre-generar una página protegida que abría la base D1 antes de leer la cookie: sin pedido no hay base y Next aún no sabía que la página era dinámica. Regla agregada: en páginas con sesión, leer primero `cookies()` (la marca dinámica) y recién con token tocar recursos de ejecución; si hay más de un destino de build (estático y servidor), correr **todos** antes de entregar.
 
 ### L-057 · Editar por script sin mirar el código actual
 - **Error:** varios reemplazos automáticos fallaron (o se aplicaron a medias) porque el código ya no era el que se suponía (otro import, otro nombre de variable, el mismo texto repetido).
@@ -321,6 +322,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   **En Linux:** `npx playwright install --with-deps chromium` y capturar con Playwright (permite viewport real de 390 px y emulación de dispositivo), o `chromium --headless=new --screenshot=… --window-size=1280,900 file://…`. Requiere Node/npx en el PATH.
 - Origen: `09-diseno-visual/` (2026-10-07).
 - **Corrección (2026-11-04, Linux):** con Playwright a 390 px reales, `muestra.html` medía 492 px de ancho mínimo: el "ancho mínimo de Edge" era en realidad un desborde de la página (columna de grilla `1fr` con una tabla `nowrap` dentro; arreglo `minmax(0, 1fr)`). La regla se amplía: **medir** `document.documentElement.scrollWidth` contra el ancho de la ventana antes de atribuir un desborde a la herramienta. Ver `10-entornos/linux.md` §4.
+- **Se repitió (Enterprice-portafolio, 2026-12-06, Windows):** tarjetas en grilla `md:grid-cols-2` cortadas a 390 px con la medición en 0: el desborde estaba dentro de un `<main>` con `overflow-y-auto` (el documento no se ensancha). Regla agregada: medir `scrollWidth - clientWidth` también en cada contenedor con scroll propio y sus hijos; la columna de grilla siempre `minmax(0, 1fr)`, también la columna única de móvil. Si el plugin de Playwright no encuentra Chrome, `playwright-core` con `executablePath` al Chromium ya descargado en `%LOCALAPPDATA%\ms-playwright` sirve sin instalar nada.
 
 ### L-077 · Un acento usado en todos los botones deja de ser señal
 - **Error:** al aplicar «Naranja señal» a Cocina, los 7 botones de acción salieron naranjas; en la captura la pantalla gritaba y no se veía qué hacer primero.
@@ -696,3 +698,46 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   arreglo (346,50 contra 388,40).
 - Relacionada: L-132 (la regla en un solo lugar), L-059 (bordes exactos como ejemplos).
 - Origen: proyecto Consorcio, bloque 53 (2026-11-10), lección C-044.
+
+### L-134 · En una simulación, dos modelos independientes del mismo sistema deben coincidir; un desvío del mismo signo en todos los puntos es un error, no ruido
+- **Error:** en la simulación de acceso al medio (TFI Redes), el simulador ranura a ranura de CSMA/CA daba entre 1 y 3 % más de eficiencia que el de eventos en los 6 puntos comparados. Parecía ruido estadístico, pero con corridas 10 veces más largas el desvío seguía (0,631 frente a 0,621, con desvíos de 0,002). La causa: la ranura en la que otra estación EMPEZABA a transmitir se contaba como libre y las demás descontaban su backoff, cuando en 802.11 esa ranura está ocupada.
+- **Regla:** todo modelo simulado se contrasta con una referencia independiente: una fórmula cerrada (ALOHA: S = G·e^(−2G)) o una segunda implementación con otra técnica (eventos contra ranura a ranura). Si la diferencia tiene el mismo signo en todos los puntos, se alargan las corridas: si no baja como 1/√n, es un error del modelo. Además, la validación se rompe a propósito una vez (L-059) para confirmar que detecta un error.
+- **Cómo verificarlo:** `simulacion_acceso_medio.py` imprime el «Control cruzado» (diferencia ≤ 0,6 % después del arreglo) y la validación de ALOHA, que marca FALLA si se cambia a propósito la ventana vulnerable de ALOHA puro a 1 trama (error del 66 % en el máximo).
+- Origen: TFI Redes de Información (UTN FRT), simulación de protocolos de acceso al medio, 2026-11-11.
+
+### L-135 · Un cliente TLS en PowerShell 5.1 fija las versiones explícitamente, y cada rama que depende del sistema se prueba forzándola
+- **Error:** el script cliente del laboratorio HTTP/HTTPS (TFI Redes) usaba `SslStream.AuthenticateAsClient(host)`. En Windows 11 negociaba TLS 1.3, pero en Windows Server 2019 PowerShell 5.1 (.NET Framework) puede ofrecer solo TLS 1.0 por defecto: la medición habría informado una versión que no es la del servidor. Al forzar la rama de solo TLS 1.2, el intercambio de claves apareció como el número `44550` (ECDHE, `CALG_ECDH_EPHEM`, sin nombre en .NET), y con TLS 1.3 como `None`.
+- **Regla:** en .NET Framework / PowerShell 5.1 se pasan las versiones explícitas (`AuthenticateAsClient(host, $null, Tls12 [+ Tls13 si la compilación ≥ 20348], $false)`), sin depender del valor por defecto. Lo que se muestra a un usuario se traduce de los enumerados (`44550` → ECDHE, `None` en TLS 1.3 → (EC)DHE). Si el código tiene ramas según la versión del sistema, se prueba cada una forzando la condición en una copia (por ejemplo, cambiar el umbral de compilación).
+- **Cómo verificarlo:** `generar-trafico.ps1` informa «Tls13 … (EC)DHE efímero» en Windows 11, y una copia con el umbral forzado informa «Tls12 … ECDHE efímero», ambos contra un servidor HTTPS local.
+- Origen: TFI Redes de Información (UTN FRT), `wireshark-http-https/generar-trafico.ps1`, 2026-11-11.
+
+### L-136 · Una sonda de auditoría contra una API viva se apoya en datos y límites que hay que comprobar antes, o mide su propio error
+- **Error:** al auditar en ejecución el Diario (NicBazan), la primera corrida de las sondas falló por supuestos propios, no del sistema. Se buscaba la sección `politica-y-economia`, que existe en producción pero no en el seed de desarrollo. Además, todas las sondas salían de 127.0.0.1, así que el límite de pedidos por IP (registro 5/hora, login 10/minuto) las bloqueaba entre sí. Y la sonda «el editor sale al abrir Secciones» esperaba un menú al que el editor nunca llegó: el tablero ya lo había expulsado, un defecto más grave que el supuesto.
+- **Regla:** antes de sondear, (1) leer el estado real que deja el seed y crear en la sonda lo que falte, diciéndolo en la evidencia; (2) si la API limita por IP, dar a cada cliente una IP distinta (proxy de confianza + `X-Forwarded-For`) y usar una IP fija solo en la sonda del límite; (3) en los recorridos de navegador, registrar la secuencia de pedidos (`page.on("response")`) en vez de suponer el camino: si la sonda falla, la secuencia muestra si el defecto es otro.
+- **Cómo verificarlo:** `auditoria-dinamica/sondas.py` y `e2e.py` (proyecto Diario Digital) pasan de punta a punta sobre una base vacía, y cada resultado trae «esperado» y «observado».
+- Origen: auditoría dinámica de NicBazan/Diario, 2026-11-15.
+
+### L-137 · Al mover la configuración de una herramienta, comprobar de qué carpeta depende cada ruta y ejecutar la herramienta completa
+- **Error:** se movieron `vitest`, `playwright` y `stryker` a `config/` y se verificó solo con los tests unitarios y `playwright --list`. El servidor de las pruebas e2e arranca con el cwd de la carpeta de la config y no encontró su script; los reportes también cambiaron de lugar.
+- **Regla:** tras mover un archivo de configuración, revisar cwd del servidor de pruebas, carpetas de salida y rutas relativas, y correr cada herramienta de punta a punta (no basta con listar o compilar). Un refactor que toca el arranque del servidor corre también las pruebas e2e.
+- **Cómo verificarlo:** `npm run test:e2e` pasa completo después de cualquier cambio de ubicación de configuraciones.
+- Origen: restaurante-san-andres, refactor de la raíz del repo, 2026-11-20.
+
+### L-138 · Una tarea de fondo que escribe mientras la sesión de la petición sigue abierta; y una base de prueba más permisiva que la real
+- **Error:** el webhook de Telegram respondía 200 y el motor, en una tarea de fondo con sesión propia, fallaba al escribir con «database is locked» en el primer mensaje real. FastAPI (≥ 0.118; 0.143 en el proyecto) cierra las dependencias con `yield` (`get_db`) **después** de las tareas de fondo: la lectura abierta de la petición bloqueaba la escritura en SQLite (y en PostgreSQL habría retenido una segunda conexión del pool durante todo el procesamiento). La prueba de punta a punta activaba WAL solo en la prueba (lectores y escritor no se bloquean) y quedaba en verde.
+- **Regla:** antes de encolar una tarea de fondo, cerrar o terminar la sesión de la petición (`db.close()`), y pasar a la tarea solo ids, nunca objetos del ORM. La base de las pruebas se configura con la **misma función** que la app; un `PRAGMA` o ajuste que solo tiene la prueba es una divergencia (L-041).
+- **Cómo verificarlo:** la prueba e2e del webhook usa la configuración de la app tal cual, y se vio fallar con «database is locked» antes del arreglo; `grep -rn "PRAGMA" tests/` no muestra ajustes que la app no tenga.
+- **Segunda parte (misma prueba, minutos después):** con varios mensajes a la vez y la plataforma lenta, el motor dejaba una lectura abierta (un `refresh` tras el `commit`) mientras esperaba el envío por red, y el otro mensaje no podía escribir. **Regla:** las tareas de fondo que escriben van en fila (con SQLite, todas; con un motor multi-escritor, por entidad, p. ej. por conversación, para no pisar estado) y la prueba manda **peticiones concurrentes con el servicio externo lento**: los tests HTTP en serie nunca lo muestran.
+- Origen: Gestion-bots, primera prueba con Telegram real, 2026-11-22.
+
+### L-139 · Una respuesta del cliente a una opción ambigua no reemplaza la paridad con sus números reales
+- **Error:** se preguntó con opciones si una deuda heredada generaba interés «desde el primer mes» y se programó la
+  lectura literal (primer interés en la primera liquidación). El test de paridad con una liquidación real del cliente
+  falló: sumaba un interés que la hoja del cliente no tiene. El texto de la opción además decía «como hoy», que era la
+  otra lectura.
+- **Regla:** al escribir opciones para el cliente, que cada una describa un resultado verificable (un ejemplo con
+  números), no una frase interpretable. Al implementar, la paridad con una hoja real del cliente se corre antes de dar
+  la regla por buena; ante dos lecturas, gana la que cuadra con sus números, y el ADR anota la descartada.
+- **Cómo verificarlo:** existe un test de paridad con una hoja real del cliente que cubre la regla, y se lo vio fallar
+  con la lectura descartada.
+- Origen: Consorcio, bloque 69 (deuda anterior como saldo único), 2026-11-25.
