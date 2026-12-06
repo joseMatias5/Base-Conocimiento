@@ -1,5 +1,12 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-06 (Linux, proyecto Puente) — flujo de git, L-148 y L-085 «se repitió»
+- L-148: `gh pr edit` de gh 2.45 (apt de Ubuntu/Mint) falla por los proyectos clásicos; instalar gh oficial o editar por
+  `gh api -X PATCH`. Índice: «CI» y «Entornos» (Linux).
+- L-085 «se repitió»: *hook* `pre-push` sin `~/.cargo/bin` en el PATH daba un motivo de rechazo falso.
+- Receta probada en `Puente/docs/flujo-de-trabajo.md`: GitHub Flow para un desarrollador en dos PCs, *ruleset* por API
+  (en repo privado del plan gratuito funcionó), check agregador `ci-ok`, CI en Linux + Windows, *hook* `pre-push` portable.
+
 ## 2026-12-06 (Linux, proyecto Puente) — L-146 y L-147
 - L-146: en la sincronización entre réplicas, lo que se registra (conflictos incluidos) no puede depender del orden de
   llegada; propiedad de convergencia obligatoria antes de la UI de sincronización. Índice: «Concurrencia» y «Pruebas».
