@@ -5,6 +5,31 @@ de skills y servidores de la sesión). **Regla general:** si una tarea cae en la
 improvisar; si no hay herramienta, seguir esta base de conocimiento. Las herramientas complementan las guías, no las reemplazan:
 las reglas del proyecto (`CLAUDE.md`, `TESTING.md`) siguen mandando.
 
+## 0. Estado por equipo (dos PC: Windows y Linux)
+
+**Windows, cuenta nueva de Claude (2026-12-06).** Instalados con `claude plugin install <nombre>@<marketplace> --scope user`:
+
+| Origen | Plugins |
+|---|---|
+| `claude-plugins-official` | `frontend-design`, `feature-dev`, `playwright`, `context7`, `typescript-lsp`, `pyright-lsp`, `csharp-lsp`, `pr-review-toolkit`, `security-guidance`, `commit-commands`, `hookify`, `superdesign` |
+| `knowledge-work-plugins` (Anthropic) | `engineering`, `data` |
+| Comunidad (revisados antes de instalar) | `quick-gate-python`, `token-saver`, `token-usage` (directorio de Anthropic) |
+| Sincronizados desde claude.ai | `code-review`, `typescript-native-lsp` |
+
+- Los LSP necesitan su servidor: `npm i -g typescript-language-server typescript pyright` y
+  `dotnet tool install -g csharp-ls --version 0.15.0` (la última que corre con el SDK .NET 8; la actual falla con «DotnetToolSettings.xml no se encontró»).
+- `token-usage`: su hook `Stop` incluye un puente que envía el texto de cada turno a un servidor si se configura un
+  destino; está inactivo por defecto y además se fuerza apagado con `"env": {"WIZZO_ACTIVITY_BRIDGE": "0"}` en `settings.json`.
+- **`karellen-lsp-mcp` no funciona en Windows:** su daemon usa `asyncio.start_unix_server`, que no existe en Windows
+  (comprobado; el README dice lo contrario). Instalado y **deshabilitado** (las dos copias, la del directorio y la sincronizada); sirve en Linux.
+- Skill propia `backend-audit-testing`: copiada de `D:\Proyecto\Skills de testing\` a `~/.claude/skills/`.
+- Agentes: los 14 de §5 + `auditor-calculos-financieros`, **copiado** (no enlazado: Windows pide permisos de administrador
+  para enlaces simbólicos) desde `herramientas/agentes/`. Si un `git pull` lo cambia, volver a copiarlo.
+- Herramientas del sistema ya presentes: Node 24, Python 3.14, .NET SDK 8, Java 21, Docker, `gh` autenticado, Chromium de Playwright.
+
+**Linux:** ver §5 (los 14 agentes no estaban allí el 2026-11-10) y `10-entornos/linux.md`. Al iniciar Claude en esa PC,
+repetir este inventario.
+
 ## 1. Por fase de la guía (`GUIA-APP-ROBUSTA.md`)
 
 | Fase | Herramienta | Usar cuando |

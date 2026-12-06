@@ -14,7 +14,7 @@ Claude lee esta carpeta (el `CLAUDE.md` global, `~/.claude/CLAUDE.md`, lo ordena
 | Carpeta / archivo | Contenido | Cuándo leerlo |
 |---|---|---|
 | `01-fundamentos/REGLAS-ESENCIALES.md` | Una página con las reglas que no se negocian, cada una con sus lecciones y su documento fuente; orden de precedencia entre guías | **Siempre**, antes de escribir código |
-| `01-fundamentos/LECCIONES-APRENDIDAS.md` | 106 lecciones: errores reales → reglas (L-001…L-131; índice por tema, numeración y verificador en su encabezado) | **Siempre**, antes de escribir código |
+| `01-fundamentos/LECCIONES-APRENDIDAS.md` | 114 lecciones: errores reales → reglas (L-001…L-139; índice por tema, numeración y verificador en su encabezado) | **Siempre**, antes de escribir código |
 | `01-fundamentos/HERRAMIENTAS-Y-PLUGINS.md` | Plugins y skills instalados (graphify, feature-dev, code-review, security-review, engineering:*, playwright, LSP, token-usage…) y cuándo usar cada uno por fase | Al iniciar un proyecto y antes de revisar o entregar |
 | `01-fundamentos/HIGIENE-DE-PROCEDENCIA.md` | Que lo subido no lleve marcas de la herramienta: atribución visible (`attribution`), Unicode invisible (escáner), rastro en el repo, **cómo limpiar un proyecto ya desarrollado** (incluida la historia de git) y por qué no se adoptó `watermarks-remover` | Fase 0 de todo proyecto, antes de cada `push` y al heredar un proyecto |
 | `01-fundamentos/GUIA-APP-ROBUSTA.md` | Procedimiento en 7 fases con criterio de terminado | Al iniciar un proyecto y al cerrar cada fase |
