@@ -26,7 +26,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150 |
 | Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148 |
@@ -897,3 +897,16 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   restricción en vez del error de la regla.
 - Relacionada: L-041, L-134, L-138.
 - Origen: proyecto «Puente», Fase 2b (2026-12-07); detalle en `Puente/docs/fase-2-esqueleto.md` §2b y ADR 0008.
+
+### L-150 · Al mudar pruebas a otra API, la API vieja quedó pública y sin cubrir
+- **Error:** los escenarios de la réplica pasaron a leer el estado con `instantanea()` para compararlo con SQLite. Los
+  accesos que usaban antes (`campo`, `mensaje`, `conflictos`) siguieron públicos, y solo los usaba una propiedad que
+  compara dos réplicas entre sí: cambiarlos por "siempre vacío" no rompía nada. Lo mostró `cargo mutants` al cerrar la
+  fase; la suite estaba en verde.
+- **Regla:** cuando un cambio hace que las pruebas lean por otro camino, buscar los usos del camino viejo; si ya no lo
+  usa la app, se borra (YAGNI); si se queda, se prueba con valores concretos, no comparando dos implementaciones que
+  fallarían igual. Correr la mutación sobre los archivos tocados antes de dar la fase por cerrada.
+- **Cómo verificarlo:** `cargo mutants -f <archivo>` (o `stryker`, `mutmut`) sin mutantes sin detectar que no sean
+  equivalentes; `grep` de los métodos públicos de la estructura que cambió.
+- Relacionada: L-059, L-147.
+- Origen: proyecto «Puente», cierre de la Fase 2 (2026-12-07); detalle en `Puente/docs/fase-2-esqueleto.md`.

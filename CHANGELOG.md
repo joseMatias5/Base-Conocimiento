@@ -1,5 +1,9 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-07 (Linux, proyecto Puente) — L-150
+- L-150: al mudar las pruebas a otra API, la vieja quedó pública y sin cubrir; lo vio `cargo mutants` en el cierre de
+  fase. Índice: «Pruebas».
+
 ## 2026-12-07 (Linux, proyecto Puente) — L-149
 - L-149: el modelo en memoria (o el *fake*) tiene que imponer las mismas restricciones que el esquema real, y los datos
   de prueba respetarlas desde el principio; caso inverso de L-041/L-138. Índice: «SQLite» y «Pruebas».
