@@ -1,5 +1,10 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-08 (Linux, proyecto Puente, cierre de la Fase 3) — L-059 «se repitió»
+- L-059 «se repitió»: la mutación dejó vivos el borde exacto de la paginación («una de más») y una variante de enum
+  nunca leída de SQLite. Regla agregada: paginar con `límite` y `límite + 1` exactos; ida y vuelta de cada variante
+  contra el motor real. Receta: `cargo mutants --in-diff` contra la etiqueta de la fase anterior.
+
 ## 2026-12-08 (Linux, proyecto Editor PDF, bloque 3) — L-158
 - L-158: `page.mouse` en las coordenadas de `boundingBox()` de un elemento fuera de la ventana (diálogo más alto que la
   pantalla) hace que el evento caiga en `<html>`; `scrollIntoViewIfNeeded()` en el helper y registrar el `target` antes

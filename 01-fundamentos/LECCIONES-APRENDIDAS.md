@@ -172,6 +172,13 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   (Stryker, PIT, mutmut) de forma periódica y, antes de confiar en un test nuevo, romper el código a propósito y comprobar que falle.
 - **Cómo verificarlo:** `npm run test:mutacion` (puntaje por archivo; los mutantes sobrevivientes se convierten en casos nuevos).
 - Origen: restaurante-san-andres, commit 15 (`money.ts` pasó de 95 % a 100 % de mutantes eliminados).
+- **Se repitió (Puente, cierre de la Fase 3, 2026-12-08, Linux):** `cargo mutants --in-diff` sobre lo nuevo de la fase
+  dejó 2 vivos de 130. (1) Paginación «pido una de más»: `fichas.len() > limite` → `>=` no rompía nada porque el
+  recorrido por páginas usaba 230 fichas de a 7 (nunca cae justo en el borde). (2) Lectura de un enum guardado como
+  texto: borrar el caso `"descartado"` no rompía nada porque ninguna prueba leía de SQLite un pendiente descartado.
+  Regla agregada: la paginación se prueba con **exactamente** `límite` y `límite + 1` elementos; todo mapeo enum ↔
+  texto de la base se prueba ida y vuelta con **cada** variante contra el motor real. Correr la mutación con
+  `--in-diff` contra la etiqueta de la fase anterior mantiene el tiempo bajo (28 min con `-j 1` en una notebook de 3,4 GB).
 
 ## F. Proceso de trabajo
 
