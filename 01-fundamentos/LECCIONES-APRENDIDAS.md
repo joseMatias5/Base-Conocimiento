@@ -26,7 +26,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151 |
 | Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148 |
@@ -910,3 +910,18 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   equivalentes; `grep` de los métodos públicos de la estructura que cambió.
 - Relacionada: L-059, L-147.
 - Origen: proyecto «Puente», cierre de la Fase 2 (2026-12-07); detalle en `Puente/docs/fase-2-esqueleto.md`.
+
+### L-151 · Al romper a propósito y restaurar con `mv`, la siguiente prueba corrió con el binario roto
+- **Error:** un script que rompe una línea, corre la prueba y restaura el archivo con `mv archivo.bak archivo` (L-059)
+  dejó el archivo con su fecha de modificación vieja, anterior a la compilación del código roto. Cargo comparó fechas, no
+  recompiló, y la prueba siguiente (sin tocar ningún archivo) corrió con el binario roto: una prueba correcta falló y por
+  poco se "arregla" algo que no estaba mal. Las corridas en que el script tocaba otro archivo no lo mostraron (el crate
+  se recompila entero).
+- **Regla:** al restaurar un archivo después de una rotura a propósito, actualizar su fecha (`touch`, o copiar con
+  `cp` sin `-p` en vez de `mv`), y si una prueba falla justo después de una rotura, recompilar desde cero esa unidad
+  antes de buscar el error en el código. Vale para cualquier herramienta que decide por fecha (cargo, make, tsc
+  incremental, pytest con caché de bytecode).
+- **Cómo verificarlo:** el script de roturas termina con `touch` del archivo restaurado; tras la última rotura, la suite
+  completa en verde.
+- Relacionada: L-059.
+- Origen: proyecto «Puente», Fase 3a (2026-12-08).

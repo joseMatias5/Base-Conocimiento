@@ -1,5 +1,12 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-08 (Linux, proyecto Puente) — L-151
+- L-151: restaurar con `mv` tras una rotura a propósito conserva la fecha vieja y cargo no recompila; `touch` al
+  restaurar. Índice: «Pruebas».
+- Receta probada en `Puente` (Fase 3a): contrato IPC en el núcleo sin Tauri, probado con el JSON exacto de cada
+  pantalla; permisos de Tauri 2 por comando con `AppManifest::commands`; FTS5 de contenido externo con `fila INTEGER
+  PRIMARY KEY` (un `rowid` implícito puede renumerarse con `VACUUM`).
+
 ## 2026-12-07 (Linux, proyecto Puente) — L-150
 - L-150: al mudar las pruebas a otra API, la vieja quedó pública y sin cubrir; lo vio `cargo mutants` en el cierre de
   fase. Índice: «Pruebas».
