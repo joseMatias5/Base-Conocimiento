@@ -26,9 +26,9 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151 |
-| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144 |
-| Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153 |
+| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153 |
+| Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148 |
 | Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131 |
 | Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085, L-092, L-108, L-145, L-148 (Linux); L-140 (Arduino / USB-serie) |
@@ -205,6 +205,9 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   `grep` del resultado antes de seguir.
 - **Se repitió (Lab 1, 2026-10-07):** - Con `cat <<'EOF'` de varios cientos de líneas el shell devolvió `unexpected EOF`. Se resolvió escribiendo los archivos con la herramienta Write. La regla de L-054 se cumple: **archivos de código siempre con Write**.
 - **Se repitió (Lab 2, 2026-10-07):** - Un script de Python que editaba un `.cs` insertó un salto de línea dentro de una cadena de C# (error CS1039); otro script falló por comillas triples dentro del texto. Regla de L-054: editar código y documentos con Edit/Write, no con scripts que reescriben texto con barras invertidas o comillas.
+- **Se repitió (Editor PDF, 2026-12-08):** un heredoc de Python cambió un archivo de pruebas TypeScript (reemplazos con
+  `\n` dentro de las cadenas). Salió bien y se revisó con `grep`, pero fue suerte: la regla es Edit, también para
+  cambios chicos en varios lugares del mismo archivo (varias llamadas a Edit).
 - **Se repitió (crm, 2026-10-15):** un script de Python escrito como heredoc dentro de `bash -c` con comillas simples y triples devolvió `unexpected EOF while looking for matching` y no ejecutó nada. Se resolvió escribiendo el script con la herramienta Write en la carpeta temporal y ejecutándolo con `python -I script.py`. Además un reemplazo con `sed -i` sobre un patrón con `\n` no coincidió: para ediciones de varias líneas, usar Edit.
 - **Se repitió (crm, hoja de Google, 2026-10-15):** otra vez un heredoc con comillas triples dentro de la consola dio `unexpected EOF` y no ejecutó nada. Funcionó escribir el script con la herramienta de archivos y ejecutarlo.
 - **Se repitió (Gestion-canchas, 2026-10-16):** un heredoc de bash se comió las barras invertidas de un archivo C# (error CS1009); además `Start-Process -Wait` y `& pg_ctl … | Out-Null` en PowerShell se cuelgan por la tubería heredada (L-064): arrancar el servidor desde bash con `nohup … > archivo 2>&1 < /dev/null &`.
@@ -925,3 +928,29 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   completa en verde.
 - Relacionada: L-059.
 - Origen: proyecto «Puente», Fase 3a (2026-12-08).
+
+### L-152 · Un error de redondeo no aparece en cualquier escala: la prueba tiene que crear el decimal
+- **Error:** abrir y cerrar un cuadro de texto sin cambios agregaba un paso de deshacer vacío, porque el área de texto
+  redondea su alto a píxel entero y la caja guardada tiene decimales. La prueba `REGRESIÓN` pasaba también sin el
+  arreglo: recién creado, el alto ya era entero (sin decimal no hay redondeo), y con un solo cambio de zoom el
+  redondeo cayó para abajo (tampoco cambia nada). Falló sin el arreglo recién al repetir en cuatro zooms.
+- **Regla:** cuando el error depende de un redondeo (píxeles, centavos, escalas), la prueba tiene que fabricar el valor
+  con decimal que lo dispara: cambiar la escala, la moneda o la proporción, y probar **varios** valores para que al
+  menos uno redondee hacia el lado malo. Antes de darla por buena, romper el arreglo y verla fallar (L-043, L-059): que
+  una prueba de redondeo pase también sin el arreglo es lo normal, no la excepción.
+- **Cómo verificarlo:** con la tolerancia (o el arreglo) en 0, la prueba falla en todos los proyectos de Playwright
+  (escritorio y móvil); restaurado, pasa.
+- Relacionada: L-043, L-059, L-105.
+- Origen: Editor PDF, bloque «cuadros de texto» (2026-12-08).
+
+### L-153 · Lo que un contenedor recorta no desborda: `scrollWidth` no ve una barra flotante cortada
+- **Error:** la barra flotante de un cuadro de texto se salía de la página por la derecha en el celular. El documento
+  desplazable la recortaba, así que `document.documentElement.scrollWidth` seguía igual al ancho del dispositivo y la
+  prueba de desborde (L-142) pasaba. Se vio solo en la captura de móvil.
+- **Regla:** todo elemento flotante (barra, menú, globo) posicionado cerca de un borde se acomoda en código al ancho de
+  su contenedor (ancho máximo y corrimiento hacia adentro), y la prueba mide **su caja contra la del contenedor**, no el
+  desborde del documento. La captura de móvil (L-076) se saca con el elemento flotante abierto, no solo la pantalla quieta.
+- **Cómo verificarlo:** e2e en el proyecto móvil: `caja.x + caja.width <= contenedor.x + contenedor.width`; captura con
+  el flotante abierto cerca del borde derecho.
+- Relacionada: L-076, L-142.
+- Origen: Editor PDF, bloque «cuadros de texto» (2026-12-08).

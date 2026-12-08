@@ -1,5 +1,13 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-08 (Linux, proyecto Editor PDF) — L-152, L-153 y L-054 «se repitió»
+- L-152: un error de redondeo (píxeles, centavos) solo aparece con un valor con decimal que redondee hacia el lado
+  malo; la prueba de regresión tiene que fabricarlo en varias escalas y verse fallar sin el arreglo. Índice: «Pruebas»
+  y «Frontend».
+- L-153: lo que un contenedor desplazable recorta no cambia `scrollWidth`; los elementos flotantes se acomodan al ancho
+  de su contenedor y la prueba mide su caja contra él. Índice: «Pruebas», «Frontend» y «Diseño visual».
+- L-054 «se repitió»: archivo de pruebas editado con un heredoc de Python en vez de Edit (sin daño).
+
 ## 2026-12-08 (Linux, proyecto Puente) — L-151
 - L-151: restaurar con `mv` tras una rotura a propósito conserva la fecha vieja y cargo no recompila; `touch` al
   restaurar. Índice: «Pruebas».
