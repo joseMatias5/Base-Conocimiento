@@ -1,5 +1,13 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-08 (Linux, proyecto Editor PDF, bloque 3) — L-158
+- L-158: `page.mouse` en las coordenadas de `boundingBox()` de un elemento fuera de la ventana (diálogo más alto que la
+  pantalla) hace que el evento caiga en `<html>`; `scrollIntoViewIfNeeded()` en el helper y registrar el `target` antes
+  de culpar a la app. Índice: «Pruebas» y «Frontend».
+- Receta probada: atajos con botones laterales del mouse en una app web/Electron. Se escucha `mousedown` y, si el
+  botón está asignado, se hace `preventDefault` en `mousedown`, `mouseup` y `auxclick` para que no navegue ni pegue. En
+  las e2e se usan eventos sintéticos con `button: 3/4`, porque Playwright solo maneja izquierdo, rueda y derecho.
+
 ## 2026-12-08 (Linux, proyecto Editor PDF) — L-157 y L-054 «se repitió»
 - L-157: una prueba que cuenta marcas no prueba dónde caen; comparar la caja de la marca con la de lo señalado,
   medida por otro camino y con tolerancia en constante. Índice: «Pruebas» y «Frontend».
