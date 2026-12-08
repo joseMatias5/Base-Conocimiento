@@ -1,5 +1,18 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-08 (Linux, proyecto Puente) — L-154, L-155, L-156 y L-054 «se repitió»
+- L-154: enfocar (o medir) un elemento en el mismo paso que cambia el estado que lo dibuja; esperar `tick()`. Índice:
+  «Frontend».
+- L-155: el puerto por defecto de Vite lo comparten todos los proyectos de la PC; puerto propio para las e2e y no matar
+  el proceso ajeno. Índice: «Pruebas» y «Frontend».
+- L-156: un falso inyectado con `addInitScript` que lanza no avisa; objeto de control al final y comprobación en el
+  helper. Índice: «Pruebas» y «Frontend».
+- L-054 «se repitió»: ediciones con Python y `sed -i` en vez de Edit (sin daño).
+- Receta probada en `Puente` (Fase 3b): e2e de una app Tauri en Chromium reemplazando `window.__TAURI_INTERNALS__`
+  (`invoke`, `transformCallback`, `metadata`) por un núcleo falso que registra el payload exacto de cada comando; y
+  guardado automático que, al pedir cerrar la ventana (`onCloseRequested`, permiso `core:window:allow-destroy`), guarda
+  lo pendiente antes de que se destruya el webview, con un tope para no trabarla.
+
 ## 2026-12-08 (Linux, proyecto Editor PDF) — L-152, L-153 y L-054 «se repitió»
 - L-152: un error de redondeo (píxeles, centavos) solo aparece con un valor con decimal que redondee hacia el lado
   malo; la prueba de regresión tiene que fabricarlo en varias escalas y verse fallar sin el arreglo. Índice: «Pruebas»

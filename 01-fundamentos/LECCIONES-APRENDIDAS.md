@@ -26,8 +26,8 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153 |
-| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156 |
+| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153, L-154, L-155, L-156 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148 |
 | Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131 |
@@ -211,6 +211,10 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Se repitió (crm, 2026-10-15):** un script de Python escrito como heredoc dentro de `bash -c` con comillas simples y triples devolvió `unexpected EOF while looking for matching` y no ejecutó nada. Se resolvió escribiendo el script con la herramienta Write en la carpeta temporal y ejecutándolo con `python -I script.py`. Además un reemplazo con `sed -i` sobre un patrón con `\n` no coincidió: para ediciones de varias líneas, usar Edit.
 - **Se repitió (crm, hoja de Google, 2026-10-15):** otra vez un heredoc con comillas triples dentro de la consola dio `unexpected EOF` y no ejecutó nada. Funcionó escribir el script con la herramienta de archivos y ejecutarlo.
 - **Se repitió (Gestion-canchas, 2026-10-16):** un heredoc de bash se comió las barras invertidas de un archivo C# (error CS1009); además `Start-Process -Wait` y `& pg_ctl … | Out-Null` en PowerShell se cuelgan por la tubería heredada (L-064): arrancar el servidor desde bash con `nohup … > archivo 2>&1 < /dev/null &`.
+- **Se repitió (Puente, Fase 3b, 2026-12-08, Linux):** `vite.config.ts` y un bloque de CSS de un `.svelte` se editaron
+  con Python, y selectores de una e2e con `sed -i`. Sin daño (el borrado de CSS llevaba un `assert` sobre las líneas),
+  pero `sed` sobre un archivo que la herramienta ya había leído obliga a releerlo antes de cada Edit. Usar Edit también
+  para cambios de una línea.
 - Origen: restaurante-san-andres, sesiones del 2026-10-06 y 2026-10-07.
 
 ### L-055 · Decisiones de diseño que son del usuario
@@ -954,3 +958,38 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   el flotante abierto cerca del borde derecho.
 - Relacionada: L-076, L-142.
 - Origen: Editor PDF, bloque «cuadros de texto» (2026-12-08).
+
+### L-154 · Enfocar un campo en el mismo paso que cambia el estado que lo dibuja: el campo todavía no existe
+- **Error:** un borrador nuevo tenía que abrir con el foco en el título. El código hacía `cargando = false` y en la
+  línea siguiente `campoTitulo?.focus()`, pero el campo se dibuja recién cuando Svelte aplica ese cambio: la referencia
+  era `undefined`, el `?.` lo tapó y no hubo error. Lo vio la e2e (`toBeFocused`), no la revisión.
+- **Regla:** antes de tocar un elemento que depende de un cambio de estado recién hecho (foco, medir, desplazar), esperar
+  a que se dibuje: `await tick()` en Svelte, `flushSync`/efecto en React, `nextTick` en Vue. El `?.` sobre una referencia
+  a un elemento esconde justamente este error: si el elemento tiene que existir, que falle fuerte o que lo pruebe una e2e.
+- **Cómo verificarlo:** e2e que abre la pantalla y comprueba `toBeFocused()` (o la medida) sobre el elemento; sin el
+  `tick()` falla.
+- Relacionada: L-088 (lo que solo se ve en un navegador real).
+- Origen: proyecto «Puente», Fase 3b (2026-12-08).
+
+### L-155 · El puerto por defecto de Vite (5173/4173) lo comparten todos los proyectos de la PC
+- **Error:** las e2e de un proyecto no arrancaron: `http://localhost:4173 is already used`. Ocupaba el puerto el
+  `vite preview` de **otro** proyecto, que corría en otra sesión. Con `reuseExistingServer: true` habría sido peor: las
+  pruebas habrían pasado o fallado contra la app equivocada.
+- **Regla:** cada proyecto fija su propio puerto para las e2e (y para el desarrollo si lo carga otra herramienta, como
+  Tauri), con `--strictPort` y `reuseExistingServer: false`. Nunca matar el proceso que ocupa el puerto sin ver de quién
+  es (`ss -ltnp`, `ps -o args -p <pid>`): puede ser trabajo de otra sesión.
+- **Cómo verificarlo:** `grep -rn "4173\|5173" playwright.config.* vite.config.*` en cada proyecto: ninguno usa el puerto
+  por defecto para las e2e; dos proyectos con e2e corren a la vez sin chocar.
+- Origen: proyecto «Puente», Fase 3b (2026-12-08); el otro proyecto era «App para editar pdf».
+
+### L-156 · Un núcleo falso inyectado con `addInitScript` que lanza no avisa: la prueba falla lejos de la causa
+- **Error:** una e2e esperaba 1 fila y veía 0. El núcleo falso (que reemplaza `window.__TAURI_INTERNALS__`) validaba el
+  largo del título igual que el real, y el dato de prueba lo superaba: la instalación lanzó a mitad de camino, la página
+  cargó sin el falso y nada lo dijo. El síntoma (lista vacía) no apuntaba a la causa (datos de prueba inválidos).
+- **Regla:** todo falso inyectado en la página define su objeto de control **al final** de la instalación, y el helper
+  que abre la página comprueba que existe y, si no, falla con los `pageerror` juntados. Los datos de prueba respetan las
+  mismas reglas que el falso (L-149).
+- **Cómo verificarlo:** con un título de 280 caracteres en los datos de prueba, la e2e falla en el helper con «el núcleo
+  falso no se instaló: …» en vez de esperar filas.
+- Relacionada: L-071 (síntoma lejano), L-149.
+- Origen: proyecto «Puente», Fase 3b (2026-12-08).
