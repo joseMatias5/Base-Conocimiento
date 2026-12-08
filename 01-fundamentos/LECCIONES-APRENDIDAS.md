@@ -26,8 +26,8 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156 |
-| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153, L-154, L-155, L-156 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157 |
+| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153, L-154, L-155, L-156, L-157 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148 |
 | Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131 |
@@ -215,6 +215,10 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   con Python, y selectores de una e2e con `sed -i`. Sin daño (el borrado de CSS llevaba un `assert` sobre las líneas),
   pero `sed` sobre un archivo que la herramienta ya había leído obliga a releerlo antes de cada Edit. Usar Edit también
   para cambios de una línea.
+- **Se repitió (Editor PDF, búsqueda, 2026-12-08):** el mismo día de la repetición anterior en este proyecto, el
+  `README.md` se editó con un heredoc de Python (dos reemplazos de texto) y una línea de un documento con `sed -i`.
+  Sin daño, revisado leyendo el resultado. Ya anotada dos veces el mismo día: la tentación aparece con «reemplazos
+  chicos de texto plano»; también esos van con Edit.
 - Origen: restaurante-san-andres, sesiones del 2026-10-06 y 2026-10-07.
 
 ### L-055 · Decisiones de diseño que son del usuario
@@ -993,3 +997,17 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   falso no se instaló: …» en vez de esperar filas.
 - Relacionada: L-071 (síntoma lejano), L-149.
 - Origen: proyecto «Puente», Fase 3b (2026-12-08).
+
+### L-157 · Una prueba que cuenta marcas no prueba dónde caen
+- **Error:** la búsqueda de un visor PDF marcaba cada palabra encontrada con un rectángulo calculado suponiendo letras de
+  igual ancho (el visor da el ancho del trozo, no el de cada letra). Las e2e contaban marcas, el contador «1 de 2» y la
+  marca actual: todo verde. En la captura, la marca de «página» tapaba el espacio de antes y dejaba afuera la última
+  letra (9,6 px corrida a la escala por defecto).
+- **Regla:** todo lo que se dibuja **encima** de otra cosa para señalarla (resaltado, subrayado, marca de búsqueda,
+  asa, globo) se prueba comparando su caja con la caja de lo señalado, medida por otro camino (un `Range` sobre la capa
+  de texto, el `getBoundingClientRect` del elemento), con una tolerancia en píxeles escrita como constante. Contar
+  elementos o leer atributos no lo cubre. Hasta tener esa prueba, mirar la captura (L-135).
+- **Cómo verificarlo:** con el cálculo viejo (letras iguales) la prueba falla por más que la tolerancia; con el nuevo
+  pasa en escritorio y en móvil.
+- Relacionada: L-135 (lo que el DOM no muestra), L-153 (medir cajas, no `scrollWidth`).
+- Origen: proyecto «Editor PDF», búsqueda de palabras (2026-12-08).

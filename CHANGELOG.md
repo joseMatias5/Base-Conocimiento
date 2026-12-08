@@ -1,5 +1,10 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-08 (Linux, proyecto Editor PDF) — L-157 y L-054 «se repitió»
+- L-157: una prueba que cuenta marcas no prueba dónde caen; comparar la caja de la marca con la de lo señalado,
+  medida por otro camino y con tolerancia en constante. Índice: «Pruebas» y «Frontend».
+- L-054 «se repitió»: el README del proyecto se editó con un script de Python en vez de Edit (sin daño).
+
 ## 2026-12-08 (Linux, proyecto Puente) — L-154, L-155, L-156 y L-054 «se repitió»
 - L-154: enfocar (o medir) un elemento en el mismo paso que cambia el estado que lo dibuja; esperar `tick()`. Índice:
   «Frontend».
