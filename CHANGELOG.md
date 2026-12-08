@@ -1,5 +1,11 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-07 (Linux, proyecto Puente) — L-149
+- L-149: el modelo en memoria (o el *fake*) tiene que imponer las mismas restricciones que el esquema real, y los datos
+  de prueba respetarlas desde el principio; caso inverso de L-041/L-138. Índice: «SQLite» y «Pruebas».
+- Receta probada en `Puente`: una sola regla de aplicar, genérica sobre un puerto de almacenamiento, con los escenarios
+  corriendo contra memoria y SQLite (macro que genera dos pruebas por escenario) y una propiedad de dos modelos (L-134).
+
 ## 2026-12-06 (Linux, proyecto Puente) — flujo de git, L-148 y L-085 «se repitió»
 - L-148: `gh pr edit` de gh 2.45 (apt de Ubuntu/Mint) falla por los proyectos clásicos; instalar gh oficial o editar por
   `gh api -X PATCH`. Índice: «CI» y «Entornos» (Linux).
