@@ -1,5 +1,12 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-09 (Linux, proyecto Puente, Fase 4a) — L-159, L-160 y L-054 «se repitió»
+- L-159: un reloj lógico (HLC) en memoria no ve lo que entra por otro camino (la sincronización); derivarlo de lo
+  persistido antes de cada escritura. Índice: «Concurrencia» y «Pruebas».
+- L-160: romper a propósito con algo que no pierde datos (en un sistema idempotente, avanzar de menos) no mide la
+  prueba; nombrar qué dato debería cambiar. Índice: «Pruebas».
+- L-054 «se repitió»: reemplazos con Python y `sed` en vez de Edit (sin daño).
+
 ## 2026-12-08 (Linux, proyecto Puente, cierre de la Fase 3) — L-059 «se repitió»
 - L-059 «se repitió»: la mutación dejó vivos el borde exacto de la paginación («una de más») y una variante de enum
   nunca leída de SQLite. Regla agregada: paginar con `límite` y `límite + 1` exactos; ida y vuelta de cada variante

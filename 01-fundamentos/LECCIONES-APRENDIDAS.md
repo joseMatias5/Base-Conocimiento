@@ -20,13 +20,13 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | Tema | Lecciones |
 |---|---|
 | Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132, L-133 |
-| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138, L-146 |
+| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138, L-146, L-159 |
 | Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135 |
 | Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128 |
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160 |
 | Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153, L-154, L-155, L-156, L-157, L-158 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148 |
@@ -226,6 +226,9 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   `README.md` se editó con un heredoc de Python (dos reemplazos de texto) y una línea de un documento con `sed -i`.
   Sin daño, revisado leyendo el resultado. Ya anotada dos veces el mismo día: la tentación aparece con «reemplazos
   chicos de texto plano»; también esos van con Edit.
+- **Se repitió (Puente, Fase 4a, 2026-12-09, Linux):** dos reemplazos en `hlc.rs` y `mod.rs` con un heredoc de
+  Python, y llamadas de prueba con `sed -i -E`. Sin daño (compiló y se revisó con `grep`). Tercera vez en este
+  proyecto: el patrón es «es un cambio mecánico, lo hago de una». Sigue siendo Edit.
 - Origen: restaurante-san-andres, sesiones del 2026-10-06 y 2026-10-07.
 
 ### L-055 · Decisiones de diseño que son del usuario
@@ -1031,3 +1034,33 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   con `scrollIntoViewIfNeeded()` sale el elemento buscado.
 - Relacionada: L-071 (síntoma lejano de la causa), L-156.
 - Origen: proyecto «Editor PDF», atajos con botones del mouse (2026-12-08).
+
+### L-159 · Un reloj lógico en memoria no ve lo que entra por otro camino
+- **Error:** el caso de uso que escribe notas guardaba su reloj HLC en memoria y lo retomaba de la base solo al
+  abrir. Las operaciones recibidas de la otra PC entran por la sincronización, que no le avisaba. Con el reloj de esta
+  PC atrasado respecto del par, una edición hecha **después** de ver la del par salía con un HLC menor y perdía contra
+  ella (gana el HLC mayor): el usuario veía volver el texto viejo. Las pruebas de convergencia estaban en verde, porque
+  las dos réplicas coincidían; coincidían en el valor equivocado.
+- **Regla:** un reloj lógico (HLC, Lamport, versión) que ordena escrituras tiene que observar **todo** lo que entra al
+  almacén, por cualquier camino. Lo más simple: no guardarlo en memoria y derivarlo de lo persistido (el mayor HLC
+  guardado) justo antes de cada escritura, con un índice para esa consulta. Si se guarda en memoria, cada camino de
+  entrada tiene que avisarle, y eso se olvida.
+- **Cómo verificarlo:** prueba con dos núcleos: el par con el reloj 10 minutos adelantado escribe; esta PC lo recibe y
+  edita encima; la edición de esta PC tiene que ganar en las dos. Falla con el reloj en memoria. `EXPLAIN QUERY PLAN`
+  de la consulta del mayor HLC sin `TEMP B-TREE`.
+- Relacionada: L-146 (convergencia que no depende del orden), L-134.
+- Origen: proyecto «Puente», Fase 4a (2026-12-09).
+
+### L-160 · Romper a propósito con algo que no pierde nada no prueba la prueba
+- **Error:** para comprobar que una prueba de propiedades de sincronización detectaba errores, se rompió el avance de
+  «hasta dónde recibí» para que avanzara de a uno por página. La prueba siguió en verde y parecía ciega. No lo era:
+  avanzar de menos solo hace pedir de nuevo operaciones ya aplicadas, que se ignoran por idempotentes; el resultado
+  final es el mismo. La rotura que sí importa (avanzar de más, salteando una operación) la hizo fallar al momento.
+- **Regla:** al romper a propósito (L-059), elegir un cambio que altere lo que la prueba observa: perder, duplicar o
+  reordenar un dato. Antes de concluir «la prueba no detecta nada», preguntar si la rotura cambia el resultado o solo
+  el camino (más lenta, más pedidos, reintentos). En sistemas idempotentes, «de menos» suele ser inocuo y «de más»
+  no.
+- **Cómo verificarlo:** anotar junto a cada rotura qué dato debería cambiar; si no se puede nombrar, la rotura no
+  sirve para medir la prueba.
+- Relacionada: L-059, L-151.
+- Origen: proyecto «Puente», Fase 4a (2026-12-09).
