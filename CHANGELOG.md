@@ -1,5 +1,9 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-09 (Linux, proyecto Puente, Fase 4b-1) — L-161
+- L-161: antes de ofrecer o recomendar una dependencia, revisar su versión vigente (obsolescencias, changelog, valores
+  por defecto); `ring` en rustls 0.23.48 estaba marcado obsoleto. Índice: «Dependencias» y «Proceso».
+
 ## 2026-12-09 (Linux, proyecto Puente, Fase 4a) — L-159, L-160 y L-054 «se repitió»
 - L-159: un reloj lógico (HLC) en memoria no ve lo que entra por otro camino (la sincronización); derivarlo de lo
   persistido antes de cada escritura. Índice: «Concurrencia» y «Pruebas».
