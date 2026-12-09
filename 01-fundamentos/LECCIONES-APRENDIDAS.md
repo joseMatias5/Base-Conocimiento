@@ -21,7 +21,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 |---|---|
 | Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132, L-133 |
 | Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138, L-146, L-159 |
-| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135 |
+| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135, L-162, L-163 |
 | Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128 |
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149 |
@@ -229,6 +229,10 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Se repitió (Puente, Fase 4a, 2026-12-09, Linux):** dos reemplazos en `hlc.rs` y `mod.rs` con un heredoc de
   Python, y llamadas de prueba con `sed -i -E`. Sin daño (compiló y se revisó con `grep`). Tercera vez en este
   proyecto: el patrón es «es un cambio mecánico, lo hago de una». Sigue siendo Edit.
+- **Se repitió (Puente, Fase 4b-1, 2026-12-09, Linux):** tres llamadas de una prueba Rust cambiadas con `sed -i` justo
+  después de cambiar la firma del ayudante. Sin daño (compiló y se revisó con `grep`). Cuarta vez en el proyecto, el
+  mismo patrón: cuando una firma cambia y hay que ajustar varias llamadas, se ajustan con Edit una por una (o con
+  `replace_all` si el texto es idéntico).
 - Origen: restaurante-san-andres, sesiones del 2026-10-06 y 2026-10-07.
 
 ### L-055 · Decisiones de diseño que son del usuario
@@ -1078,3 +1082,33 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   `grep -rn "deprecated" ~/.cargo/registry/src/*/<crate>-<versión>/src` sobre lo que se va a usar.
 - Relacionada: L-080 (versiones que bajan), L-124 (leer la capa de red de una dependencia), L-055.
 - Origen: proyecto «Puente», Fase 4b-1 (2026-12-09).
+
+### L-162 · Un código de verificación que sale solo de datos que el atacante elige se fuerza por prueba y error
+- **Error:** para emparejar dos PCs se mostraba en cada pantalla un código de 6 dígitos derivado de las huellas de los
+  dos certificados, y la persona confirmaba si coincidían. Un intermediario puede generar certificados propios hasta
+  que el código que ve un lado coincida con el del otro: son unos 10^6 intentos de hash, segundos de cálculo. Las
+  pruebas pasaban (los dos lados legítimos siempre coincidían); lo encontró una revisión de seguridad.
+- **Regla:** un código corto de comparación (SAS: emparejamiento, verificación de dispositivos, "confirmá que ves
+  este número") tiene que incluir aportes al azar de **los dos** lados, fijados con un **compromiso**: el primero
+  manda `hash(lo_suyo ‖ número)` sin revelar el número, el segundo responde su número, el primero revela el suyo y
+  el segundo comprueba el compromiso. Así nadie conoce el aporte del otro cuando fija el propio, y cada intento del
+  atacante tiene probabilidad 1/10^dígitos y se ve. Un compromiso que no coincide cancela, sin reintento. No basta con
+  alargar el código.
+- **Cómo verificarlo:** preguntar "¿quién elige cada dato que entra al código, y lo elige conociendo el del otro?".
+  Pruebas: el mismo par de dispositivos da otro código en cada intento; revelar un número distinto del comprometido
+  cancela; revelar desde otra identidad se rechaza; vectores fijos calculados con otra herramienta (L-134).
+- Relacionada: L-163, L-134.
+- Origen: proyecto «Puente», Fase 4b-1, revisión de seguridad del PR #9 (2026-12-09).
+
+### L-163 · Autorizar solo al abrir la conexión deja pasar a quien se le quitó el permiso mientras estaba conectado
+- **Error:** un servidor con TLS mutuo aceptaba solo el certificado del dispositivo emparejado, revisado en el
+  *handshake*. Al "olvidar el dispositivo", las conexiones nuevas se rechazaban, pero una conexión HTTP *keep-alive*
+  abierta antes seguía atendiendo pedidos. La prueba de "olvidar" usaba un cliente nuevo y no lo veía.
+- **Regla:** cuando el permiso puede cambiar en caliente (revocar, olvidar, cambiar de rol), revisarlo en **cada
+  pedido** contra el estado actual, no solo al conectar o al iniciar sesión. Las conexiones que no tienen pedidos
+  (WebSocket, *streams*) se cierran al cambiar el permiso.
+- **Cómo verificarlo:** prueba con el **mismo** cliente (conexión reutilizada): un pedido con éxito, revocar, y el
+  siguiente pedido rechazado con la respuesta de la aplicación (403), no con un error de conexión. Así se prueba que el
+  pedido viajó por la conexión vieja.
+- Relacionada: L-162; sesiones revocables en `02-arquitectura/03`.
+- Origen: proyecto «Puente», Fase 4b-1, revisión de seguridad del PR #9 (2026-12-09).

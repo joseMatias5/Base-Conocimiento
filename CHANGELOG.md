@@ -1,5 +1,12 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-09 (Linux, proyecto Puente, Fase 4b-1, revisión de seguridad) — L-162, L-163 y L-054 «se repitió»
+- L-162: un código corto de comparación (SAS) derivado solo de datos que el atacante elige se fuerza por prueba y
+  error; usar aportes al azar de los dos lados con compromiso. Índice: «Seguridad».
+- L-163: el permiso que puede revocarse en caliente se revisa en cada pedido, no solo al conectar; probarlo con la
+  conexión reutilizada. Índice: «Seguridad».
+- L-054 «se repitió»: llamadas de una prueba ajustadas con `sed -i` tras cambiar una firma (sin daño).
+
 ## 2026-12-09 (Linux, proyecto Puente, Fase 4b-1) — L-161
 - L-161: antes de ofrecer o recomendar una dependencia, revisar su versión vigente (obsolescencias, changelog, valores
   por defecto); `ring` en rustls 0.23.48 estaba marcado obsoleto. Índice: «Dependencias» y «Proceso».
