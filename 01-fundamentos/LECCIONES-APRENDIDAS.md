@@ -21,7 +21,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 |---|---|
 | Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132, L-133 |
 | Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138, L-146, L-159 |
-| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135, L-162, L-163 |
+| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135, L-162, L-163, L-164 |
 | Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128 |
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149 |
@@ -233,6 +233,9 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   después de cambiar la firma del ayudante. Sin daño (compiló y se revisó con `grep`). Cuarta vez en el proyecto, el
   mismo patrón: cuando una firma cambia y hay que ajustar varias llamadas, se ajustan con Edit una por una (o con
   `replace_all` si el texto es idéntico).
+- **Se repitió (Puente, Fase 4b-2, 2026-12-09, Linux):** una sección entera de un documento agregada al final con
+  `cat >> archivo <<'EOF'`. Sin daño (markdown sin barras invertidas). El mismo día de la anterior: «agregar al
+  final» también es una edición; va con Edit sobre las últimas líneas.
 - Origen: restaurante-san-andres, sesiones del 2026-10-06 y 2026-10-07.
 
 ### L-055 · Decisiones de diseño que son del usuario
@@ -1110,5 +1113,21 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 - **Cómo verificarlo:** prueba con el **mismo** cliente (conexión reutilizada): un pedido con éxito, revocar, y el
   siguiente pedido rechazado con la respuesta de la aplicación (403), no con un error de conexión. Así se prueba que el
   pedido viajó por la conexión vieja.
+- **Del lado del cliente pasa lo mismo:** un cliente que fija el certificado del servidor lo comprueba al conectar.
+  Al olvidar el par, hay que descartar el cliente (y sus conexiones abiertas), no solo cambiar la huella aceptada.
+  Lo mostró romper a propósito el reemplazo del cliente (Puente, Fase 4b-2, 2026-12-09).
 - Relacionada: L-162; sesiones revocables en `02-arquitectura/03`.
 - Origen: proyecto «Puente», Fase 4b-1, revisión de seguridad del PR #9 (2026-12-09).
+
+### L-164 · Un tope de tamaño puesto solo en el camino exitoso deja abiertos los demás
+- **Error:** el cliente HTTP leía las páginas grandes con un tope de bytes, pero los cuerpos de error y las
+  respuestas chicas (`.json()` directo) se leían enteros. Un servidor con un error, o comprometido, podía mandar un
+  error de cientos de MB y ocupar la memoria. Lo encontró la revisión automática de seguridad del commit.
+- **Regla:** un límite de recursos (bytes, tiempo, cantidad) se aplica en **un solo lugar por el que pasan todos los
+  caminos**: éxito, error y respuestas "que siempre son chicas". Un lector acotado compartido, con un tope por tipo de
+  respuesta; nunca `.json()`/`.text()`/`.bytes()` directo sobre lo que manda otro equipo.
+- **Cómo verificarlo:** una prueba con un servidor falso que manda cuerpos desmedidos por **cada** camino (éxito
+  grande, éxito chico, error) y espera el error de tope. `grep -n "\.json()\|\.text()\|\.bytes()"` sobre el cliente
+  no debe dar resultados fuera del lector acotado.
+- Relacionada: L-163, L-031.
+- Origen: proyecto «Puente», Fase 4b-2 (2026-12-09).

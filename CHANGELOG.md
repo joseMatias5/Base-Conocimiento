@@ -1,5 +1,11 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-09 (Linux, proyecto Puente, Fase 4b-2) — L-164, ampliación de L-163 y L-054 «se repitió»
+- L-164: un tope de tamaño (o de tiempo) se aplica en un lugar por el que pasan todos los caminos, también los
+  errores. Índice: «Seguridad».
+- L-163 ampliada: del lado del cliente, al revocar hay que descartar el cliente y sus conexiones abiertas.
+- L-054 «se repitió»: una sección de documento agregada con `cat >>` y heredoc (sin daño).
+
 ## 2026-12-09 (Linux, proyecto Puente, Fase 4b-1, revisión de seguridad) — L-162, L-163 y L-054 «se repitió»
 - L-162: un código corto de comparación (SAS) derivado solo de datos que el atacante elige se fuerza por prueba y
   error; usar aportes al azar de los dos lados con compromiso. Índice: «Seguridad».
