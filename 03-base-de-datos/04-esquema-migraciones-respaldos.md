@@ -63,7 +63,11 @@ Reglas (L-030):
 ## 5. Respaldos y recuperación
 
 - **Regla 3-2-1:** 3 copias, 2 medios distintos, 1 fuera del lugar.
-- Un respaldo **no probado no existe:** restaurar periódicamente en un entorno aparte.
+- **Contra ransomware:** una de las copias es inmutable o desconectada (bloqueo de objetos, disco aparte), y el
+  servidor de la app puede escribir respaldos pero no borrarlos (credenciales distintas). Un intruso que cifra el
+  servidor no debe poder llegar a esa copia.
+- Un respaldo **no probado no existe:** restaurar periódicamente en un entorno aparte, anotando fecha y duración
+  (la duración se compara con el RTO).
 - **SQLite:** copiar con la API de respaldo o `VACUUM INTO` / `.backup`, no copiando el archivo mientras se escribe (con WAL, copiar también `-wal` y `-shm` o usar la API).
 - **PostgreSQL:** `pg_dump` (lógico) + archivado WAL / `pg_basebackup` para recuperación a un punto en el tiempo (PITR).
 - **SQL Server:** respaldos completos + diferenciales + de registro de transacciones.

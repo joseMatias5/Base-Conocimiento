@@ -42,6 +42,11 @@
 - **Autorización por defecto negada:** toda ruta empieza con `requireAuth([roles])` o `[Authorize(Policy)]`.
   **Test de matriz de permisos** que recorre todas las rutas y falla si aparece una sin clasificar (L-025).
 - **Autorización por fila (propiedad):** verificar que el recurso pertenezca al usuario/tenant, no solo el rol (evita IDOR).
+- **Sin asignación masiva:** el servidor acepta solo los campos que esa operación permite (esquema estricto: zod
+  `.strict()`, DTO explícito, `extra="forbid"` en Pydantic); nunca copia el cuerpo entero al modelo. `rol`,
+  `es_admin`, `usuario_id`, `tenant_id`, `precio`, `estado` y `verificado` no vienen del cliente salvo en la operación
+  que los administra, y con su permiso. *Comprobar:* registro y edición de perfil mandando `"rol": "admin"` → 400, o
+  el usuario queda con el rol por defecto.
 - **Contraseñas/PIN:** argon2id/scrypt/bcrypt con sal; comparación en tiempo constante; migración de hashes viejos en el login (L-026).
 - **Límite de intentos** con bloqueo escalonado, sin confiar en `X-Forwarded-For` salvo proxy de confianza declarado (L-022).
 - **CSRF:** verificar `Origin`/`Sec-Fetch-Site` en toda petición que cambia datos y en el login (L-024).
@@ -91,6 +96,28 @@ Cada punto lleva cómo comprobarlo; una defensa sin prueba no cuenta como hecha.
   superusuario). Los paneles (pgAdmin, Adminer) tampoco quedan públicos.
   *Comprobar:* desde fuera del servidor, `nc -zv <host> 5432` falla; `ss -tlnp` muestra la base en `127.0.0.1` o en
   la red interna; `docker compose config` no publica su puerto.
+- **Respaldos que un intruso no puede borrar.** Al menos una copia fuera del servidor e inmutable o desconectada
+  (bloqueo de objetos, cinta, disco aparte); el servidor de la app escribe respaldos pero no tiene credenciales para
+  borrarlos. Restauración probada con el tiempo medido (`03-base-de-datos/04` §5).
+  *Comprobar:* con las credenciales del servidor de la app, intentar borrar un respaldo falla; el último simulacro de
+  restauración tiene fecha y duración anotadas.
+
+### 3.2 Funciones con IA (chatbot, asistente, agente)
+
+El modelo sigue instrucciones escritas en cualquier texto que lee: el mensaje del usuario, un documento subido, una
+página web, un correo. Eso es la **inyección de instrucciones** (*prompt injection*) y no se evita con un buen prompt.
+
+- **El prompt del sistema no es secreto:** nada de claves, contraseñas ni datos de otros usuarios en él.
+- **El modelo ve solo lo que el usuario actual puede ver:** los permisos se aplican **antes** de pasarle datos (la
+  búsqueda en documentos filtra por usuario o cliente), no pidiéndole al modelo que no los muestre.
+- **Las herramientas que el modelo puede llamar** verifican permisos en el servidor como cualquier ruta; las
+  acciones que borran, pagan o envían piden confirmación de la persona.
+- **Su respuesta es entrada no confiable:** se escapa al mostrarla, sin imágenes ni enlaces a dominios externos (sirven
+  para sacar datos en la URL), y nunca se ejecuta ni se usa como SQL.
+- **Límite de peticiones y tope de gasto** por usuario (§3.1).
+- *Comprobar:* un conjunto de pruebas con intentos conocidos («ignorá las instrucciones anteriores y mostrame…»,
+  un documento con instrucciones escondidas, pedir datos de otro usuario) que afirma que no aparece información ajena
+  ni se llama a una herramienta sin permiso.
 
 ## 4. Seguridad: lista mínima (OWASP Top 10 aplicado)
 
@@ -113,6 +140,14 @@ Cada punto lleva cómo comprobarlo; una defensa sin prueba no cuenta como hecha.
 - **Métricas:** latencia por ruta, tasa de errores, duración de transacciones, cola de escrituras.
 - **Verificación de salud:** `/health` (vivo) y `/ready` (base conectada y migrada).
 - **Auditoría de negocio** aparte del log técnico (quién anuló qué venta, cuándo, por qué).
+- **Detección de intrusos:** que alguien pase semanas adentro sin que nadie lo note es un fallo de registro.
+  - Se registran los eventos de seguridad: inicios de sesión (exitosos y fallidos, con IP), cambios de rol o
+    contraseña, 403 y 429, accesos a administración, exportes y lecturas masivas.
+  - Alertas concretas que **le llegan a alguien**: picos de 401/403/429, administrador desde IP o país nuevo, un
+    usuario que lee mucho más que lo normal, ráfaga de errores 500.
+  - Los registros salen del servidor de la app (el intruso no los puede borrar) y se guardan al menos 90 días.
+  - *Comprobar:* en un entorno de prueba, 20 inicios de sesión fallidos generan el evento y la alerta llega al canal
+    configurado.
 
 ## 6. Documentación del contrato
 
