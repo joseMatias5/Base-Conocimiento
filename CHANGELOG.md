@@ -1,5 +1,12 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-09 (Windows) — seguridad: §3.1 «Superficie expuesta» en `02-arquitectura/03`
+- Contrastando con una lista de 20 fallos típicos de seguridad, faltaban o estaban a medias 7: claves en el frontend,
+  límite de peticiones en toda la API, RLS cuando el cliente habla con la base, CORS, auditoría de dependencias que
+  falla en CI, webhooks firmados (marca de tiempo y reenvíos) y base de datos sin puerto público. Cada uno con cómo
+  comprobarlo; la tabla OWASP de §4 los referencia.
+- El agente `revisor-seguridad-api` (`~/.claude/agents/`) revisa ahora esos 7 puntos.
+
 ## 2026-12-09 (Windows) — L-165 a L-171: lecciones de Gestion-CasaRepuestos renumeradas al integrar con el remoto
 - **Renumeración (regla 3):** escritas en Windows como L-158…L-164 sin publicar, chocaban con las L-158…L-164
   publicadas desde Linux. Pasaron a **L-165…L-171** (mismo orden). Los documentos del proyecto Gestion-CasaRepuestos

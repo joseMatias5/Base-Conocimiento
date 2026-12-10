@@ -48,18 +48,62 @@
 - **Secretos:** obligatorios en producción (falla cerrado), aleatorios en desarrollo (L-023).
 - **Subidas de archivos:** magic bytes, tamaño máximo antes de leer el cuerpo, nombre generado, `nosniff` (L-027).
 
+### 3.1 Superficie expuesta: lo que queda a la vista sin iniciar sesión
+
+Cada punto lleva cómo comprobarlo; una defensa sin prueba no cuenta como hecha.
+
+- **Claves en el frontend.** Todo lo que entra al bundle es público: variables `VITE_*`, `NEXT_PUBLIC_*`,
+  `REACT_APP_*`, `EXPO_PUBLIC_*` y cualquier constante del código del cliente. En el cliente solo van claves públicas
+  por diseño (la clave anónima de Supabase *con* RLS, la *publishable* de Stripe). Las secretas (`service_role`,
+  `sk_live_…`, claves de IA, SMTP) viven en el servidor: el frontend llama al backend y el backend al tercero.
+  Una clave que llegó a un commit se **rota**; borrar el commit no alcanza.
+  *Comprobar:* después del build, `grep -rEn "service_role|sk_live|sk-[A-Za-z0-9]{20}|SECRET|PRIVATE" dist/` vacío;
+  `gitleaks detect` (o equivalente) sobre todo el historial en CI.
+- **Límite de peticiones en toda la API**, no solo en el login (L-022): por IP y por usuario, más estricto en las
+  rutas caras o abusables (registro, recuperar contraseña, envío de correo/SMS, llamadas a IA, búsquedas, exportes).
+  Responde 429 con `Retry-After`. Con varias instancias, el contador va en un almacén compartido (Redis), no en memoria.
+  *Comprobar:* prueba que hace N+1 peticiones a una ruta cara y espera 429, y que otro usuario no queda bloqueado.
+- **RLS cuando el cliente habla directo con la base** (Supabase, PostgREST, Firebase): RLS activada en **todas** las
+  tablas del esquema expuesto, con políticas por usuario o cliente (`auth.uid()`); las vistas, con
+  `security_invoker = true` (si no, saltan la RLS); en Firebase, nada de `allow read, write: if true`.
+  Sin RLS, la clave anónima publicada en el frontend lee y escribe toda la base.
+  *Comprobar:* `select relname from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not
+  relrowsecurity;` vacío, y una prueba que, con la sesión de un usuario, intenta leer y modificar filas de otro y no
+  obtiene nada.
+- **CORS con lista blanca.** Orígenes permitidos explícitos, leídos de la configuración; nunca `*` con credenciales
+  ni devolver tal cual el `Origin` recibido. CORS no es autenticación (un `curl` lo ignora) ni reemplaza la
+  verificación de `Origin` contra CSRF (L-024).
+  *Comprobar:* una petición con `Origin: https://malicioso.example` no recibe `Access-Control-Allow-Origin`; una con
+  el origen propio, sí.
+- **Dependencias al día y auditadas.** Archivo de bloqueo versionado; auditoría en CI que **falla** con
+  vulnerabilidades altas o críticas (`npm audit --audit-level=high`, `pip-audit`,
+  `dotnet list package --vulnerable --include-transitive`); Dependabot o Renovate activado; antes de agregar una
+  dependencia, mirar su última versión y si sigue mantenida (L-161).
+  *Comprobar:* el paso de auditoría existe en el pipeline y se lo vio fallar con una versión vulnerable a propósito.
+- **Webhooks firmados.** Verificar la firma (HMAC) sobre el **cuerpo crudo**, antes de interpretar el JSON, con
+  comparación en tiempo constante; si falta o no coincide, 401/403, nunca solo un aviso (L-091). Rechazar marcas de
+  tiempo fuera de tolerancia (≈5 min) y guardar el id del evento para ignorar reenvíos. Si el evento mueve dinero,
+  confirmar el estado consultando al proveedor, no confiando en el cuerpo.
+  *Comprobar:* pruebas con firma ausente, falsa, cuerpo alterado, marca vieja y evento repetido.
+- **Base de datos fuera de internet.** El puerto de la base no se publica: en Docker, sin `ports:` en el servicio de
+  la base (o `127.0.0.1:5432:5432` solo en desarrollo; ojo: los puertos de Docker saltan `ufw`). Red privada o firewall,
+  TLS si cruza redes, y la app se conecta con un usuario con solo los permisos que usa (no el dueño ni el
+  superusuario). Los paneles (pgAdmin, Adminer) tampoco quedan públicos.
+  *Comprobar:* desde fuera del servidor, `nc -zv <host> 5432` falla; `ss -tlnp` muestra la base en `127.0.0.1` o en
+  la red interna; `docker compose config` no publica su puerto.
+
 ## 4. Seguridad: lista mínima (OWASP Top 10 aplicado)
 
 | Riesgo | Defensa |
 |---|---|
-| Control de acceso roto | Matriz de permisos + autorización por fila + test |
+| Control de acceso roto | Matriz de permisos + autorización por fila + test; RLS si el cliente habla con la base (§3.1) |
 | Fallas criptográficas | TLS, hashes lentos, secretos fuera del repo |
 | Inyección | Consultas parametrizadas, validación en el borde, escape al renderizar |
 | Diseño inseguro | Cálculos de negocio en el servidor (L-002) |
-| Configuración incorrecta | Encabezados de seguridad (CSP, HSTS, `nosniff`), sin modo debug en producción |
-| Componentes vulnerables | `npm audit` / `dotnet list package --vulnerable` / `pip-audit` en CI; versiones fijadas |
-| Fallas de autenticación | Límite de intentos, sesión revocable, vencimiento |
-| Integridad de datos y software | Migraciones controladas, firmas de actualización |
+| Configuración incorrecta | Encabezados de seguridad (CSP, HSTS, `nosniff`), sin modo debug en producción, CORS con lista blanca, base sin puerto público (§3.1) |
+| Componentes vulnerables | `npm audit` / `dotnet list package --vulnerable` / `pip-audit` en CI que falla; Dependabot; versiones fijadas (§3.1) |
+| Fallas de autenticación | Límite de intentos (login y API general), sesión revocable, vencimiento |
+| Integridad de datos y software | Migraciones controladas, firmas de actualización, webhooks firmados (§3.1) |
 | Registro y monitoreo | Bitácora de eventos de seguridad y de dinero; alertas |
 | SSRF | Lista blanca de destinos en llamadas salientes |
 
