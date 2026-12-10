@@ -35,6 +35,7 @@ Claude lee esta carpeta (el `CLAUDE.md` global, `~/.claude/CLAUDE.md`, lo ordena
 | `10-entornos/` | Lo que depende del sistema operativo: reglas para código multiplataforma, `linux.md` (lo descubierto en la mudanza: nvm, Playwright, laboratorios re-ejecutados, defectos que Windows escondía) y `windows.md` (recetas del equipo anterior, conservadas) | Al cambiar de equipo, instalar herramientas o escribir scripts que lanzan procesos |
 | `herramientas/verificar-lecciones.py` | Siguiente número libre de lección y detección de repetidos y referencias rotas | Antes y después de agregar una lección |
 | `herramientas/escanear-unicode-invisible.py` (+ `test_…py`, 9 pruebas) | Detecta y quita Unicode invisible o bidireccional (higiene de procedencia y *Trojan Source*) | Antes de cada `push` y al heredar código |
+| `herramientas/transcribir-video.py` | Baja un video (Instagram, YouTube…) o toma un archivo, y transcribe el audio en la PC con faster-whisper; `--cuadros N` guarda cuadros para leer el texto en pantalla. Requisitos en su encabezado | Cuando el material a revisar es un video |
 | `07-grafos/` | Informes y grafos de graphify (proyecto: 876 nodos; lecciones: 49 nodos), **foto del 2026-10-06: no incluye L-059 en adelante ni los documentos posteriores** | Para navegar el proyecto/lecciones por relaciones |
 
 ## Orden de lectura sugerido para un proyecto nuevo

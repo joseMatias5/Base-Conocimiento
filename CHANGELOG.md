@@ -1,5 +1,11 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-09 (Windows) — `herramientas/transcribir-video.py` y L-172
+- Script nuevo: baja un video (Instagram, YouTube…) con yt-dlp, extrae el audio con ffmpeg y lo transcribe en la PC
+  con faster-whisper; `--cuadros N` guarda cuadros para leer el texto en pantalla. Pasa el audio ya decodificado
+  porque PyAV 19 rompe faster-whisper 1.2.1. Probado con un reel de Instagram (no hizo falta iniciar sesión).
+- **L-172:** `python -I` deja afuera los paquetes de usuario; para scripts con dependencias, `-P` o un entorno virtual.
+
 ## 2026-12-09 (Windows) — seguridad: §3.1 «Superficie expuesta» en `02-arquitectura/03`
 - Contrastando con una lista de 20 fallos típicos de seguridad, faltaban o estaban a medias 7: claves en el frontend,
   límite de peticiones en toda la API, RLS cuando el cliente habla con la base, CORS, auditoría de dependencias que
