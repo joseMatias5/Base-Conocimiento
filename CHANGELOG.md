@@ -1,5 +1,28 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-09 (Windows) — lecciones sin conflictos entre PC: pendientes por PC + `integrar-lecciones.py`
+- **Por qué:** dos veces las dos PC dieron los mismos números a lecciones distintas (L-140…L-143 y L-158…L-164) y
+  escribieron en las mismas líneas (final del archivo, filas del índice, principio del CHANGELOG). Ramas por PC no lo
+  resuelven, y la fusión por unión de git en LECCIONES se descartó: una prueba mostró que si los dos bloques
+  agregados terminan con una línea igual (mismo «Origen»), git la deja una sola vez y la otra lección la pierde sin
+  avisar.
+- **Cómo queda:** cada PC escribe solo en `01-fundamentos/lecciones-pendientes/<windows|linux>.md` con número
+  provisorio (`L-W<n>` / `L-L<n>`, sin reutilizar) y `- Temas:`. `herramientas/integrar-lecciones.py --push` trae el
+  remoto, numera, pasa al final de LECCIONES y al índice, corrige citas (también en el proyecto con `--proyecto`),
+  anota en `RENUMERACIONES.md`, escanea Unicode y sube; si otra PC subió en el medio, rehace la integración.
+  `verificar-lecciones.py` reescrito sobre el módulo común `lecciones.py`; `test_lecciones.py` (11 pruebas, dos
+  simulan las dos PC con un remoto git; se rompió a propósito el paso que rehace la integración y la prueba falló).
+- `.gitattributes`: `CHANGELOG.md` y `RENUMERACIONES.md` con `merge=union` (entradas nuevas de las dos PC se
+  conservan). `__pycache__/` al `.gitignore` (se había subido uno) y los scripts no escriben bytecode.
+- Corregido: L-167 estaba en el grupo «Arduino» de la fila de entornos del índice; va en «Windows».
+- Actualizados el encabezado de LECCIONES, README (Mantenimiento y herramientas), REGLAS-ESENCIALES y el agente
+  `actualizador-docs`.
+
+## 2026-12-09 (Windows) — seguridad: los 15 puntos de un video sobre apps hechas con IA
+- Transcripto con `transcribir-video.py`. Faltaban 4: **asignación masiva** (§3), **funciones con IA / inyección de
+  instrucciones** (§3.2 nueva), **respaldos que un intruso no puede borrar** (§3.1 y `03-base-de-datos/04` §5) y
+  **detección de intrusos** (§5). El agente `revisor-seguridad-api` revisa los cuatro.
+
 ## 2026-12-09 (Windows) — `herramientas/transcribir-video.py` y L-172
 - Script nuevo: baja un video (Instagram, YouTube…) con yt-dlp, extrae el audio con ffmpeg y lo transcribe en la PC
   con faster-whisper; `--cuadros N` guarda cuadros para leer el texto en pantalla. Pasa el audio ya decodificado

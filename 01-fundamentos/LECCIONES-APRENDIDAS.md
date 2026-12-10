@@ -6,12 +6,22 @@ Se leen ANTES de desarrollar y se actualizan AL TERMINAR cada bloque de trabajo 
 Formato de cada lección: **Error** (qué pasó) → **Regla** (qué hacer siempre) → **Cómo verificarlo**.
 Origen: proyecto y referencia, para poder ver el caso concreto.
 
-**Numeración (varias sesiones escriben aquí; leer antes de agregar):**
-1. El número nuevo es el **siguiente libre**: ejecutar `python3 -I herramientas/verificar-lecciones.py` (desde la raíz de la base) justo antes de escribir (muestra el siguiente número y falla si hay repetidos o referencias rotas). Volver a ejecutarlo después de escribir.
-2. Una lección que **se repite** no recibe número nuevo: se agrega un punto `- **Se repitió (origen, fecha):** …` dentro de la lección original (ejemplo: L-054).
-3. Los números **no se reutilizan ni se renumeran** una vez publicados (otros documentos los citan). Si hubo un choque, el que llegó segundo se renumera y se corrigen sus referencias (hecho el 2026-10-07: L-075 a L-077 eran L-069 a L-071 en la sesión de diseño visual).
-4. Las lecciones de L-069 en adelante van en orden cronológico al final del archivo; las anteriores están agrupadas por tema (A–F).
-   Toda lección nueva se agrega también a la fila de su tema en el **índice** de abajo.
+**Numeración (dos PC y varias sesiones escriben; leer antes de agregar). Desde el 2026-12-09 este archivo no se
+edita a mano para agregar lecciones:**
+1. Cada PC escribe **solo en su archivo de pendientes**: `lecciones-pendientes/windows.md` o `lecciones-pendientes/linux.md`.
+   Así las dos PC nunca tocan las mismas líneas y git no tiene nada que fusionar.
+2. Lección nueva: `### L-W<n> · título` (Windows) o `### L-L<n> · título` (Linux), con el `<n>` que muestra
+   `python3 -I herramientas/verificar-lecciones.py`. Mismo formato que aquí más una línea `- Temas: clave, clave`
+   (el índice se arma con ella). El proyecto puede citarla ya con ese número provisorio.
+3. Una lección que **se repite** no recibe número: en los pendientes, `### Se repitió L-nnn` y debajo la viñeta
+   `- **Se repitió (origen, fecha):** …`, que la integración agrega dentro de la original (ejemplo: L-054).
+4. Al subir: `python3 -I herramientas/integrar-lecciones.py --push [--proyecto RUTA]`. Trae el remoto, da el
+   siguiente número libre a cada pendiente de esta PC, la agrega al final de este archivo y al índice, corrige las
+   citas provisorias (en la base y en el proyecto), anota el cambio en `RENUMERACIONES.md` y sube. Si otra PC subió
+   en el medio, rehace la integración con los números siguientes. Gana el número quien sube primero.
+5. Los números definitivos **no se reutilizan ni se renumeran**; los provisorios tampoco se reutilizan.
+6. Las lecciones de L-069 en adelante van en orden cronológico al final del archivo; las anteriores están agrupadas
+   por tema (A–F). Las lecciones sin integrar de esta PC se leen en su archivo de pendientes.
 
 **Resumen de una página:** `REGLAS-ESENCIALES.md` (leer siempre). Este archivo se consulta por tema.
 
@@ -31,7 +41,7 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148, L-161, L-172 |
 | Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131, L-161, L-167 |
-| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085, L-092, L-108, L-145, L-148 (Linux); L-140, L-167 (Arduino / USB-serie) |
+| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076, L-167 (Windows); L-083, L-084, L-085, L-092, L-108, L-145, L-148 (Linux); L-140 (Arduino / USB-serie) |
 
 ---
 

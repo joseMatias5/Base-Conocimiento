@@ -1,3 +1,5 @@
 *.pdf binary
 07-grafos/**/*.html binary
 *.json -text
+CHANGELOG.md merge=union
+01-fundamentos/RENUMERACIONES.md merge=union

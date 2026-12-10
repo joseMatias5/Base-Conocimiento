@@ -17,7 +17,7 @@ gana la simplicidad (YAGNI): las capas completas y los patrones GoF solo donde h
 | Archivos de código y documentos se editan con Edit/Write, no con heredocs ni scripts que reescriben texto | L-054, L-058 | lecciones |
 | Cerrar cada bloque con tests, build, linter y tipos **mostrando la salida**; listar lo pendiente y lo no verificado | L-056, L-068 | plantilla §7 |
 | Nada fijo de un sistema operativo (rutas, `.exe`, shell); "validado" dice en qué sistema; comprobar herramientas desde un shell no interactivo | L-084, L-085 | `10-entornos/README.md` |
-| Toda corrección "a mano" → lección nueva (número con `herramientas/verificar-lecciones.py`) | — | `README.md` Mantenimiento |
+| Toda corrección "a mano" → lección nueva en `lecciones-pendientes/<esta PC>.md` (número provisorio con `herramientas/verificar-lecciones.py`; el definitivo lo da `integrar-lecciones.py` al subir) | — | `README.md` Mantenimiento |
 | Nada que delate la herramienta en lo que se sube: atribución vacía en `settings.json`, sin Unicode invisible (escáner antes de cada `push`), decidir qué se hace con `CLAUDE.md`/`.claude/` | — | `HIGIENE-DE-PROCEDENCIA.md` |
 
 ## Datos y dinero
