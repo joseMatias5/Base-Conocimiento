@@ -1,5 +1,26 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-09 (Windows) — L-165 a L-171: lecciones de Gestion-CasaRepuestos renumeradas al integrar con el remoto
+- **Renumeración (regla 3):** escritas en Windows como L-158…L-164 sin publicar, chocaban con las L-158…L-164
+  publicadas desde Linux. Pasaron a **L-165…L-171** (mismo orden). Los documentos del proyecto Gestion-CasaRepuestos
+  que las citen con el número viejo hay que actualizarlos.
+- **L-165:** una regla de ArchUnitNET sobre tipos externos (`DateTime.Now`, `System.Double`) pasaba sin evaluar nada;
+  las reglas se prueban contra un proyecto de muestras con violaciones a propósito, como prueba permanente.
+- **L-166:** `Math.Ceiling` tras dividir por (1 + IVA) sube un múltiplo entero por un residuo de 10⁻²⁸; los casos del
+  borde se buscan con un barrido, no a ojo.
+- **L-167:** PowerShell aplana un arreglo de un solo par (un script reemplazó cada «p» por «u» en dos archivos) y la 5.1
+  lee un `.ps1` UTF-8 sin BOM como ANSI.
+- **L-168** (Consorcio, bloque 74, lección C-045): una migración ya aplicada no se edita; el cambio va en una nueva.
+- **L-169:** copiar el `.db` de una base en WAL deja afuera lo recién escrito; una prueba de aislamiento pasaba sin el
+  filtro. Dos usuarios de la base abren el mismo archivo y la prueba afirma primero que el dueño sí ve el dato.
+- **L-170:** `Barrier` bloqueante en una prueba de carrera asíncrona agota el pool; barrera asíncrona con contador y
+  `TaskCompletionSource`.
+- **L-171:** defensas redundantes (fila de escrituras + `BEGIN IMMEDIATE`, y el reintento propio de
+  Microsoft.Data.Sqlite): se rompen de a una y juntas antes de afirmar qué prueba cubre a cuál.
+- **L-151 se repitió:** restaurar con `shutil.move` desde una copia vieja dejó a MSBuild sin recompilar.
+- En esta PC quedó solo el SDK .NET 10.0.404 (se desinstaló el 8.0.418). `csharp-ls` 0.15.0 se eligió por
+  compatibilidad con el SDK 8: revisar si sigue funcionando.
+
 ## 2026-12-09 (Linux, proyecto Puente, Fase 4b-2) — L-164, ampliación de L-163 y L-054 «se repitió»
 - L-164: un tope de tamaño (o de tiempo) se aplica en un lugar por el que pasan todos los caminos, también los
   errores. Índice: «Seguridad».

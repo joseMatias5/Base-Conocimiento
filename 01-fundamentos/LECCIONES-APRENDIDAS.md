@@ -19,19 +19,19 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
 
 | Tema | Lecciones |
 |---|---|
-| Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132, L-133 |
-| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138, L-146, L-159 |
+| Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132, L-133, L-166 |
+| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138, L-146, L-159, L-170, L-171 |
 | Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135, L-162, L-163, L-164 |
-| Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128 |
+| Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128, L-168 |
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122 |
-| SQLite | L-013, L-030, L-074, L-121, L-138, L-149 |
-| C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160 |
+| SQLite | L-013, L-030, L-074, L-121, L-138, L-149, L-169, L-171 |
+| C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100, L-165, L-166, L-170, L-171 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160, L-165, L-166, L-169, L-170, L-171 |
 | Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153, L-154, L-155, L-156, L-157, L-158 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148, L-161 |
-| Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131, L-161 |
-| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085, L-092, L-108, L-145, L-148 (Linux); L-140 (Arduino / USB-serie) |
+| Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131, L-161, L-167 |
+| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076 (Windows); L-083, L-084, L-085, L-092, L-108, L-145, L-148 (Linux); L-140, L-167 (Arduino / USB-serie) |
 
 ---
 
@@ -953,6 +953,10 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   completa en verde.
 - Relacionada: L-059.
 - Origen: proyecto «Puente», Fase 3a (2026-12-08).
+- **Se repitió (Gestion-CasaRepuestos, bloque 6, 2026-12-08):** un script de Python restauraba cada archivo mutado con
+  `shutil.copy` a un `.orig` y `shutil.move` de vuelta: el archivo quedaba con la fecha de la copia, anterior al binario
+  mutado. MSBuild no recompiló y la suite completa falló justo en las pruebas de las dos últimas mutaciones. Se resolvió
+  con `touch` y recompilando; el script de mutaciones debe terminar con `touch` (u `os.utime`) de lo restaurado.
 
 ### L-152 · Un error de redondeo no aparece en cualquier escala: la prueba tiene que crear el decimal
 - **Error:** abrir y cerrar un cuadro de texto sin cambios agregaba un paso de deshacer vacío, porque el área de texto
@@ -1131,3 +1135,94 @@ Origen: proyecto y referencia, para poder ver el caso concreto.
   no debe dar resultados fuera del lector acotado.
 - Relacionada: L-163, L-031.
 - Origen: proyecto «Puente», Fase 4b-2 (2026-12-09).
+
+### L-165 · Una regla de arquitectura sobre tipos externos puede pasar sin mirar nada
+- **Error:** en ArchUnitNET 0.13, `NotCallAny(MethodMembers()...)` para prohibir `DateTime.Now` y
+  `NotDependOnAny(Types().That().HaveFullName("System.Double"))` pasaban en verde aunque el código tenía las dos
+  violaciones: los proveedores `Types()` y `MethodMembers()` solo ven los ensamblados cargados, y `System.DateTime` y
+  `System.Double` son externos. La regla «se cumplía» sin evaluar nada.
+- **Regla:** cada regla de arquitectura se corre también contra un **proyecto de muestras** con violaciones a propósito
+  (y un caso correcto al lado), y la prueba exige que señale exactamente esas violaciones. Ese par queda como prueba
+  permanente, no como una comprobación de una sola vez. Para tipos o miembros externos, la condición se escribe sobre
+  las dependencias del tipo (`tipo.Dependencies`, `MethodCallDependency.TargetMember.FullName`). Además, una prueba
+  comprueba que se cargaron todos los módulos, para que una arquitectura vacía no pase.
+- **Cómo verificarlo:** `ReglasDetectanViolacionesTests` (una prueba por regla contra `Repuestos.Arquitectura.Muestras`);
+  quitar una violación de las muestras hace fallar su prueba.
+- Origen: Gestion-CasaRepuestos, spike T-04 y esqueleto, 2026-12-06.
+
+### L-166 · Redondear hacia arriba después de dividir por (1 + IVA) sube un múltiplo entero por un residuo de 10⁻²⁸
+- **Error:** el precio con lista «con IVA» se calcula como `lista / 1,21 × (1 + margen) × 1,21` y se redondea con
+  `Math.Ceiling` al múltiplo del negocio. En `decimal`, `120 / 1,21 × 1,21` da `120,0000…001`, y el techo lo lleva a
+  121 centavos (con redondeo a $100, de $1.200 a $1.300). Las pruebas con valores «redondos» (121; 110,50) pasaban
+  igual sin el arreglo: la mutación sobrevivió.
+- **Regla:** antes de un redondeo hacia arriba (o hacia abajo) sobre un resultado de divisiones, se recortan los
+  decimales muy por debajo de la unidad mínima (por ejemplo, 6 decimales de centavo). Los casos de prueba de un borde
+  numérico no se eligen a ojo: se **buscan** con un barrido (aquí, las listas de 1 a 200.000 centavos cuyo ida y vuelta
+  con el IVA da más que el original) y se toman los que la implementación ingenua hace fallar.
+- **Cómo verificarlo:** quitar el recorte y comprobar que fallan los casos `1,20`, `0,12` y `$1.200` con redondeo a $100.
+- Origen: Gestion-CasaRepuestos, `RedondeoDePrecio`, 2026-12-06.
+
+### L-167 · PowerShell: un arreglo de un solo par se aplana, y la 5.1 lee un script UTF-8 sin BOM como ANSI
+- **Error 1:** un script de reemplazos usaba `@{ archivo = @(@('viejo','nuevo')) }`. Con un solo par, PowerShell aplana
+  el arreglo exterior: el bucle recorrió las dos cadenas y `$par[0]`/`$par[1]` fueron sus **caracteres**. En dos
+  archivos, cada «p» se reemplazó por «u»; hubo que reescribirlos completos.
+- **Error 2:** Windows PowerShell 5.1 lee un `.ps1` UTF-8 **sin BOM** como ANSI: las tildes de los textos que el script
+  escribía en los archivos generados salieron dobles («Ãƒ©»).
+- **Regla:** para reemplazos en código, usar Edit (L-054) y no scripts. Si hace falta un script de PowerShell: un par
+  por elemento con `,@('viejo','nuevo')` (la coma impide el aplanado) o un arreglo de objetos `[pscustomobject]`, y
+  comprobar que cada texto viejo existe antes de reemplazar (abortar si no). Los `.ps1` con texto no ASCII se guardan
+  en UTF-8 **con** BOM, o se ejecutan con `pwsh` (7+).
+- **Cómo verificarlo:** después del script, buscar restos del daño (`grep` de palabras imposibles como «uublic») y
+  compilar; para la codificación, buscar `Ã` en lo generado.
+- Origen: Gestion-CasaRepuestos, esqueleto, 2026-12-06.
+
+### L-168 · Una migración que ya se aplicó no se edita: el cambio va en una migración nueva
+- **Error:** se agregó una columna a una migración de Alembic que ya estaba unida y corrida en bases de desarrollo.
+  Alembic no vuelve a correr una revisión que figura en `alembic_version`: esas bases quedaron «al día» pero sin la
+  columna, y la app daba un error 500 (`no such column`) en la primera consulta que la usaba. Los tests no lo vieron
+  porque siempre migran una base nueva.
+- **Regla:** una migración que ya salió de la rama (unida, o corrida en la base de alguien) es inmutable; cualquier
+  cambio va en una migración nueva. Si hay que corregirla antes de unir, avisar a quien la haya corrido.
+- **Cómo verificarlo:** en la revisión del PR, `git diff <rama-base> -- alembic/versions/` solo agrega archivos; para
+  diagnosticar una base, comparar `PRAGMA table_info` (o `information_schema.columns`) con el modelo.
+- Origen: proyecto Consorcio, bloque 74 (2026-12-07), lección C-045.
+
+### L-169 · Copiar el `.db` de una base SQLite en WAL deja afuera lo recién escrito: la prueba pasó sin probar nada
+- **Error:** una prueba de aislamiento por negocio creaba un artículo con el negocio A y copiaba el archivo `.db` para
+  abrirlo como negocio B y comprobar que B no lo veía. Con `journal_mode = WAL`, lo recién confirmado vive en el
+  `-wal` hasta el próximo *checkpoint*: la copia era una base vacía y la prueba pasaba **también sin el filtro por
+  negocio**. Solo lo mostró la mutación que quitaba el filtro.
+- **Regla:** dos «usuarios» de la misma base en una prueba abren **el mismo archivo** (otro proveedor de servicios u otra
+  conexión), nunca una copia. Si hace falta copiar una base SQLite, se usa `VACUUM INTO` o la API de respaldo, no la
+  copia del archivo. Toda prueba de «X no ve lo de Y» afirma primero que Y **sí** lo ve, para que una base vacía no la
+  haga pasar.
+- **Cómo verificarlo:** quitar a propósito la protección (el filtro) y ver fallar la prueba; buscar `File.Copy`/`cp` de
+  archivos `.db` en las pruebas.
+- Relacionada: L-059, L-121.
+- Origen: Gestion-CasaRepuestos, bloque 6 (persistencia del nodo), 2026-12-08.
+
+### L-170 · Una `Barrier` con veinte tareas bloquea veinte hilos del pool y la prueba se pasa del tiempo límite
+- **Error:** una prueba de altas simultáneas arrancaba 20 `Task.Run` que esperaban en `Barrier.SignalAndWait`. Corriendo
+  junto a otras clases de prueba (xUnit las paraleliza), el pool tardó en crear hilos y la prueba se pasó del límite de
+  60 s antes de que las altas empezaran; en otra corrida pasó. Parecía un bloqueo del código bajo prueba.
+- **Regla:** la barrera de una prueba de carrera (L-120) en código asíncrono es asíncrona: un contador con
+  `Interlocked.Increment` y un `TaskCompletionSource` (con `RunContinuationsAsynchronously`) que completa la última
+  tarea en llegar; ninguna tarea bloquea un hilo. El tiempo límite mide la operación, no la espera de hilos.
+- **Cómo verificarlo:** la suite completa tres veces seguidas sin agotar tiempos (L-042); buscar `new Barrier(` en
+  pruebas con `async`.
+- Relacionada: L-042, L-120.
+- Origen: Gestion-CasaRepuestos, bloque 6, 2026-12-08.
+
+### L-171 · Dos defensas que se cubren entre sí: quitar una sola no hace fallar ninguna prueba
+- **Error:** el ejecutor del nodo tiene una fila de escrituras en el proceso **y** `BEGIN IMMEDIATE` con `busy_timeout`.
+  El comentario de la prueba de concurrencia decía que fallaba sin la fila; al quitarla, siguió en verde. Tampoco falló
+  una prueba con una operación más larga que el `busy_timeout`, porque Microsoft.Data.Sqlite además reintenta ante
+  `SQLITE_BUSY` hasta el tiempo límite del comando (30 s por defecto). Fallaron recién sin las dos defensas
+  (`database is locked`, como en L-013).
+- **Regla:** antes de escribir «esta prueba falla sin X», romper X y verlo (L-050, L-060). Si hay defensas redundantes,
+  se rompen de a una **y** juntas, y se documenta qué prueba cubre a cuál; una prueba que no falla sin lo que dice
+  proteger se borra o se reescribe, no se deja con un comentario falso.
+- **Cómo verificarlo:** el registro de mutaciones del bloque dice qué se rompió, qué prueba falló y cuáles quedaron en
+  verde.
+- Relacionada: L-013, L-060, L-101.
+- Origen: Gestion-CasaRepuestos, bloque 6, 2026-12-08.
