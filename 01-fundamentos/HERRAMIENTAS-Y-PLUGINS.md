@@ -23,8 +23,9 @@ las reglas del proyecto (`CLAUDE.md`, `TESTING.md`) siguen mandando.
 - **`karellen-lsp-mcp` no funciona en Windows:** su daemon usa `asyncio.start_unix_server`, que no existe en Windows
   (comprobado; el README dice lo contrario). Instalado y **deshabilitado** (las dos copias, la del directorio y la sincronizada); sirve en Linux.
 - Skill propia `backend-audit-testing`: copiada de `D:\Proyecto\Skills de testing\` a `~/.claude/skills/`.
-- Agentes: los 14 de §5 + `auditor-calculos-financieros`, **copiado** (no enlazado: Windows pide permisos de administrador
-  para enlaces simbólicos) desde `herramientas/agentes/`. Si un `git pull` lo cambia, volver a copiarlo.
+- Agentes: los 15 de §5. Desde el 2026-12-09 su fuente es `herramientas/agentes/` de la base (plantillas con `{BC}` y
+  otros marcadores) y se instalan con `python3 -I herramientas/instalar-agentes.py`, que pone las rutas de la PC
+  donde corre. Ver §5.
 - Herramientas del sistema ya presentes: Node 24, Python 3.14, .NET SDK 8, Java 21, Docker, `gh` autenticado, Chromium de Playwright.
 
 **Linux:** ver §5 (los 14 agentes no estaban allí el 2026-11-10) y `10-entornos/linux.md`. Al iniciar Claude en esa PC,
@@ -110,9 +111,17 @@ de ECC; cada agente lee esta carpeta en el momento de ejecutarse, así que las r
 | `ejecutor-e2e` | Al cerrar pantallas o flujos: escenarios Playwright en escritorio y móvil, con base descartable | Sí (pruebas) |
 | `auditor-calculos-financieros` | Al tocar o entregar cálculos de dinero: expensas, prorrateo, pronto pago/recargo, intereses, imputación, alquileres e índices (ICL, IPC). Recalcula con `Decimal` y compara con el sistema | No |
 
-**Linux (2026-11-10):** los 14 agentes de arriba quedaron en el equipo Windows y **no están** en `~/.claude/agents/` de
-este equipo. El nuevo, `auditor-calculos-financieros`, tiene su fuente en `herramientas/agentes/` de esta base y un
-enlace simbólico en `~/.claude/agents/` (así viaja con la base; en otro equipo, recrear el enlace).
+**Dónde viven (desde 2026-12-09):** la fuente de los 15 agentes es `herramientas/agentes/` de esta base, con marcadores
+en lugar de rutas (`{BC}` = carpeta de la base, `{PENDIENTES}` = archivo de lecciones pendientes de la PC, etc.).
+- Instalar o actualizar en una PC: `python3 -I herramientas/instalar-agentes.py` (copia, no enlace: sirve igual en
+  Windows sin permisos de administrador).
+- Después de cada `git pull` de la base: `python3 -I herramientas/instalar-agentes.py --diferencias`; si informa algo,
+  instalar.
+- Para cambiar un agente: editar la plantilla en la base e instalar; si se editó el instalado,
+  `--importar <nombre>` lo devuelve a la base con los marcadores. Un agente que solo existe en una PC aparece como
+  «solo instalado».
+- Antes (hasta 2026-12-09) los agentes estaban copiados a mano en cada PC y la copia del auditor tenía fija la ruta de
+  Linux, así que en Windows apuntaba a una carpeta inexistente.
 
 **Primera prueba (Consorcio, rama `refactor/politica-de-ajuste`, commit `eb2735e`, 2026-11-10):** 36 controles
 recalculados con `Fraction`/`Decimal` coincidieron con el motor, 205 tests del cálculo verdes y un PDF de 14 páginas

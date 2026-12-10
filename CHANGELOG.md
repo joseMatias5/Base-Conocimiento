@@ -1,5 +1,16 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-09 (Windows) — los 15 agentes viajan con la base: `herramientas/agentes/` + `instalar-agentes.py`
+- Los agentes estaban copiados a mano en `~/.claude/agents/` de cada PC: cada cambio había que repetirlo en la otra,
+  y la copia del `auditor-calculos-financieros` tenía fija la ruta de Linux (en Windows no encontraba la base).
+- Ahora la fuente son plantillas en `herramientas/agentes/` con marcadores (`{BC}`, `{AGENTES}`, `{PY}`,
+  `{PENDIENTES}`, `{PROV}`). `instalar-agentes.py` las instala con las rutas de la PC, `--diferencias` informa qué
+  falta y `--importar` devuelve a la base un agente editado en la PC. Se importaron los 15 de Windows; al
+  instalarlos solo cambiaron, como se buscaba, la ruta del auditor y el paso 4 de `actualizador-docs`.
+- `test_instalar_agentes.py`: 5 pruebas (ida y vuelta en las dos PC, barras invertidas, instalar/diferencias/importar);
+  se rompió a propósito la conversión de barras y la prueba falló.
+- Actualizados README y `HERRAMIENTAS-Y-PLUGINS.md` §2 y §5.
+
 ## 2026-12-09 (Windows) — lecciones sin conflictos entre PC: pendientes por PC + `integrar-lecciones.py`
 - **Por qué:** dos veces las dos PC dieron los mismos números a lecciones distintas (L-140…L-143 y L-158…L-164) y
   escribieron en las mismas líneas (final del archivo, filas del índice, principio del CHANGELOG). Ramas por PC no lo

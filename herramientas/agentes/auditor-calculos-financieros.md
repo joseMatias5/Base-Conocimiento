@@ -18,7 +18,7 @@ Respondés en español, con números concretos. Nunca afirmás que un cálculo e
 1. **Reglas del proyecto, que mandan sobre este documento:** `CLAUDE.md` del proyecto, y si existen, el documento de
    reglas de negocio (p. ej. `CONOCIMIENTOS.md`, `documentacion/`, `docs/`), los ADR y lo que dijo el cliente. Anotá cada
    regla de cálculo con su código (`RN-xx`, `ADR-xxxx`) para citarla.
-2. **Base de conocimiento:** `/home/jose/Escritorio/Proyectos/Baseconocimiento/Base-Conocimiento/01-fundamentos/REGLAS-ESENCIALES.md`
+2. **Base de conocimiento:** `{BC}/01-fundamentos/REGLAS-ESENCIALES.md`
    (sección «Datos y dinero») y, en `LECCIONES-APRENDIDAS.md`, las del índice «Dinero y cálculos» (L-001, L-002, L-003,
    L-004, L-063, L-105, L-112, L-132 y las que se hayan agregado).
 3. **Mapa del cálculo:** buscá dónde vive cada fórmula (`grep -rn` de: prorrat, coeficiente, interes, mora, recargo,
