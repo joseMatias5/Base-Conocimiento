@@ -28,8 +28,23 @@ las reglas del proyecto (`CLAUDE.md`, `TESTING.md`) siguen mandando.
   donde corre. Ver §5.
 - Herramientas del sistema ya presentes: Node 24, Python 3.14, .NET SDK 8, Java 21, Docker, `gh` autenticado, Chromium de Playwright.
 
-**Linux:** ver §5 (los 14 agentes no estaban allí el 2026-11-10) y `10-entornos/linux.md`. Al iniciar Claude en esa PC,
-repetir este inventario.
+**Linux, igualado con Windows (2026-12-06).** Ya venían sincronizados desde claude.ai: `code-review`, `feature-dev`,
+`frontend-design`, `playwright`, `engineering`, `data`, `quick-gate-python`, `token-saver`, `token-usage`,
+`karellen-lsp-mcp`, `typescript-native-lsp`. Instalados con `claude plugin install <nombre>@claude-plugins-official --scope user`:
+`context7`, `typescript-lsp`, `pyright-lsp`, `pr-review-toolkit`, `security-guidance`, `commit-commands`,
+`hookify`, `superdesign`. **Sin C#** (decisión del usuario: .NET es pesado para este equipo; C# se desarrolla en Windows),
+así que tampoco `csharp-lsp` ni el SDK .NET.
+
+- LSP: `npm i -g typescript-language-server typescript pyright` (quedan en el Node de nvm, v26).
+- `karellen-lsp-mcp` (sí funciona en Linux) no arrancaba: «Executable not found in $PATH». El plugin solo trae la
+  configuración; el ejecutable es el paquete de PyPI. Instalado en un venv propio (Ubuntu bloquea `pip install --user`,
+  PEP 668): `python3 -m venv ~/.local/share/venvs/karellen-lsp-mcp && …/bin/pip install karellen-lsp-mcp` y enlace en
+  `~/.local/bin/karellen-lsp-mcp`.
+- `token-usage`: el mismo `"env": {"WIZZO_ACTIVITY_BRIDGE": "0"}` en `~/.claude/settings.json`.
+- Docker y Java no están en este equipo.
+- **Pendiente:** los 14 agentes de §5 y la skill `backend-audit-testing` existen solo en Windows: para que viajen, copiarlos a
+  `herramientas/agentes/` y `herramientas/skills/` de esta base y enlazarlos aquí.
+- Ver también `10-entornos/linux.md`.
 
 ## 1. Por fase de la guía (`GUIA-APP-ROBUSTA.md`)
 

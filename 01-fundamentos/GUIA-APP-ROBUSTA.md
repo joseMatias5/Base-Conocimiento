@@ -12,6 +12,9 @@ Herramientas y plugins por fase (`/code-review`, `/security-review`, `feature-de
 2. Preguntar en UNA tanda (máx. 4 preguntas) solo lo que cambia el diseño: usuarios y roles; si maneja dinero, stock
    o datos personales; dónde corre (web, escritorio, red local, nube); si hay datos existentes que migrar; quién más
    trabaja en el código. Lo demás se decide con defaults razonables y se anota (L-055).
+   Si es web: **qué navegador usa la persona** (comprobarlo en el equipo o preguntarlo). Si la función central depende de
+   una API que ese navegador no tiene (File System Access, Web Serial…), decidir ya entre escritorio, servidor local u
+   otro navegador, no después (L-143).
 3. Escribir `docs/decisiones.md`: decisiones tomadas y su porqué.
 4. **Higiene de procedencia** (`HIGIENE-DE-PROCEDENCIA.md`): atribución vacía en `settings.json`, decidir si `CLAUDE.md`/`.claude/`
    van al `.gitignore` (antes del primer commit) y verificar con un commit de prueba que no sale `Co-Authored-By`.
