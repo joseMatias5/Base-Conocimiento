@@ -1,5 +1,12 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-11 (Linux) — lecciones pendientes L-L1 a L-L3 y L-054 se repitió (Puente, Fase 4c)
+- L-L1: cerrar un servidor no corta las conexiones abiertas (ventanas temporales, revocar acceso): `JoinSet` que
+  muere con el servidor, y prueba con el mismo cliente.
+- L-L2: el núcleo falso de las e2e emite los eventos que el real emite como efecto de un comando.
+- L-L3: `title` no es el nombre accesible de un botón con texto; `aria-label` con qué es y su estado.
+- L-054 se repitió (edición con `sed`/`python3`/heredoc). Números definitivos al integrar.
+
 ## 2026-12-09 (Windows) — los 15 agentes viajan con la base: `herramientas/agentes/` + `instalar-agentes.py`
 - Los agentes estaban copiados a mano en `~/.claude/agents/` de cada PC: cada cambio había que repetirlo en la otra,
   y la copia del `auditor-calculos-financieros` tenía fija la ruta de Linux (en Windows no encontraba la base).
