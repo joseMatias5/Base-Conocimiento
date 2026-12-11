@@ -13,3 +13,6 @@ La escribe solo `herramientas/integrar-lecciones.py`; sirve para corregir citas 
 | 2026-12-11 | Windows | L-W5 | L-177 | Una sección nueva insertada a mitad de otra deja huérfanas las líneas que seguían |
 | 2026-12-11 | Windows | L-W6 | L-178 | Una simulación con un método que modifica el objeto, y después se lee el objeto como si fuera el original |
 | 2026-12-11 | Windows | L-W7 | L-179 | Un archivo de prueba armado con Office lleva el nombre de quien lo creó |
+| 2026-12-11 | Linux | L-L1 | L-180 | Cerrar un servidor no corta las conexiones que ya tenía abiertas |
+| 2026-12-11 | Linux | L-L2 | L-181 | El núcleo falso de las e2e tiene que emitir los eventos que el real emite como efecto de un comando |
+| 2026-12-11 | Linux | L-L3 | L-182 | `title` no es el nombre accesible de un botón que tiene texto |

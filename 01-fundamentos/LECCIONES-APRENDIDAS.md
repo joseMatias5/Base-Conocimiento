@@ -31,14 +31,14 @@ edita a mano para agregar lecciones:**
 |---|---|
 | Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132, L-133, L-166 |
 | Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138, L-146, L-159, L-170, L-171 |
-| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135, L-162, L-163, L-164, L-173 |
+| Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135, L-162, L-163, L-164, L-173, L-180 |
 | Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128, L-168, L-176 |
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122, L-176 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149, L-169, L-171, L-176 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100, L-165, L-166, L-170, L-171, L-173, L-174 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160, L-165, L-166, L-169, L-170, L-171, L-173, L-174, L-176, L-178, L-179 |
-| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153, L-154, L-155, L-156, L-157, L-158 |
-| Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153, L-178 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160, L-165, L-166, L-169, L-170, L-171, L-173, L-174, L-176, L-178, L-179, L-180, L-181 |
+| Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153, L-154, L-155, L-156, L-157, L-158, L-181, L-182 |
+| Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153, L-178, L-182 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148, L-161, L-172 |
 | Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131, L-161, L-167, L-174, L-175, L-177, L-179 |
 | Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076, L-167, L-175, L-179 (Windows); L-083, L-084, L-085, L-092, L-108, L-145, L-148 (Linux); L-140 (Arduino / USB-serie) |
@@ -247,6 +247,8 @@ edita a mano para agregar lecciones:**
   `cat >> archivo <<'EOF'`. Sin daño (markdown sin barras invertidas). El mismo día de la anterior: «agregar al
   final» también es una edición; va con Edit sobre las últimas líneas.
 - Origen: restaurante-san-andres, sesiones del 2026-10-06 y 2026-10-07.
+- **Se repitió (Puente, 2026-12-11):** imports y una línea de módulo editados con `python3`/`sed`, y pruebas
+  agregadas al final de un archivo con heredoc. Sin daño (compiló y se revisó el diff); la regla sigue siendo Edit.
 
 ### L-055 · Decisiones de diseño que son del usuario
 - **Regla:** preguntar ANTES de implementar cuando hay alternativas con consecuencias (centavos vs decimal, cuándo descontar stock, si hay datos reales en producción). Registrar la decisión y el porqué en el documento del cambio.
@@ -1353,3 +1355,38 @@ edita a mano para agregar lecciones:**
 - Relacionada: HIGIENE-DE-PROCEDENCIA.md.
 - Origen: Gestión para casas de repuestos, bloque 12 (planillas de prueba del importador), 2026-12-10.
 - Temas: proceso, pruebas, windows
+
+### L-180 · Cerrar un servidor no corta las conexiones que ya tenía abiertas
+- **Error:** un puerto temporal (la ventana de emparejamiento) se "cerraba" soltando el servidor, que abortaba la
+  tarea que acepta conexiones. Pero cada conexión corría en su propia tarea (`tokio::spawn`) y seguía viva: un cliente
+  que reutilizaba su conexión *keep-alive* seguía siendo atendido por un puerto que ya no existía. La prueba de punta a
+  punta lo vio porque reintentaba con el mismo cliente.
+- **Regla:** si cerrar un servidor es parte de la seguridad o del protocolo (ventanas temporales, revocar acceso,
+  apagar), cerrar también las conexiones abiertas: las tareas de conexión viven en un conjunto que muere con el
+  servidor (en tokio, un `JoinSet` dentro de la tarea que acepta, recogiendo las terminadas con `try_join_next`).
+- **Cómo verificarlo:** prueba con el **mismo** cliente: un pedido que abre la conexión, cerrar el servidor, y el
+  siguiente pedido tiene que fallar con error de conexión, no con una respuesta de la aplicación.
+- Relacionada: L-163 (revisar el permiso en cada pedido: es la otra mitad del mismo problema).
+- Temas: seguridad, pruebas
+- Origen: Puente, Fase 4c (2026-12-11), `regresion_al_cerrar_la_ventana_tampoco_se_atiende_una_conexion_ya_abierta`.
+
+### L-181 · El núcleo falso de las e2e tiene que emitir los eventos que el real emite como efecto de un comando
+- **Error:** la pantalla volvía a pedir el estado cuando el núcleo avisaba un cambio (evento), como hace la app real
+  después de confirmar u olvidar. El núcleo falso respondía el comando pero no emitía el evento: el encabezado quedaba
+  con el estado viejo y las e2e fallaban por una diferencia entre el falso y el real, no por la pantalla.
+- **Regla:** cuando un comando del núcleo real tiene un efecto que la UI escucha (eventos, avisos), el falso lo imita
+  **después** de responder (asíncrono, como llega en la app), en un solo lugar que envuelve esos comandos.
+- **Cómo verificarlo:** romper a propósito la escucha del evento en la pantalla: alguna e2e tiene que fallar.
+- Relacionada: L-156 (núcleo falso inyectado).
+- Temas: frontend, pruebas
+- Origen: Puente, Fase 4c (2026-12-11), `ui/e2e/nucleo-falso.ts` (`yAvisar`).
+
+### L-182 · `title` no es el nombre accesible de un botón que tiene texto
+- **Error:** un botón de estado mostraba solo «Conectado» y llevaba `title="Conexión con la otra PC"`. El nombre
+  accesible es el texto («Conectado»), así que un lector de pantalla no decía qué era, y la prueba que lo buscaba por
+  su rol y nombre no lo encontraba.
+- **Regla:** si el texto visible no alcanza para saber qué hace el control, poner `aria-label` con qué es **y** su
+  estado («Conexión con la otra PC: Conectado»), no `title`.
+- **Cómo verificarlo:** buscar el control en la e2e con `getByRole('button', { name: ... })` por lo que hace.
+- Temas: frontend, diseno
+- Origen: Puente, Fase 4c (2026-12-11), botón de estado del encabezado.
