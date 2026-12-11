@@ -1,5 +1,10 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-11 (Windows) — prototipos de color antes del frontend
+- Pedido del usuario: al empezar el frontend de un proyecto, preguntar si se quieren prototipos con distintas
+  combinaciones de colores (por defecto tres) y elegir antes de fijar los tokens. Regla 10 en
+  `09-diseno-visual/01-diseno-sin-aspecto-generico.md` §3 y una línea en `CLAUDE-diseno.md.plantilla`.
+
 ## 2026-12-11 (Linux) — lecciones pendientes L-180 a L-182 y L-054 se repitió (Puente, Fase 4c)
 - L-180: cerrar un servidor no corta las conexiones abiertas (ventanas temporales, revocar acceso): `JoinSet` que
   muere con el servidor, y prueba con el mismo cliente.

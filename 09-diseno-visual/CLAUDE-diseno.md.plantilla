@@ -2,6 +2,9 @@
 
 Antes de crear o cambiar cualquier pantalla: usar `frontend-design:frontend-design`, leer `tokens.css` y `muestra.html`.
 
+Al empezar el frontend: **preguntar si se quieren prototipos de color** (por defecto tres combinaciones sobre la misma
+pantalla, con contrastes medidos y captura) y elegir antes de fijar los tokens (`BC/09-diseno-visual/01` §3, regla 10).
+
 - Tokens: solo `var(--…)` de `tokens.css`; ningún color, tamaño ni espacio suelto en componentes.
 - Tipografía: IBM Plex Sans (300/400/500/700); Plex Mono solo en códigos e identificadores. Cifras con `tabular-nums`.
 - Color: neutros grafito + **un** acento naranja. Texto sobre `--acento` = `--sobre-acento` (nunca blanco ni `--tinta`, que en oscuro es clara: 2,1:1). Verde/ámbar/rojo solo para estados.

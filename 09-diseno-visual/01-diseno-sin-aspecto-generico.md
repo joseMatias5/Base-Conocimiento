@@ -45,6 +45,14 @@ es opcional; solo vale la pena si se quiere explorar muchas direcciones visuales
 8. **Piso de calidad sin anunciarlo:** adaptable a móvil, foco visible, `prefers-reduced-motion`, contraste AA, estados
    vacío/cargando/error siempre presentes.
 9. **Para UI densa (tableros, tablas) pedir una referencia concreta**; sin ella el resultado vuelve a lo genérico.
+10. **Antes de empezar el frontend de un proyecto, preguntar si se quieren prototipos de color.** Pedido del usuario
+    (2026-12-11): siempre que se arme un front, ofrecer **prototipos con distintas combinaciones de colores** (por defecto
+    tres) para evaluarlos y elegir uno antes de fijar `tokens.css`. Cada prototipo es la **misma pantalla real** del
+    proyecto (por ejemplo, una tabla con estados y un formulario), con datos de ejemplo y modo claro. Solo cambian los
+    tokens de color: así se compara el color y no la maquetación. Cada prototipo lleva su tabla de contrastes WCAG
+    medidos (texto, texto secundario, botón primario y estados) y una captura. La elección queda anotada en las
+    decisiones del proyecto. Si el acento coincide con un color de estado (p. ej. marca verde y «éxito» verde), un
+    prototipo tiene que mostrar ese conflicto y cómo se resuelve: estado siempre con texto o ícono, o tonos separados.
 
 ## 4. Bucle de verificación visual (probado)
 
