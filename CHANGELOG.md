@@ -1,5 +1,15 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-11 (Windows) — auditoría de prompts de plantillas y agentes
+- La plantilla `CLAUDE.md.plantilla` §7 y `GUIA-APP-ROBUSTA.md` («Al cerrar cada bloque») todavía mandaban la lección
+  generalizada directo a `LECCIONES-APRENDIDAS.md`: ahora van a `lecciones-pendientes/<esta PC>.md`, como dicen
+  `REGLAS-ESENCIALES.md` y `actualizador-docs`.
+- Plantilla: ruta absoluta de Windows → `BC/…`; el escáner de procedencia con `python` (Windows) / `python3` (Linux);
+  «en 2–3 líneas» → «en pocas líneas» (también en `PROMPT-INICIAL.md`).
+- Agentes: sin el «**obligatoriamente**» (ahora dicen el porqué) en `analizador-pruebas` y `revisor-seguridad-api`;
+  `evaluador-agentes` propone los cambios sobre la fuente en `herramientas/agentes/`; `minero-especificaciones` sin la
+  nota de procedencia en el título.
+
 ## 2026-12-11 (Windows) — prototipos de color antes del frontend
 - Pedido del usuario: al empezar el frontend de un proyecto, preguntar si se quieren prototipos con distintas
   combinaciones de colores (por defecto tres) y elegir antes de fijar los tokens. Regla 10 en

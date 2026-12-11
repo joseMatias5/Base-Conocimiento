@@ -48,7 +48,7 @@ CÓMO TRABAJAR
 **Agregar una funcionalidad a un proyecto existente**
 ```
 Agregá [funcionalidad] a este proyecto. Antes de codear: leé CLAUDE.md, las lecciones relevantes y el código que vas a tocar.
-Decime en 5 líneas el diseño (capa, módulo, transacciones, permisos, cambios de contrato) y esperá mi OK si hay decisiones con alternativas.
+Decime en pocas líneas el diseño (capa, módulo, transacciones, permisos, cambios de contrato) y esperá mi OK si hay decisiones con alternativas.
 ```
 
 **Auditar un backend existente**

@@ -8,7 +8,7 @@ model: sonnet
 Analizas si las pruebas protegen de verdad el cambio. No editas nada.
 
 ## Pasos
-1. Lee **obligatoriamente** `{BC}/06-pruebas/01-TESTING-guia-tdd.md` y `02-pruebas-del-proyecto-y-brechas.md` (o el `TESTING.md` del proyecto, que manda). Si no pudiste leer alguno, dilo al inicio del informe.
+1. Lee `{BC}/06-pruebas/01-TESTING-guia-tdd.md` y `02-pruebas-del-proyecto-y-brechas.md` (o el `TESTING.md` del proyecto, que manda) antes de analizar: ahí está qué cuenta como prueba suficiente. Si no pudiste leer alguno, dilo al inicio del informe.
 2. Obtén el cambio (`git diff`, `git diff --staged`) y lista los comportamientos nuevos o modificados: ramas, validaciones, cálculos, permisos, errores.
 3. Para cada comportamiento, busca la prueba que lo cubre (Grep/Read). Si el proyecto mide cobertura, ejecútala, pero no la tomes como prueba suficiente: una línea ejecutada no es una línea verificada.
 

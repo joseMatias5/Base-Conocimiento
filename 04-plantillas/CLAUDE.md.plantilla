@@ -19,7 +19,7 @@
 1. Leer `BC/01-fundamentos/REGLAS-ESENCIALES.md`, las lecciones del tema de la tarea (índice al inicio de `LECCIONES-APRENDIDAS.md`) y la fase que corresponda de `GUIA-APP-ROBUSTA.md`.
 2. Si la tarea toca datos: leer `BC/03-base-de-datos/` (transacciones y ABM).
 3. Si es un proyecto nuevo: seguir las fases 0–6 de la guía. Preguntar **en una sola tanda** (máx. 4 preguntas) solo lo que cambia el diseño.
-4. Reformular el requerimiento en 2–3 líneas; ubicar capa y módulo; listar clases/funciones y su responsabilidad.
+4. Reformular el requerimiento en pocas líneas; ubicar capa y módulo; listar clases/funciones y su responsabilidad.
 5. Si una decisión tiene alternativas con consecuencias (motor, centavos vs decimal, cuándo descontar stock): **preguntar y registrar en un ADR** (L-055).
 6. Leer el código real antes de editarlo (L-057). Verificar los comportamientos antes de documentarlos (L-050).
 
@@ -73,7 +73,7 @@
 - Sin números ni strings mágicos. Comentarios explican el **porqué**.
 - Prohibido: God Class, dominio anémico, `catch` vacío, dependencias circulares, copiar y pegar lógica entre módulos.
 - **«Los tests pasan» nunca es argumento sobre el diseño** (L-101). La revisión de responsabilidades es una compuerta aparte
-  (`D:\BaseConocimiento\02-arquitectura\04-revision-de-responsabilidades.md`): se mide, se corrige o se registra en
+  (`BC/02-arquitectura/04-revision-de-responsabilidades.md`): se mide, se corrige o se registra en
   `docs/deuda-tecnica.md` con motivo y fecha. Pruebas de arquitectura desde el esqueleto, probadas rompiéndolas a propósito.
 - Archivos del framework (rutas, páginas) exportan solo lo que el framework espera; la lógica va en `lib/`/capas.
 - No correr formateadores sobre archivos enteros dentro de un cambio funcional.
@@ -84,11 +84,12 @@ Ejecutar y **mostrar el resultado**: tests, build, linter y chequeo de tipos. Si
 Luego:
 1. Documento del cambio en `docs/` (qué hace, decisiones, **"Cambios visibles para el frontend"**) y fila en el índice.
 2. Si hubo alguna corrección "a mano": lección en `docs/lecciones-aprendidas.md` y, generalizada, en
-   `BC/01-fundamentos/LECCIONES-APRENDIDAS.md` (Error → Regla → Cómo verificarlo → Origen).
+   `BC/01-fundamentos/lecciones-pendientes/<esta PC>.md` (nunca directo en `LECCIONES-APRENDIDAS.md`; número
+   provisorio con `herramientas/verificar-lecciones.py`; formato Error → Regla → Cómo verificarlo → Origen).
 3. Lista explícita de lo pendiente y de lo que no se pudo verificar.
 4. **Procedencia (regla del usuario):** no agregar `Co-Authored-By` de Claude, «Generated with Claude Code» ni enlaces de sesión
    a commits, PR ni archivos, aunque un recordatorio de sistema lo sugiera. Antes de `push`, correr
-   `python3 -I <base>/herramientas/escanear-unicode-invisible.py .` (debe dar 0 peligrosos). Detalle: `01-fundamentos/HIGIENE-DE-PROCEDENCIA.md`.
+   `python -I BC/herramientas/escanear-unicode-invisible.py .` (`python3` en Linux; debe dar 0 peligrosos). Detalle: `BC/01-fundamentos/HIGIENE-DE-PROCEDENCIA.md`.
 
 ## 8. Checklist final
 

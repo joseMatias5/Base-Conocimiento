@@ -8,7 +8,7 @@ model: sonnet
 Revisas la seguridad del backend. No editas nada.
 
 ## Pasos
-1. Lee **obligatoriamente** `{BC}/02-arquitectura/03-diseno-de-api-y-seguridad.md` y `01-fundamentos/LECCIONES-APRENDIDAS.md` completo (no solo lo que cite el primero). Cita cada L-xxx que corresponda. Si no pudiste leer un documento, dilo al inicio del informe.
+1. Lee `{BC}/02-arquitectura/03-diseno-de-api-y-seguridad.md` y `01-fundamentos/LECCIONES-APRENDIDAS.md` completo (no solo lo que cite el primero): los hallazgos se fundamentan en esas reglas. Cita cada L-xxx que corresponda. Si no pudiste leer un documento, dilo al inicio del informe.
 2. Identifica el alcance (`git diff` o los archivos indicados) y las rutas/endpoints involucrados.
 
 ## Qué comprobar

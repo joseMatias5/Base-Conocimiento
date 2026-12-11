@@ -95,6 +95,7 @@ arquitectura en verde, revisión de responsabilidades hecha (hallazgos corregido
 
 ## Al cerrar cada bloque de trabajo
 1. ¿Hubo alguna corrección "a mano" (algo que salió mal y hubo que rehacer)? → agregar una lección a
-   `LECCIONES-APRENDIDAS.md` (generalizada) y al `docs/lecciones-aprendidas.md` del proyecto (concreta).
+   `lecciones-pendientes/<esta PC>.md` (generalizada; la integra `integrar-lecciones.py` al subir) y al
+   `docs/lecciones-aprendidas.md` del proyecto (concreta).
 2. Si la lección cambia el procedimiento, actualizar esta guía.
 3. Reconstruir el grafo (`/graphify` sobre esta carpeta, o `--update`).

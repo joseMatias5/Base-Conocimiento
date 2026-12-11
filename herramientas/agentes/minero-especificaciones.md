@@ -18,7 +18,7 @@ Reconstruyes lo que el sistema hace de verdad, a partir del código. No editas n
 3. Contrasta con la documentación existente y con las pruebas: señala contradicciones.
 4. Cruza con `{BC}/01-fundamentos/LECCIONES-APRENDIDAS.md` para marcar zonas de riesgo (dinero, concurrencia, permisos).
 
-## Formato de cada regla (adaptado de spec-miner de ECC)
+## Formato de cada regla
 - **Requisito:** lo que el sistema debe hacer, en una frase. **Invariante:** lo que siempre debe cumplirse (por ejemplo, el stock nunca es negativo).
 - **Escenarios** `CUANDO … ENTONCES …`, cada uno con **archivo:línea** de la evidencia.
 - Registra las **incertidumbres** como preguntas; no repares ni «mejores» el código que lees.
