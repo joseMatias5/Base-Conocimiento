@@ -30,13 +30,13 @@ edita a mano para agregar lecciones:**
 | Tema | Lecciones |
 |---|---|
 | Dinero y cálculos | L-001, L-002, L-003, L-004, L-063, L-105, L-112, L-132, L-133, L-166 |
-| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138, L-146, L-159, L-170, L-171 |
+| Concurrencia y transacciones | L-010, L-011, L-012, L-013, L-060, L-061, L-079, L-097, L-117, L-120, L-138, L-146, L-159, L-170, L-171, L-184 |
 | Seguridad | L-020, L-021, L-022, L-023, L-024, L-025, L-026, L-027, L-080, L-087, L-089, L-091, L-094, L-095, L-124, L-126, L-135, L-162, L-163, L-164, L-173, L-180 |
 | Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128, L-168, L-176 |
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122, L-176 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149, L-169, L-171, L-176 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100, L-165, L-166, L-170, L-171, L-173, L-174 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160, L-165, L-166, L-169, L-170, L-171, L-173, L-174, L-176, L-178, L-179, L-180, L-181, L-183 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160, L-165, L-166, L-169, L-170, L-171, L-173, L-174, L-176, L-178, L-179, L-180, L-181, L-183, L-184 |
 | Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153, L-154, L-155, L-156, L-157, L-158, L-181, L-182 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153, L-178, L-182 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148, L-161, L-172 |
@@ -1403,3 +1403,20 @@ edita a mano para agregar lecciones:**
 - Relacionada: L-042 (tiempos límite propios), L-084 (nada fijo de un sistema operativo).
 - Temas: pruebas, windows
 - Origen: Puente, Fase 4c (2026-12-11), `si_el_par_esta_apagado_el_enlace_reintenta_y_se_pone_al_dia_cuando_vuelve`.
+
+### L-184 · Una función síncrona que lanza tareas con `tokio::spawn` se cae si la llama un comando de Tauri que no es `async`
+
+- **Error:** `Nodo::conectar` (síncrona) lanzaba el enlace con `tokio::spawn`, con un comentario "tiene que llamarse
+  dentro del *runtime*". Las pruebas la llamaban desde `#[tokio::test]` y la app al arrancar desde
+  `async_runtime::spawn`: todo dentro, CI en verde. Pero el comando IPC `confirmar_emparejamiento` no era `async`, y
+  Tauri corre esos comandos en el hilo principal, fuera del *runtime*: la app se cerró con `there is no reactor
+  running` recién en la prueba real, al confirmar el emparejamiento.
+- **Regla:** un componente que lanza tareas guarda el `tokio::runtime::Handle` al crearse (en Tauri,
+  `tauri::async_runtime::handle().inner().clone()`) y lanza con `handle.spawn`, en vez de depender del contexto de
+  quien llama. Una precondición de contexto escrita solo en un comentario no la hace cumplir nadie, y las pruebas
+  asíncronas la cumplen sin querer.
+- **Cómo verificarlo:** buscar `tokio::spawn` en funciones no `async` alcanzables desde comandos síncronos; una prueba
+  que llame a esa función desde `std::thread::scope` (un hilo sin *runtime*) y exija que no entre en pánico.
+- Relacionada: L-170 (hilos del pool en pruebas asíncronas).
+- Origen: Puente, prueba real entre las dos PCs (Fase 4c), Windows, 2026-12-11.
+- Temas: concurrencia, pruebas

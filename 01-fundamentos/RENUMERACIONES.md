@@ -17,3 +17,4 @@ La escribe solo `herramientas/integrar-lecciones.py`; sirve para corregir citas 
 | 2026-12-11 | Linux | L-L2 | L-181 | El núcleo falso de las e2e tiene que emitir los eventos que el real emite como efecto de un comando |
 | 2026-12-11 | Linux | L-L3 | L-182 | `title` no es el nombre accesible de un botón que tiene texto |
 | 2026-12-11 | Linux | L-L4 | L-183 | Conectarse a un puerto cerrado falla al momento en Linux y tarda ~2 s en Windows |
+| 2026-12-11 | Windows | L-W8 | L-184 | Una función síncrona que lanza tareas con `tokio::spawn` se cae si la llama un comando de Tauri que no es `async` |
