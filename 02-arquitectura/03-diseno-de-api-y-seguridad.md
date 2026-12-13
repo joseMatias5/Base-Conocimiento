@@ -48,6 +48,8 @@
   que los administra, y con su permiso. *Comprobar:* registro y edición de perfil mandando `"rol": "admin"` → 400, o
   el usuario queda con el rol por defecto.
 - **Contraseñas/PIN:** argon2id/scrypt/bcrypt con sal; comparación en tiempo constante; migración de hashes viejos en el login (L-026).
+  En .NET sin paquetes externos, PBKDF2-HMAC-SHA512 (`Rfc2898DeriveBytes.Pbkdf2`) con ≥ 210.000 iteraciones (OWASP)
+  es aceptable; guardar algoritmo e iteraciones junto al hash para poder subirlas (Gestión casas de repuestos, ADR-0008).
 - **Límite de intentos** con bloqueo escalonado, sin confiar en `X-Forwarded-For` salvo proxy de confianza declarado (L-022).
 - **CSRF:** verificar `Origin`/`Sec-Fetch-Site` en toda petición que cambia datos y en el login (L-024).
 - **Secretos:** obligatorios en producción (falla cerrado), aleatorios en desarrollo (L-023).

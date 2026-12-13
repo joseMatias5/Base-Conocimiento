@@ -222,3 +222,24 @@ y 71 agentes que se solaparían con esta base, y sus hooks ejecutan código en l
 envía el diff a OpenAI; algunos comandos `multi-*` requieren un runtime externo; soporte de Windows nativo limitado; el
 fijado de versión de `npx` no es una auditoría. Si algún día se instala algo, hacerlo en un proyecto sin datos sensibles
 y revisar antes los `postinstall` y los hooks.
+
+## 7. Claude-Mem, GSD y BMAD: evaluados y no adoptados (2026-12-12)
+
+Se leyeron su documentación y reseñas. No se instaló ninguno. **Conclusión:** los tres resuelven algo que esta base ya
+cubre a mano: memoria en `LECCIONES-APRENDIDAS.md` y el `HISTORIAL.md` de cada proyecto; planificación en el agente
+`planificador` y en `decisiones.md`/`PENDIENTES.md`. Sumarlos dejaría dos fuentes de verdad.
+
+| Herramienta | Qué es | Por qué no, por ahora |
+|---|---|---|
+| Claude-Mem (`thedotmack/claude-mem`) | Plugin con hooks que registra lo hecho en cada sesión, lo resume con un modelo chico y lo vuelve a cargar después | La memoria queda en cada PC (no viaja por GitHub como esta base); guarda todo lo leído, también credenciales de desarrollo y datos personales, salvo lo marcado con `<private>`; cada resumen es una llamada extra al modelo. Hay copias con enlaces a criptomonedas: solo la de thedotmack |
+| GSD, «Get Shit Done» (`gsd-build/get-shit-done`) | Comandos que ordenan cada fase en discutir → planificar → ejecutar → verificar, con contexto limpio por tarea | Trae su propia carpeta de planificación (`.planning/`); ejecuta tareas en tandas sin parar, en contra de la regla de preguntar ante lo no definido y del cierre de bloque; hay señales de que el autor lo abandonó y muchas copias no oficiales |
+| BMAD (`bmad-code-org/BMAD-METHOD`) | Agentes con roles de un equipo ágil (analista, PM, arquitecto, scrum master, dev, QA): requisitos → arquitectura → historias | Pensado para arrancar de cero o para equipos; en un proyecto con producto y arquitectura ya decididos repite trabajo |
+
+**Ideas pendientes, para retomar si aparece el problema que resuelven:**
+- *Contexto limpio por tarea (GSD):* en un bloque largo, mandar cada tarea grande a un agente nuevo con una consigna
+  completa, en vez de hacerla en la conversación principal. Retomar si se repite que se pierde contexto a mitad de un
+  bloque y el `HISTORIAL.md` no alcanza para retomar.
+- *Ficha de contexto por bloque (BMAD):* el `planificador` ya entrega fases, archivos, criterio de terminado y
+  lecciones aplicables. Solo faltaría guardar esa salida como archivo del bloque; retomar si se pierde un plan.
+
+Si algún día se prueba alguno: en un proyecto descartable, sin datos reales ni credenciales, revisando antes sus hooks.
