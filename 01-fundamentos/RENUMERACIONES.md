@@ -18,3 +18,10 @@ La escribe solo `herramientas/integrar-lecciones.py`; sirve para corregir citas 
 | 2026-12-11 | Linux | L-L3 | L-182 | `title` no es el nombre accesible de un botón que tiene texto |
 | 2026-12-11 | Linux | L-L4 | L-183 | Conectarse a un puerto cerrado falla al momento en Linux y tarda ~2 s en Windows |
 | 2026-12-11 | Windows | L-W8 | L-184 | Una función síncrona que lanza tareas con `tokio::spawn` se cae si la llama un comando de Tauri que no es `async` |
+| 2026-12-13 | Windows | L-W9 | L-185 | Integrar lecciones sin `--proyecto` deja en el proyecto la cita con el número provisorio |
+| 2026-12-13 | Windows | L-W10 | L-186 | En SQLite una clave primaria repetida da 1555, no el 2067 de un índice único |
+| 2026-12-13 | Windows | L-W11 | L-187 | Con un reloj fijo, «el último movimiento» por fecha es cualquiera de los que empatan |
+| 2026-12-13 | Windows | L-W12 | L-188 | Un proyecto de pruebas que no está en la solución no corre, y el total sigue en verde |
+| 2026-12-13 | Windows | L-W13 | L-189 | Una regla de ArchUnitNET que lee `Target.Namespace` se cae con los parámetros genéricos |
+| 2026-12-13 | Windows | L-W14 | L-190 | Windows PowerShell 5.1: el cuerpo de una petición no sale en UTF-8 y la salida de un programa se suma a lo que devuelve la función |
+| 2026-12-13 | Windows | L-W15 | L-191 | Un PR apilado que se une después de su base termina en una rama cerrada, no en `development` |
