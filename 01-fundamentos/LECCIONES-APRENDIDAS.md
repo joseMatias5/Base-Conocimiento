@@ -35,8 +35,8 @@ edita a mano para agregar lecciones:**
 | Datos, esquema, respaldos y despliegue | L-030, L-031, L-032, L-067, L-074, L-081, L-098, L-099, L-115, L-123, L-125, L-128, L-168, L-176 |
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122, L-176 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149, L-169, L-171, L-176, L-186 |
-| C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100, L-165, L-166, L-170, L-171, L-173, L-174, L-188, L-189 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160, L-165, L-166, L-169, L-170, L-171, L-173, L-174, L-176, L-178, L-179, L-180, L-181, L-183, L-184, L-186, L-187, L-188, L-189, L-190 |
+| C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100, L-165, L-166, L-170, L-171, L-173, L-174, L-188, L-189, L-192 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160, L-165, L-166, L-169, L-170, L-171, L-173, L-174, L-176, L-178, L-179, L-180, L-181, L-183, L-184, L-186, L-187, L-188, L-189, L-190, L-192 |
 | Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153, L-154, L-155, L-156, L-157, L-158, L-181, L-182 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153, L-178, L-182, L-189 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148, L-161, L-172, L-191 |
@@ -1304,6 +1304,12 @@ edita a mano para agregar lecciones:**
   `git ls-files --eol | grep w/crlf`.
   Pasó también por otra vía en el bloque 16: `dotnet sln add` reescribió `Repuestos.slnx` en CRLF. La comprobación vale
   después de cualquier herramienta que reescriba archivos, no solo de los scripts propios.
+- **Se repitió (Gestión para casas de repuestos, bloque 17, Caja, 2026-12-13):** `dotnet ef migrations add` escribió la
+  migración nueva y el snapshot en CRLF, en un repositorio con `eol=lf`. Al corregirlo, el barrido «todo lo que
+  `git ls-files --eol` marque `w/crlf` → LF» pasó también a LF `tests/Planillas/lista-norte.csv`, una planilla de
+  prueba guardada byte a byte en CRLF a propósito (`tests/Planillas/** binary`). Se restauró con `git checkout`. Al
+  aplicar la regla: el barrido toma solo los archivos con atributo de texto (`attr/text`), nunca los `-text` o
+  `binary`, y se mira la lista antes de convertir.
 
 ### L-176 · Un `CHECK (columna > 0)` sobre una columna que admite `NULL` deja pasar el `NULL`
 - **Error:** la tabla de cambios masivos de precios tenía `CHECK (tipo <> 'Aumento' OR (porcentaje > 0 AND …))` con
@@ -1538,3 +1544,19 @@ edita a mano para agregar lecciones:**
   `feat/…` ya cerrada) y `git merge-base --is-ancestor <commit> origin/development` con la punta de cada rama unida.
 - Origen: Gestión para casas de repuestos, PR #9 a #11 (2026-12-12), corregido con los PR #12 a #15 el 2026-12-13.
 - Temas: proceso, ci
+
+### L-192 · Una rotura a propósito que no compila no prueba que las pruebas la detecten
+
+- **Error:** para comprobar las pruebas de Caja se rompió el código a propósito con `if (false)` y reemplazando una
+  llamada por un valor fijo. En un proyecto que trata las advertencias como errores, `if (false)` da CS0162 (código
+  inalcanzable) y un parámetro del constructor sin usar da CS9113: 5 de 12 roturas no compilaron y el script las contó
+  como «detectadas». Hubo que reescribirlas.
+- **Regla:** una rotura tiene que compilar y cambiar solo el comportamiento: una condición que nunca se cumple pero el
+  compilador no puede probar (`importe < Dinero.Cero` donde ya se validó que es positivo), o llamar a la dependencia e
+  ignorar su resultado en vez de no llamarla. El script de roturas separa «no compila» de «la detectó» y trata la
+  primera como rotura inválida, no como éxito.
+- **Cómo verificarlo:** el informe de roturas tiene que mostrar cuántas pruebas fallaron en cada una; un «0 pruebas
+  fallan (no compila)» no cuenta. Repetir hasta que todas compilen.
+- Relacionada con L-101 (las reglas se prueban rompiéndolas) y L-060.
+- Origen: Gestión para casas de repuestos, bloque 17 (Caja), 2026-12-13.
+- Temas: pruebas, dotnet

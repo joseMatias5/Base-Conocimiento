@@ -25,3 +25,4 @@ La escribe solo `herramientas/integrar-lecciones.py`; sirve para corregir citas 
 | 2026-12-13 | Windows | L-W13 | L-189 | Una regla de ArchUnitNET que lee `Target.Namespace` se cae con los parámetros genéricos |
 | 2026-12-13 | Windows | L-W14 | L-190 | Windows PowerShell 5.1: el cuerpo de una petición no sale en UTF-8 y la salida de un programa se suma a lo que devuelve la función |
 | 2026-12-13 | Windows | L-W15 | L-191 | Un PR apilado que se une después de su base termina en una rama cerrada, no en `development` |
+| 2026-12-13 | Windows | L-W16 | L-192 | Una rotura a propósito que no compila no prueba que las pruebas la detecten |
