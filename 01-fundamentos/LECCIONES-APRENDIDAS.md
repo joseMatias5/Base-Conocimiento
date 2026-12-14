@@ -1565,6 +1565,10 @@ edita a mano para agregar lecciones:**
   `using` sobrantes (IDE0005, también error con `EnforceCodeStyleInBuild`). El script buscaba solo `error CS` y contó
   una rotura que no compilaba como «sin resumen». Hay que buscar `error [A-Z]+\d+` (CS e IDE) y escribir las roturas
   como condiciones que compilan (`valor == decimal.MinValue`) desde el primer intento, no después.
+- **Se repitió (Gestión para casas de repuestos, rutas de Inventario, 2026-12-14):** una rotura que invertía
+  `articulo is null` dejó una desreferencia posiblemente nula (CS8602, error con `Nullable` y advertencias como
+  errores). El script ya la marcó como «no compila» y se reescribió cambiando un valor (versión 1 en vez de 0). Al
+  escribir una rotura, preferir cambiar un valor o un permiso antes que invertir una comprobación de nulo.
 
 ### L-193 · Git Bash reescribe los argumentos que parecen rutas al llamar a un programa de Windows
 
