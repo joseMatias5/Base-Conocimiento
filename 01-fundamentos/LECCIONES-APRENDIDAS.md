@@ -36,12 +36,12 @@ edita a mano para agregar lecciones:**
 | PostgreSQL | L-060, L-061, L-062, L-066, L-067, L-083, L-092, L-122, L-176 |
 | SQLite | L-013, L-030, L-074, L-121, L-138, L-149, L-169, L-171, L-176, L-186 |
 | C# / .NET | L-064, L-065, L-097, L-098, L-099, L-100, L-165, L-166, L-170, L-171, L-173, L-174, L-188, L-189, L-192 |
-| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160, L-165, L-166, L-169, L-170, L-171, L-173, L-174, L-176, L-178, L-179, L-180, L-181, L-183, L-184, L-186, L-187, L-188, L-189, L-190, L-192 |
+| Pruebas (unitarias, integración, flakiness) | L-040, L-041, L-042, L-043, L-044, L-059, L-060, L-066, L-074, L-078, L-079, L-082, L-083, L-088, L-090, L-117, L-119, L-120, L-122, L-127, L-129, L-134, L-136, L-138, L-146, L-147, L-149, L-150, L-151, L-152, L-153, L-155, L-156, L-157, L-158, L-159, L-160, L-165, L-166, L-169, L-170, L-171, L-173, L-174, L-176, L-178, L-179, L-180, L-181, L-183, L-184, L-186, L-187, L-188, L-189, L-190, L-192, L-193 |
 | Frontend, e2e y HTTP | L-031, L-069, L-070, L-071, L-072, L-078, L-086, L-088, L-104, L-105, L-106, L-107, L-109, L-111, L-141, L-142, L-143, L-144, L-152, L-153, L-154, L-155, L-156, L-157, L-158, L-181, L-182 |
 | Diseño visual y accesibilidad | L-075, L-076, L-077, L-078, L-102, L-109, L-141, L-142, L-144, L-153, L-178, L-182, L-189 |
 | CI, pipeline y dependencias | L-068, L-073, L-074, L-080, L-082, L-084, L-086, L-092, L-103, L-108, L-148, L-161, L-172, L-191 |
-| Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131, L-161, L-167, L-174, L-175, L-177, L-179, L-185, L-188, L-190, L-191 |
-| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076, L-167, L-175, L-179, L-183 (Windows); L-083, L-084, L-085, L-092, L-108, L-145, L-148 (Linux); L-140 (Arduino / USB-serie) |
+| Proceso, edición de archivos y equipo | L-050, L-051, L-052, L-053, L-054, L-055, L-056, L-057, L-058, L-081, L-093, L-094, L-095, L-096, L-101, L-110, L-113, L-114, L-116, L-118, L-130, L-131, L-161, L-167, L-174, L-175, L-177, L-179, L-185, L-188, L-190, L-191, L-193 |
+| Entornos y sistemas operativos (ver `10-entornos/`) | L-054, L-062, L-076, L-167, L-175, L-179, L-183, L-193 (Windows); L-083, L-084, L-085, L-092, L-108, L-145, L-148 (Linux); L-140 (Arduino / USB-serie) |
 
 ---
 
@@ -1560,3 +1560,24 @@ edita a mano para agregar lecciones:**
 - Relacionada con L-101 (las reglas se prueban rompiéndolas) y L-060.
 - Origen: Gestión para casas de repuestos, bloque 17 (Caja), 2026-12-13.
 - Temas: pruebas, dotnet
+- **Se repitió (Gestión para casas de repuestos, rutas de Ventas, 2026-12-14):** el script de roturas volvió a usar
+  `if (false)` (CS0162) y a dejar una variable sin usar (CS8602 al reescribir); además, quitar un atributo dejó
+  `using` sobrantes (IDE0005, también error con `EnforceCodeStyleInBuild`). El script buscaba solo `error CS` y contó
+  una rotura que no compilaba como «sin resumen». Hay que buscar `error [A-Z]+\d+` (CS e IDE) y escribir las roturas
+  como condiciones que compilan (`valor == decimal.MinValue`) desde el primer intento, no después.
+
+### L-193 · Git Bash reescribe los argumentos que parecen rutas al llamar a un programa de Windows
+
+- **Error:** un script de roturas en bash pasaba a `python -c` el texto a reemplazar como argumento:
+  `MapPut("/configuracion", ...)`. Git Bash (MSYS) convierte los argumentos que empiezan con `/` en rutas de Windows y
+  Python recibió `MapPut("C:/Program Files/Git/configuracion", ...)`: el reemplazo no encontró el texto. En la misma
+  sesión, un script de Python pasado por heredoc a la entrada estándar no encontró un texto con «é» en un Markdown UTF-8,
+  ni siquiera con `-X utf8` (causa no aislada); con la herramienta de edición anduvo a la primera.
+- **Regla:** en Windows, el texto que contiene `/algo` o caracteres no ASCII no viaja como argumento ni por heredoc a un
+  programa de Windows: va dentro de un archivo de script (`.py`) escrito con la herramienta de archivos, o se usa
+  `MSYS_NO_PATHCONV=1` para ese comando. Cada reemplazo afirma que encontró el texto exactamente una vez.
+- **Cómo verificarlo:** el script falla con el texto que buscaba (un `assert s.count(viejo) == 1, viejo`), y el
+  mensaje muestra si llegó alterado (`C:/Program Files/Git/...`).
+- Relacionada con L-192 (el script de roturas) y L-175 (finales de línea en Windows).
+- Origen: Gestión para casas de repuestos, rutas de Ventas (2026-12-14).
+- Temas: windows, pruebas, proceso
