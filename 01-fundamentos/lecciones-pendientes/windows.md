@@ -12,3 +12,10 @@ líneas. Al subir, `python3 -I herramientas/integrar-lecciones.py --push` les da
 - **Lección que se repitió:** `### Se repitió L-nnn` y debajo la viñeta `- **Se repitió (origen, fecha):** …`.
 
 Debajo de esta línea, los bloques pendientes.
+
+### Se repitió L-192
+
+- **Se repitió (Gestión para casas de repuestos, rutas de Inventario, 2026-12-14):** una rotura que invertía
+  `articulo is null` dejó una desreferencia posiblemente nula (CS8602, error con `Nullable` y advertencias como
+  errores). El script ya la marcó como «no compila» y se reescribió cambiando un valor (versión 1 en vez de 0). Al
+  escribir una rotura, preferir cambiar un valor o un permiso antes que invertir una comprobación de nulo.
