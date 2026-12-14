@@ -12,10 +12,3 @@ líneas. Al subir, `python3 -I herramientas/integrar-lecciones.py --push` les da
 - **Lección que se repitió:** `### Se repitió L-nnn` y debajo la viñeta `- **Se repitió (origen, fecha):** …`.
 
 Debajo de esta línea, los bloques pendientes.
-
-### Se repitió L-192
-
-- **Se repitió (Gestión para casas de repuestos, rutas de Compras, 2026-12-14):** de 10 roturas, 4 no compilaban
-  como estaban escritas; 2 se vieron al releer el script y 2 las marcó el script (CS0165 por una variable de un patrón
-  que dejó de asignarse, CS8602 por quitar un `is null`). Todas tocaban comprobaciones de nulo o patrones `is { } x`.
-  Reescritas con `??` o `??=` (cambiar el valor, no la comprobación) compilaron y fueron detectadas.

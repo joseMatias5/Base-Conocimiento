@@ -1569,6 +1569,10 @@ edita a mano para agregar lecciones:**
   `articulo is null` dejó una desreferencia posiblemente nula (CS8602, error con `Nullable` y advertencias como
   errores). El script ya la marcó como «no compila» y se reescribió cambiando un valor (versión 1 en vez de 0). Al
   escribir una rotura, preferir cambiar un valor o un permiso antes que invertir una comprobación de nulo.
+- **Se repitió (Gestión para casas de repuestos, rutas de Compras, 2026-12-14):** de 10 roturas, 4 no compilaban
+  como estaban escritas; 2 se vieron al releer el script y 2 las marcó el script (CS0165 por una variable de un patrón
+  que dejó de asignarse, CS8602 por quitar un `is null`). Todas tocaban comprobaciones de nulo o patrones `is { } x`.
+  Reescritas con `??` o `??=` (cambiar el valor, no la comprobación) compilaron y fueron detectadas.
 
 ### L-193 · Git Bash reescribe los argumentos que parecen rutas al llamar a un programa de Windows
 
