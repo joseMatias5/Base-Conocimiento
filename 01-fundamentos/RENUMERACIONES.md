@@ -27,3 +27,9 @@ La escribe solo `herramientas/integrar-lecciones.py`; sirve para corregir citas 
 | 2026-12-13 | Windows | L-W15 | L-191 | Un PR apilado que se une después de su base termina en una rama cerrada, no en `development` |
 | 2026-12-13 | Windows | L-W16 | L-192 | Una rotura a propósito que no compila no prueba que las pruebas la detecten |
 | 2026-12-14 | Windows | L-W17 | L-193 | Git Bash reescribe los argumentos que parecen rutas al llamar a un programa de Windows |
+| 2026-12-15 | Windows | L-W18 | L-194 | Una colección leída sin `ORDER BY` no tiene orden: la prueba no puede suponer el de inserción |
+| 2026-12-15 | Windows | L-W19 | L-195 | En SQLite, EF reconstruye la tabla desde el `.Designer.cs`: el SQL de `Up()` no es lo que queda |
+| 2026-12-15 | Windows | L-W20 | L-196 | Un multipart cortado en ASP.NET Core lanza `IOException`, no `InvalidDataException` |
+| 2026-12-15 | Windows | L-W21 | L-197 | EF Core no borra un hijo quitado de la colección si la relación no es en cascada |
+| 2026-12-15 | Windows | L-W22 | L-198 | Antes de normalizar un archivo generado, mirar la convención de los que ya están en el repo |
+| 2026-12-15 | Windows | L-W23 | L-199 | En xUnit, una tupla que contiene una colección se compara por referencia |
