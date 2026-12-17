@@ -1,5 +1,10 @@
 # Changelog de la base de conocimiento
 
+## 2026-12-17 (Linux) — lección pendiente L-L5 y L-059 se repitió (Puente, cierre de la Fase 4)
+- L-L5: recorrer una lista vacía «sale bien» sin hacer nada; si la lista viene del sistema, recibir la fuente como
+  parámetro para probar el caso vacío (con tiempo pausado si hay reintento largo).
+- L-059 se repitió: 23 huecos reales en la mutación de la Fase 4 de Puente (bordes, topes, `Display`).
+
 ## 2026-12-11 (Windows) — auditoría de prompts de plantillas y agentes
 - La plantilla `CLAUDE.md.plantilla` §7 y `GUIA-APP-ROBUSTA.md` («Al cerrar cada bloque») todavía mandaban la lección
   generalizada directo a `LECCIONES-APRENDIDAS.md`: ahora van a `lecciones-pendientes/<esta PC>.md`, como dicen
