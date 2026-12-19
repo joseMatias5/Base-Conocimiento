@@ -33,3 +33,6 @@ La escribe solo `herramientas/integrar-lecciones.py`; sirve para corregir citas 
 | 2026-12-15 | Windows | L-W21 | L-197 | EF Core no borra un hijo quitado de la colección si la relación no es en cascada |
 | 2026-12-15 | Windows | L-W22 | L-198 | Antes de normalizar un archivo generado, mirar la convención de los que ya están en el repo |
 | 2026-12-15 | Windows | L-W23 | L-199 | En xUnit, una tupla que contiene una colección se compara por referencia |
+| 2026-12-18 | Windows | L-W24 | L-200 | Una rotura «no detectada» puede ser equivalente en los datos de prueba: comprobarlo antes de agregar pruebas |
+| 2026-12-18 | Windows | L-W25 | L-201 | Las pruebas de arquitectura van en el ciclo corto, no solo en la suite completa |
+| 2026-12-18 | Windows | L-W26 | L-202 | Una rotura cuenta como detectada solo si corrieron pruebas y una falló, no por el código de salida |
