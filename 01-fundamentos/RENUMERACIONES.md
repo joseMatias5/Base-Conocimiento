@@ -36,3 +36,6 @@ La escribe solo `herramientas/integrar-lecciones.py`; sirve para corregir citas 
 | 2026-12-18 | Windows | L-W24 | L-200 | Una rotura «no detectada» puede ser equivalente en los datos de prueba: comprobarlo antes de agregar pruebas |
 | 2026-12-18 | Windows | L-W25 | L-201 | Las pruebas de arquitectura van en el ciclo corto, no solo en la suite completa |
 | 2026-12-18 | Windows | L-W26 | L-202 | Una rotura cuenta como detectada solo si corrieron pruebas y una falló, no por el código de salida |
+| 2026-12-20 | Windows | L-W27 | L-203 | Con dos sesiones en paralelo, el número de una decisión se mira también en lo que la otra no confirmó |
+| 2026-12-20 | Windows | L-W28 | L-204 | Una rotura a propósito se deshace con los bytes guardados, no con `git checkout` |
+| 2026-12-20 | Windows | L-W29 | L-205 | Una rotura a propósito tiene que compilar, y la que se escapa puede tener una segunda capa |
