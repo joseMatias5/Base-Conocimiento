@@ -39,3 +39,18 @@ La escribe solo `herramientas/integrar-lecciones.py`; sirve para corregir citas 
 | 2026-12-20 | Windows | L-W27 | L-203 | Con dos sesiones en paralelo, el número de una decisión se mira también en lo que la otra no confirmó |
 | 2026-12-20 | Windows | L-W28 | L-204 | Una rotura a propósito se deshace con los bytes guardados, no con `git checkout` |
 | 2026-12-20 | Windows | L-W29 | L-205 | Una rotura a propósito tiene que compilar, y la que se escapa puede tener una segunda capa |
+| 2026-12-22 | Windows | L-W30 | L-206 | Un script de bash se edita solo cuando no está corriendo, y un `cat >` sin entrada se queda esperando |
+| 2026-12-22 | Windows | L-W31 | L-207 | El candado, la rotura y la restauración van en un solo comando; si el que espera el candado pasa a segundo plano, no se sigue |
+| 2026-12-22 | Windows | L-W32 | L-208 | Al subir la versión de un evento, una prueba lee un JSON literal de la versión anterior |
+| 2026-12-22 | Windows | L-W33 | L-209 | Reiniciar la clave de otro es entrar en su nombre: nunca sobre un par ni sobre un rol superior |
+| 2026-12-22 | Windows | L-W34 | L-210 | El valor por defecto de un enum en un pedido es el primero: nunca el más privilegiado |
+| 2026-12-22 | Windows | L-W35 | L-211 | Un estado restringido de la sesión se aplica en la política por defecto, no en cada permiso |
+| 2026-12-22 | Windows | L-W36 | L-212 | Una promo con fecha se contrasta con el plazo de entrega antes de escribir el mensaje |
+| 2026-12-22 | Windows | L-W37 | L-213 | Una tolerancia de coma flotante se prueba inyectando el valor ruidoso, no esperando que el caso lo produzca |
+| 2026-12-22 | Windows | L-W38 | L-214 | Un tope que depende del formato se decide por el contenido, no por la extensión |
+| 2026-12-22 | Windows | L-W39 | L-215 | Una expresión de proyección compartida no siempre se traduce dentro de un Join de EF |
+| 2026-12-22 | Windows | L-W40 | L-216 | `[AsParameters]` ignora en silencio lo que está fuera del constructor |
+| 2026-12-22 | Windows | L-W41 | L-217 | Una regla que se activa al llegar a un extremo se prueba en el camino, no solo en el extremo |
+| 2026-12-22 | Windows | L-W42 | L-218 | `JsonStringEnumConverter` acepta varios nombres separados por coma y los combina |
+| 2026-12-22 | Windows | L-W43 | L-219 | Dos GUID v7 creados seguidos no conservan el orden de creación |
+| 2026-12-22 | Windows | L-W44 | L-220 | Un «nunca» se prueba en el valor de al lado, afirmando el motivo y por la salida que ve el usuario |
